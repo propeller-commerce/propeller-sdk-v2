@@ -47,4 +47,6 @@ export interface IBaseProduct {
   createdAt: string;
   /** Timestamp marking the last modification of the record, in UTC ISO 8601 format. */
   lastModifiedAt: string;
+  /** Hides the record from everyone until an EXCLUSIVE orderlist grants it. Distinct from hidden, which withdraws the record from everyone and cannot be granted. */
+  exclusive: YesNo;
 }

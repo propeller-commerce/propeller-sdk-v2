@@ -17,5 +17,6 @@ export const document: string = `fragment DiscountFields on Discount {
 mutation discountUpdate(\$id: String!, \$input: DiscountUpdateInput!) {
   discountUpdate(id: \$id, input: \$input) {
     ...DiscountFields
+    costPrice
   }
 }`;

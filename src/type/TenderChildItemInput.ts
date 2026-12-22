@@ -1,3 +1,4 @@
+import { AttributeBulkCreateInput } from './AttributeBulkCreateInput';
 /**
  Input object for TenderChildItemInput
  */
@@ -14,4 +15,8 @@ export interface TenderChildItemInput {
   notes?: string;
   /** ChildItem quantity, when omitted, the quantity is linked with parent's quantity */
   quantity?: number;
+  /** Item-level attribute values to capture for this child item.
+
+    A child line is always newly created, so an entry sent without a value is dropped rather than treated as a removal. */
+  attributes?: AttributeBulkCreateInput[];
 }

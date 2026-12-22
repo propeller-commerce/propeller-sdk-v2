@@ -1,0 +1,6 @@
+fragment MarketCompanyActionsFields on MarketCompanyActions {
+  data {
+    ... MarketCompanyActionFields
+  }
+  messages
+}

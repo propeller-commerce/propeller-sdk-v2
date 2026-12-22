@@ -14,4 +14,7 @@ fragment ProductsResponseFields on ProductsResponse {
   filters (input: $filterAvailableAttributeInput) {
     ... AttributeFilterFields
   }
+  filterCoverage {
+    ... FilterCoverageFields
+  }
 }

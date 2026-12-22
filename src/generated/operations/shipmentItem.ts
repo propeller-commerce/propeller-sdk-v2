@@ -8,6 +8,16 @@ export const document: string = `fragment ShipmentItemFields on ShipmentItem {
   quantity
   shipmentId
   orderItemId
+  warnings {
+    ...ShipmentWarningFields
+  }
+}
+
+fragment ShipmentWarningFields on ShipmentWarning {
+  code
+  orderItemId
+  orderedQuantity
+  shippedQuantity
 }
 
 query shipmentItem(\$id: String!) {

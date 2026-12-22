@@ -1,0 +1,8 @@
+fragment GuidedSellingCatalogueFields on GuidedSellingCatalogue {
+  products {
+    ... GuidedSellingProductFields
+  }
+  clusters {
+    ... GuidedSellingClusterFields
+  }
+}

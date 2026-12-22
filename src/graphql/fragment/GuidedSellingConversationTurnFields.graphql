@@ -1,0 +1,20 @@
+fragment GuidedSellingConversationTurnFields on GuidedSellingConversationTurn {
+  index
+  createdAt
+  cacheClass
+  answers {
+    ... GuidedSellingConversationAnswerFields
+  }
+  question {
+    ... GuidedSellingQuestionFields
+  }
+  advice {
+    ... GuidedSellingAdviceFields
+  }
+  error {
+    ... GuidedSellingTurnErrorFields
+  }
+  modelCalls {
+    ... GuidedSellingModelCallFields
+  }
+}

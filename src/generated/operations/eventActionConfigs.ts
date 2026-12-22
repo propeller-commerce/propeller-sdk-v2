@@ -23,6 +23,7 @@ fragment IEventActionConfigFields on IEventActionConfig {
     ...LocalizedStringFields
   }
   channelIds
+  isDefault
   ... on EventToEmailConfig {
     ...EventToEmailConfigFields
   }
@@ -49,6 +50,7 @@ fragment EventToEmailConfigFields on EventToEmailConfig {
   }
   channelIds
   emailTemplateId
+  isDefault
 }
 
 fragment EventToWebHookConfigFields on EventToWebHookConfig {
@@ -66,6 +68,9 @@ fragment EventToWebHookConfigFields on EventToWebHookConfig {
   url
   signatureSalt
   basicAuthUsername
+  isDefault
+  hasSignatureSalt
+  hasBasicAuth
 }
 
 query eventActionConfigs(\$input: EventActionConfigSearchInput!) {

@@ -1,0 +1,5 @@
+mutation marketUnassignCustomers($id: String!, $input: MarketUnassignCustomersInput!) {
+  marketUnassignCustomers(id: $id, input: $input) {
+    ...MarketCustomerActionsResponseFields
+  }
+}

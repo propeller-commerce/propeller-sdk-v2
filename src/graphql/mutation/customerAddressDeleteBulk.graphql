@@ -1,0 +1,5 @@
+mutation customerAddressDeleteBulk($input: CustomerAddressBulkDeleteInput!) {
+  customerAddressDeleteBulk(input: $input) {
+    ...AddressBulkDeleteResponseFields
+  }
+}

@@ -1,3 +1,4 @@
+import { ProductBulkDeleteResponse } from '../type/ProductBulkDeleteResponse';
 import { BaseProductCategoryRelationship } from '../type/BaseProductCategoryRelationship';
 import { BaseProductClusterRelationship } from '../type/BaseProductClusterRelationship';
 import { BaseProductsResponse } from '../type/BaseProductsResponse';
@@ -144,6 +145,7 @@ import { document as addSurchargesToProductDoc } from '../generated/operations/a
 import { document as productSurchargesDoc } from '../generated/operations/productSurcharges';
 import { document as attributesByProductIdDoc } from '../generated/operations/attributesByProductId';
 import { document as attributeResultByProductIdDoc } from '../generated/operations/attributeResultByProductId';
+import { document as productDeleteBulkDoc } from '../generated/operations/productDeleteBulk';
 import type { ProductUpdateVariables } from '../generated/operationVariables';
 /**
  Service class for Product-related GraphQL operations
@@ -535,6 +537,14 @@ export function productService(client: GraphQLClient) {
       const result = await runOperation<{ productsRaw: ProductsRawResponse }>(client, productsRawDoc, 'productsRaw', { ...variables });
       return result.data.productsRaw as ProductsRawResponse;
     },
+    /**
+     * Deletes several products. Products that could not be deleted are in `failures`.
+     * @param productIds Product ids
+     */
+    async deleteProducts(productIds: number[]): Promise<ProductBulkDeleteResponse> {
+      const result = await runOperation<{ productDeleteBulk: ProductBulkDeleteResponse }>(client, productDeleteBulkDoc, 'productDeleteBulk', { productIds });
+      return result.data.productDeleteBulk;
+    },
   };
 }
 
@@ -645,4 +655,9 @@ export class ProductService {
   productsBulkAddToCategory(variables: ProductsBulkAddToCategoryVariables): Promise<ProductCategoryRelationship[]> { return this._svc.productsBulkAddToCategory(variables); }
   productsBulkRemoveFromCategory(variables: ProductsBulkRemoveFromCategoryVariables): Promise<boolean> { return this._svc.productsBulkRemoveFromCategory(variables); }
   getProductsRaw(variables: ProductsRawVariables): Promise<ProductsRawResponse> { return this._svc.getProductsRaw(variables); }
+  /**
+   * Deletes several products. Products that could not be deleted are in `failures`.
+   * @param productIds Product ids
+   */
+  deleteProducts(productIds: number[]): Promise<ProductBulkDeleteResponse> { return this._svc.deleteProducts(productIds); }
 }

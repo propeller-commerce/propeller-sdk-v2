@@ -14,6 +14,10 @@ export const document: string = `fragment InventoryResponseFields on InventoryRe
   warehouse {
     ...WarehouseFields
   }
+  allocatedQuantity
+  expectedQuantity
+  freeQuantity
+  economicQuantity
 }
 
 fragment WarehouseFields on Warehouse {

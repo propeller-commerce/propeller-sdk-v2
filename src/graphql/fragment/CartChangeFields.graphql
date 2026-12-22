@@ -1,0 +1,6 @@
+fragment CartChangeFields on CartChange {
+  reason
+  itemId
+  was
+  now
+}

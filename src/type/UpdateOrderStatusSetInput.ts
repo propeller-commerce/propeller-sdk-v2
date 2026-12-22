@@ -8,4 +8,8 @@ export interface UpdateOrderStatusSetInput {
   description?: string;
   /** The ids of the order statuses that will be added to the set */
   orderStatusIds?: number[];
+  /** Priority value for ordering status sets.
+
+    Lower numbers indicate higher priority. Used to determine the order of status sets in listings and grouped displays. Must be a non-negative integer. */
+  priority?: number;
 }

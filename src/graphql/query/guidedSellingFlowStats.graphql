@@ -1,0 +1,5 @@
+query guidedSellingFlowStats($flowId: ID!, $input: GuidedSellingFlowStatsInput) {
+  guidedSellingFlowStats(flowId: $flowId, input: $input) {
+    ...GuidedSellingFlowStatsFields
+  }
+}

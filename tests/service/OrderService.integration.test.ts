@@ -31,8 +31,8 @@ describeLive('OrderService (integration)', () => {
       if (res.items.length > 0) {
         const first = res.items[0];
         expect(typeof first.id).toBe('number');
-        // NEW field: company is present in the type (may be null/undefined).
-        expect('company' in first).toBe(true);
+        expect(first).toHaveProperty('companyId');
+        expect(first.fulfillmentState).toBeTruthy();
       }
     } catch (err) {
       // Admin-role gated deployments may 403 — that is still a well-formed error.
@@ -40,7 +40,7 @@ describeLive('OrderService (integration)', () => {
     }
   });
 
-  it('getOrder exposes the NEW company field on the returned order type', async () => {
+  it('getOrder returns the order with its company id', async () => {
     let firstId: number | undefined;
     try {
       const res = await svc.getOrders({ page: 1, offset: 1 });
@@ -58,8 +58,7 @@ describeLive('OrderService (integration)', () => {
       const order = await svc.getOrder({ orderId: firstId });
       expect(order).toBeTruthy();
       expect(order.id).toBe(firstId);
-      // NEW field: company key exists on the Order shape (value may be null).
-      expect('company' in order).toBe(true);
+      expect(order).toHaveProperty('companyId');
     } catch (err) {
       expect(err).toBeInstanceOf(GraphQLOperationError);
     }

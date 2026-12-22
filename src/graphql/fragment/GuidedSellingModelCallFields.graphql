@@ -1,0 +1,14 @@
+fragment GuidedSellingModelCallFields on GuidedSellingModelCall {
+  id
+  createdAt
+  speculative
+  model
+  effort
+  attempt
+  outcome
+  inputTokens
+  outputTokens
+  cacheReadInputTokens
+  cacheCreationInputTokens
+  latencyMs
+}

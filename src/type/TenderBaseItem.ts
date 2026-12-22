@@ -1,3 +1,4 @@
+import { AttributeBulkCreateType } from './AttributeBulkCreateType';
 import { TaxCode } from '../enum/TaxCode';
 import { TenderItemIncentive } from './TenderItemIncentive';
 import { TenderItemSurcharge } from './TenderItemSurcharge';
@@ -74,4 +75,6 @@ export interface TenderBaseItem {
   incentive?: TenderItemIncentive;
   /** The surcharges applied to this tender item */
   surcharges?: TenderItemSurcharge[];
+  /** Item-level attribute values captured for this tender/order item */
+  attributes?: AttributeBulkCreateType[];
 }

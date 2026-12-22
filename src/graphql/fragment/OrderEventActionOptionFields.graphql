@@ -1,0 +1,8 @@
+fragment OrderEventActionOptionFields on OrderEventActionOption {
+  id
+  action
+  names {
+    ... LocalizedStringFields
+  }
+  isDefault
+}

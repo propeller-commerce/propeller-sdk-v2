@@ -1,0 +1,5 @@
+mutation productDeleteBulk($productIds: [Int!]!) {
+  productDeleteBulk(productIds: $productIds) {
+    ...ProductBulkDeleteResponseFields
+  }
+}

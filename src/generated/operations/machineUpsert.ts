@@ -7,6 +7,15 @@ export const document: string = `fragment SparePartsMachineFields on SparePartsM
   machines {
     ...SparePartsMachineMinimalFields
   }
+  ancestors {
+    id
+    name {
+      ...LocalizedStringFields
+    }
+    slug {
+      ...LocalizedStringFields
+    }
+  }
 }
 
 fragment SparePartsMachineMinimalFields on SparePartsMachine {
@@ -22,6 +31,14 @@ fragment SparePartsMachineMinimalFields on SparePartsMachine {
   }
   slug {
     ...LocalizedStringFields
+  }
+  parentId
+  rootId
+  sortOrder
+  childCount
+  visibility
+  sources {
+    ...SourceFields
   }
 }
 
@@ -69,6 +86,9 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -79,6 +99,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment SparePartsResponseFields on SparePartsResponse {
@@ -95,6 +120,9 @@ fragment SparePartsResponseFields on SparePartsResponse {
   maxPrice
   filters(input: \$filterAvailableAttributeInput) {
     ...AttributeFilterFields
+  }
+  filterCoverage {
+    ...FilterCoverageFields
   }
 }
 
@@ -161,6 +189,7 @@ fragment IBaseProductFields on IBaseProduct {
   metadataCanonicalUrls {
     ...LocalizedStringFields
   }
+  exclusive
 }
 
 fragment ProductGridFields on Product {
@@ -262,7 +291,24 @@ fragment ProductInventoryFields on ProductInventory {
     location
     nextDeliveryDate
     notes
+    allocatedQuantity
+    expectedQuantity
+    freeQuantity
+    economicQuantity
   }
+  totalAllocatedQuantity
+  localAllocatedQuantity
+  supplierAllocatedQuantity
+  totalExpectedQuantity
+  localExpectedQuantity
+  supplierExpectedQuantity
+  totalFreeQuantity
+  localFreeQuantity
+  supplierFreeQuantity
+  totalEconomicQuantity
+  localEconomicQuantity
+  supplierEconomicQuantity
+  nextExpectedDeliveryDate
 }
 
 fragment ProductMediaImagesOnlyFields on ProductMedia {
@@ -405,6 +451,12 @@ fragment AttributeFilterFields on AttributeFilter {
     min
     max
   }
+}
+
+fragment FilterCoverageFields on FilterCoverage {
+  limit
+  totalMatching
+  truncated
 }
 
 mutation machineUpsert(\$input: UpsertSparePartsMachineInput!, \$language: String, \$sparePartsMachineProductSearchInput: SparePartsMachineProductSearchInput, \$filterAvailableAttributeInput: FilterAvailableAttributeInput, \$imageVariantFilters: TransformationsInput!, \$priceCalculateProductInput: PriceCalculateProductInput, \$imageSearchFilters: MediaImageProductSearchInput, \$attributeResultSearchInput: AttributeResultSearchInput) {

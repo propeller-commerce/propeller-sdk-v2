@@ -1,0 +1,11 @@
+mutation guidedSellingStep($input: GuidedSellingStepInput!) {
+  guidedSellingStep(input: $input) {
+    __typename
+    ... on GuidedSellingQuestion {
+      ...GuidedSellingQuestionFields
+    }
+    ... on GuidedSellingAdvice {
+      ...GuidedSellingAdviceFields
+    }
+  }
+}

@@ -13,4 +13,7 @@ fragment EventToWebHookConfigFields on EventToWebHookConfig {
   url
   signatureSalt
   basicAuthUsername
+  isDefault
+  hasSignatureSalt
+  hasBasicAuth
 }

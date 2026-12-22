@@ -11,7 +11,7 @@ import { AttributeDescriptionCreateInput } from '../type/AttributeDescriptionCre
 import { AttributeDescriptionUpdateInput } from '../type/AttributeDescriptionUpdateInput';
 import { AttributeDescriptionCsvInput } from '../type/AttributeDescriptionCsvInput';
 import { CsvImportResponse } from '../type/CsvImportResponse';
-import { BulkDeleteResponse } from '../type/BulkDeleteResponse';
+import { AttributeDescriptionBulkDeleteResponse } from '../type/AttributeDescriptionBulkDeleteResponse';
 import { GraphQLClient } from '../client/GraphQLClient';
 import { runOperation } from './runOperation';
 import { document as attributeDoc } from '../generated/operations/attribute';
@@ -187,11 +187,11 @@ export function attributeService(client: GraphQLClient) {
     /**
        Deletes multiple attribute descriptions by IDs
        * @param ids Array of AttributeDescription IDs to delete
-       * @returns Promise<BulkDeleteResponse> Bulk delete result
+       * @returns Promise<AttributeDescriptionBulkDeleteResponse> Bulk delete result
        */
-    async deleteAttributeDescriptionBulk(ids: string[]): Promise<BulkDeleteResponse> {
-      const result = await runOperation<{ attributeDescriptionDeleteBulk: BulkDeleteResponse }>(client, attributeDescriptionDeleteBulkDoc, 'attributeDescriptionDeleteBulk', { ids });
-      return result.data.attributeDescriptionDeleteBulk as BulkDeleteResponse;
+    async deleteAttributeDescriptionBulk(ids: string[]): Promise<AttributeDescriptionBulkDeleteResponse> {
+      const result = await runOperation<{ attributeDescriptionDeleteBulk: AttributeDescriptionBulkDeleteResponse }>(client, attributeDescriptionDeleteBulkDoc, 'attributeDescriptionDeleteBulk', { ids });
+      return result.data.attributeDescriptionDeleteBulk as AttributeDescriptionBulkDeleteResponse;
     },
     /**
        Imports attribute descriptions via CSV
@@ -297,7 +297,7 @@ export class AttributeService {
    * Deletes multiple attribute descriptions by IDs
    * @param ids Array of AttributeDescription IDs to delete
    */
-  deleteAttributeDescriptionBulk(ids: string[]): Promise<BulkDeleteResponse> { return this._svc.deleteAttributeDescriptionBulk(ids); }
+  deleteAttributeDescriptionBulk(ids: string[]): Promise<AttributeDescriptionBulkDeleteResponse> { return this._svc.deleteAttributeDescriptionBulk(ids); }
   /**
    * Imports attribute descriptions via CSV
    * @param input CSV import input data

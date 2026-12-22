@@ -1,0 +1,5 @@
+fragment TenantTeardownFinalizeStepFields on TenantTeardownFinalizeStep {
+  step
+  status
+  reason
+}

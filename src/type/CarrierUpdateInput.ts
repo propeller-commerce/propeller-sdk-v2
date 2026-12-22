@@ -10,7 +10,10 @@ export interface CarrierUpdateInput {
   type?: CarrierType;
   /** Carrier descriptions per language */
   descriptions?: LocalizedStringInput[];
-  /** Carrier specific shipping cost */
+  /**
+   * Carrier specific shipping cost
+   * @deprecated Deprecated in favor of Propeller's business rule builder, where logic can be set up for carriers and more complex use cases
+   */
   shippingCost?: number;
   /** Track and Trace redirect URL */
   trackAndTraceURL?: string;

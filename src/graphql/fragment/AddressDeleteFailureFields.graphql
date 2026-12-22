@@ -1,0 +1,4 @@
+fragment AddressDeleteFailureFields on AddressDeleteFailure {
+  addressId
+  reason
+}

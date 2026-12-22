@@ -15,7 +15,10 @@ export interface UpdateWarehouseInput {
   isStore?: boolean;
   /** Warehouse isPickupLocation status */
   isPickupLocation?: boolean;
-  /** Optional warehouse shopId! Default value will be internally inferred from the appropriate channel */
+  /**
+   * Optional warehouse shopId! Default value will be internally inferred from the appropriate channel
+   * @deprecated Shop is deprecated and field is to be removed in a future version
+   */
   shopId?: number;
   /** Warehouse business hours per week day
     Example:

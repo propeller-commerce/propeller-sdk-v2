@@ -53,4 +53,5 @@ fragment AdminUserFields on AdminUser {
     lastModifiedByAdminUserId
     createdByAdminUserId
   }
+  mfaRequired
 }

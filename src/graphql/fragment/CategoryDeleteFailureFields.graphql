@@ -1,0 +1,5 @@
+fragment CategoryDeleteFailureFields on CategoryDeleteFailure {
+  key
+  categoryId
+  reason
+}

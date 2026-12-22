@@ -1,0 +1,10 @@
+fragment GuidedSellingClusterOptionFields on GuidedSellingClusterOption {
+  clusterOptionId
+  name
+  description
+  isRequired
+  defaultProductId
+  products {
+    ... GuidedSellingOptionProductFields
+  }
+}

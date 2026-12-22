@@ -6,4 +6,5 @@ fragment RestApiKeyFields on RestApiKey {
   active
   createdAt
   lastModifiedAt
+  retrievableOnCreationOnly
 }

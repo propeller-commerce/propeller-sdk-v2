@@ -23,5 +23,5 @@ export interface BaseProductCategoryRelationship {
   /** Reference to the underlying record in the shared product/cluster model. */
   baseProduct: IBaseProduct;
   /** Primary category associated with the product. */
-  category: Category;
+  category?: Category;
 }

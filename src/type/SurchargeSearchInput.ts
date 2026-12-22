@@ -7,7 +7,10 @@ import { DateSearchInput } from './DateSearchInput';
 export interface SurchargeSearchInput {
   /** Only search for surcharges of the type provided */
   type?: SurchargeType;
-  /** Only search for surcharges with taxCode provided */
+  /**
+   * Only search for surcharges with taxCode provided
+   * @deprecated Use taxCodeValue instead.
+   */
   taxCode?: TaxCode;
   /** Only search for already enabled surcharges */
   enabled?: boolean;

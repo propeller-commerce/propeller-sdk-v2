@@ -1,0 +1,15 @@
+fragment GuidedSellingFlowVersionFields on GuidedSellingFlowVersion {
+  id
+  flowId
+  version
+  status
+  createdAt
+  publishedAt
+  createdBy
+  warmStatus
+  warmError
+  warmedAt
+  content {
+    ... GuidedSellingFlowVersionContentFields
+  }
+}

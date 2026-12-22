@@ -9,4 +9,5 @@ fragment GqlApiKeyFields on GqlApiKey {
   channelId
   createdAt
   lastModifiedAt
+  retrievableOnCreationOnly
 }

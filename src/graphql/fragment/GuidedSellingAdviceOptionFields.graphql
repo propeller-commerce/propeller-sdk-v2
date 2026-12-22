@@ -1,0 +1,6 @@
+fragment GuidedSellingAdviceOptionFields on GuidedSellingAdviceOption {
+  clusterOptionId
+  productId
+  quantity
+  isRequired
+}

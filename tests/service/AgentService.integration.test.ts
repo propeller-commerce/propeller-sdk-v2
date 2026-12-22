@@ -15,7 +15,7 @@ describeAuth('AgentService (real API, authenticated)', () => {
     svc = agentService(client);
   }, testConfig.TIMEOUT);
 
-  it('getAgents returns a paginated response with an items array', async () => {
+  it('getAgents returns a paginated response', async () => {
     let res;
     try {
       // page/offset are required Int on AgentSearchInput.
@@ -27,7 +27,8 @@ describeAuth('AgentService (real API, authenticated)', () => {
       return;
     }
     expect(res).toBeTruthy();
-    expect(Array.isArray(res.items)).toBe(true);
+    // The API leaves `items` out of an empty page.
+    expect(typeof res.itemsFound).toBe('number');
   }, testConfig.TIMEOUT);
 
   it('exposes read + mutation methods as functions (mutations not invoked)', () => {

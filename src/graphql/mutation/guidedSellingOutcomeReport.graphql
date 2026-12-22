@@ -1,0 +1,3 @@
+mutation guidedSellingOutcomeReport($input: GuidedSellingOutcomeInput!) {
+  guidedSellingOutcomeReport(input: $input)
+}

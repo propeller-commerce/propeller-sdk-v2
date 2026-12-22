@@ -41,7 +41,6 @@ export const document: string = `fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -545,6 +544,23 @@ fragment PurchaseAuthorizationConfigFields on PurchaseAuthorizationConfig {
   }
 }
 
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}
+
+fragment LocalizedStringFields on LocalizedString {
+  language
+  value
+}
+
 fragment CustomerFields on Customer {
   customerId
   addresses {
@@ -591,7 +607,6 @@ fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }
@@ -601,9 +616,39 @@ query viewer(\$contactAttributesInput: AttributeResultSearchInput, \$contactPACo
     __typename
     ... on Contact {
       ...ContactFields
+      lastLoginAt
+      loginCount
+      lastActiveAt
+      company {
+        defaultMarket {
+          ...MarketMinimalFields
+        }
+        markets {
+          ...MarketMinimalFields
+        }
+      }
+      companies(input: \$contactCompaniesSearchInput) {
+        items {
+          defaultMarket {
+            ...MarketMinimalFields
+          }
+          markets {
+            ...MarketMinimalFields
+          }
+        }
+      }
     }
     ... on Customer {
       ...CustomerFields
+      lastLoginAt
+      loginCount
+      lastActiveAt
+      defaultMarket {
+        ...MarketMinimalFields
+      }
+      markets {
+        ...MarketMinimalFields
+      }
     }
   }
 }`;

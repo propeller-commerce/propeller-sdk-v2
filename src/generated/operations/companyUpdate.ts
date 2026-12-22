@@ -430,7 +430,6 @@ fragment ContactListFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId

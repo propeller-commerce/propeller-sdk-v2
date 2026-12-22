@@ -13,6 +13,11 @@ export const document: string = `fragment TenantFields on Tenant {
   quoteDefaultExpiryPeriodDays
   defaultAppLanguage
   defaultDataLanguage
+  priceDecimals
+  forceMfa
+  passwordActionUrl
+  allowSourceEditing
+  allowSalesHubCustomers
 }
 
 mutation tenantUpdate(\$input: TenantUpdateInput!, \$id: String) {

@@ -1,0 +1,7 @@
+fragment MarketCompanyActionFields on MarketCompanyAction {
+  key
+  lookupKey
+  companyId
+  success
+  message
+}

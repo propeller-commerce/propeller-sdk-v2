@@ -29,6 +29,9 @@ export const document: string = `fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -39,6 +42,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 mutation mediaImageUpdate(\$input: UpdateMediaImageInput!, \$language: String, \$imageVariantFilters: TransformationsInput!) {

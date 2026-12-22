@@ -6,4 +6,13 @@ fragment SparePartsMachineFields on SparePartsMachine {
   machines {
     ... SparePartsMachineMinimalFields
   }
+  ancestors {
+    id
+    name {
+      ... LocalizedStringFields
+    }
+    slug {
+      ... LocalizedStringFields
+    }
+  }
 }

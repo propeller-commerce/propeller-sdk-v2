@@ -21,4 +21,12 @@ export interface BatchMetricsTenantResponse {
   pendingBatches: BatchMetricsQueueSummary;
   /** categoryFanout field */
   categoryFanout: BatchMetricsQueueSummary;
+  /** Documents indexed by jobs that completed without failures (last 24h) */
+  indexedDocuments: number;
+  /** When the last job completed without failures */
+  lastIndexedTime?: string;
+  /** Jobs that failed or completed with failures (last 24h) */
+  failedBatchCount: number;
+  /** Of pendingIds, those from single-entity changes (high priority) */
+  pendingPriorityIds: number;
 }

@@ -1,3 +1,4 @@
+import { AttributeBulkCreateType } from './AttributeBulkCreateType';
 import { TaxCode } from '../enum/TaxCode';
 import { Product } from './Product';
 import { TenderItemIncentive } from './TenderItemIncentive';
@@ -111,4 +112,6 @@ export interface TenderMainItem extends ITenderBaseItem {
   attributedSaleDiscountSum: number;
   /** Margin percentage calculated based on tender/order total discount. Includes item specific incentives and extra costs */
   attributedSaleMarginSum: number;
+  /** Item-level attribute values captured for this tender/order item */
+  attributes?: AttributeBulkCreateType[];
 }

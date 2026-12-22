@@ -13,4 +13,12 @@ export interface PricesheetUpdateInput {
   priority?: number;
   /** Pricesheet readonly. */
   readonly?: boolean;
+  /** Company ids */
+  companyIds?: number[];
+  /** Contact ids */
+  contactIds?: number[];
+  /** Customer ids */
+  customerIds?: number[];
+  /** Usergroups */
+  usergroups?: string[];
 }

@@ -1,0 +1,7 @@
+fragment AttributeDescriptionBulkDeleteResponseFields on AttributeDescriptionBulkDeleteResponse {
+  deletedIds
+  failedIds
+  failures {
+    ... AttributeDescriptionDeleteFailureFields
+  }
+}

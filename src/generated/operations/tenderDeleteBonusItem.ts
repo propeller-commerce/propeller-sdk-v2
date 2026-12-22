@@ -259,6 +259,10 @@ export const document: string = `fragment TenderFields on Tender {
   company {
     ...CompanyFields
   }
+  fulfillmentState
+  appliedIncentives {
+    ...TenderIncentiveFields
+  }
 }
 
 fragment OrderStatusFields on OrderStatus {
@@ -419,6 +423,7 @@ fragment IBaseProductFields on IBaseProduct {
   metadataCanonicalUrls {
     ...LocalizedStringFields
   }
+  exclusive
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -730,7 +735,24 @@ fragment ProductInventoryFields on ProductInventory {
     location
     nextDeliveryDate
     notes
+    allocatedQuantity
+    expectedQuantity
+    freeQuantity
+    economicQuantity
   }
+  totalAllocatedQuantity
+  localAllocatedQuantity
+  supplierAllocatedQuantity
+  totalExpectedQuantity
+  localExpectedQuantity
+  supplierExpectedQuantity
+  totalFreeQuantity
+  localFreeQuantity
+  supplierFreeQuantity
+  totalEconomicQuantity
+  localEconomicQuantity
+  supplierEconomicQuantity
+  nextExpectedDeliveryDate
 }
 
 fragment ProductMediaImagesOnlyFields on ProductMedia {
@@ -777,11 +799,19 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment CategoryMinimalFields on Category {
@@ -906,6 +936,9 @@ fragment MediaVideoFields on MediaVideo {
     uri
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment MediaDocumentFields on MediaDocument {
@@ -931,6 +964,9 @@ fragment MediaDocumentFields on MediaDocument {
     language
     originalUrl
     mimeType
+  }
+  sources {
+    ...SourceFields
   }
 }
 
@@ -1102,7 +1138,6 @@ fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -1518,7 +1553,6 @@ fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }
@@ -1582,7 +1616,6 @@ fragment ContactListFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -1597,6 +1630,27 @@ fragment ContactListFields on Contact {
     start
     end
   }
+}
+
+fragment TenderIncentiveFields on TenderIncentive {
+  businessRuleId
+  name
+  action
+  affectedOrderItemUuids
+  params {
+    ...TenderIncentiveParamsFields
+  }
+}
+
+fragment TenderIncentiveParamsFields on TenderIncentiveParams {
+  quantity
+  price
+  productId
+  discount
+  discountType
+  valuePoints
+  repeat
+  actionCode
 }
 
 mutation tenderDeleteBonusItem(\$id: String!, \$itemId: String!, \$attributeResultSearchInput: AttributeResultSearchInput, \$priceCalculateProductInput: PriceCalculateProductInput, \$userBulkPriceProductInput: UserBulkPriceProductInput, \$imageSearchFilters: MediaImageProductSearchInput, \$language: String, \$imageVariantFilters: TransformationsInput!, \$mediaVideoSearchInput: MediaVideoProductSearchInput, \$mediaDocumentSearchInput: MediaDocumentProductSearchInput, \$contactAttributesInput: AttributeResultSearchInput, \$contactCompaniesSearchInput: ContactCompaniesSearchInput, \$contactPAConfigInput: ContactPurchaseAuthorizationConfigSearchInput, \$companyAttributesInput: AttributeResultSearchInput, \$customerAttributesInput: AttributeResultSearchInput, \$contactSearchArguments: ContactSearchArguments) {

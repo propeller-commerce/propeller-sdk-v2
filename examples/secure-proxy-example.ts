@@ -14,7 +14,7 @@ import { createClient, productService } from '@propeller-commerce/propeller-sdk-
 
 /*
 const insecureClient = createClient({
-  endpoint: 'https://external-api.propeller.com/graphql',
+  endpoint: 'https://api.helice.cloud/v2/graphql',
   securityMode: 'direct', // ⚠️ INSECURE - API keys exposed in client code
   apiKey: 'your-api-key-here', // ⚠️ VISIBLE IN BROWSER DEV TOOLS
   timeout: 30000,

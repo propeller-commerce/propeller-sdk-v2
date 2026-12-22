@@ -1,0 +1,7 @@
+fragment GuidedSellingConversationAnswerFields on GuidedSellingConversationAnswer {
+  questionId
+  question
+  optionId
+  answer
+  typed
+}

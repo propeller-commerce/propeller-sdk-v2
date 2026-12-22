@@ -28,4 +28,7 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ... SourceFields
+  }
 }

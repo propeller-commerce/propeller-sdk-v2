@@ -1,3 +1,4 @@
+import { Source } from './Source';
 import { LocalizedString } from './LocalizedString';
 import { LocalizedStringArray } from './LocalizedStringArray';
 import { LocalizedAttachment } from './LocalizedAttachment';
@@ -31,4 +32,10 @@ export interface MediaAttachment {
   companyId?: number;
   /** Unique customer identifier that the attachment relates to. [Cannot use it together with companyId] */
   customerId?: number;
+  /** The companies whose contacts can open this machine document: those its machine's top-level machine is assigned to. Only for a machine document that is shared, and only for a caller who sees every machine document (a product viewer role); null otherwise. */
+  companyIds?: number[];
+  /** The customers who can open this machine document: those its machine's top-level machine is assigned to. Only for a machine document that is shared, and only for a caller who sees every machine document (a product viewer role); null otherwise. */
+  customerIds?: number[];
+  /** The attachment's keys in other systems: each a source system (name) and the attachment's id there. A shared machine document and an order attachment hold keys (an order attachment gets them from the REST bulk import); a machine document stored with an owner has none. */
+  sources: Source[];
 }

@@ -30,6 +30,7 @@ fragment OrderStatusSetFields on OrderStatusSet {
     createdAt
     lastModifiedAt
   }
+  priority
 }
 
 query orderStatusSets(\$input: OrderStatusSetsSearchInput) {

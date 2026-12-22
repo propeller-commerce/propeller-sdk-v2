@@ -1,3 +1,6 @@
+import { AttributeBulkCreateType } from './AttributeBulkCreateType';
+import { FulfillmentState } from '../enum/FulfillmentState';
+import { TenderIncentive } from './TenderIncentive';
 import { OrderType } from '../enum/OrderType';
 import { TenderAddress } from './TenderAddress';
 import { TenderMainItem } from './TenderMainItem';
@@ -147,4 +150,10 @@ export interface Tender {
   createdByCustomerId?: number;
   /** Source revision number when tender was created from existing revision */
   createdFromRevisionNumber?: number;
+  /** Whether the order is not, partially or fully shipped. Computed on read by comparing each product line's ordered quantity with the quantity on dispatched shipments (IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, PARTIALLY_DELIVERED, FAILED_DELIVERY, EXCEPTION or no status); surcharge and incentive lines are not counted. Null for a tender that has no order yet */
+  fulfillmentState?: FulfillmentState;
+  /** Incentive rules that apply to this tender, as of the last time incentives were applied. Stored on the order when the tender is processed. */
+  appliedIncentives?: TenderIncentive[];
+  /** Order-level attribute values captured for this tender/order */
+  attributes?: AttributeBulkCreateType[];
 }

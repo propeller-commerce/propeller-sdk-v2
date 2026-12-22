@@ -1,0 +1,7 @@
+fragment CategoryBulkDeleteResponseFields on CategoryBulkDeleteResponse {
+  deletedIds
+  failedIds
+  failures {
+    ... CategoryDeleteFailureFields
+  }
+}

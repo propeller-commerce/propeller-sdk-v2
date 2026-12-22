@@ -1,0 +1,11 @@
+mutation sparePartMoveBelow($id: ID!, $targetId: ID!) {
+  sparePartMoveBelow(id: $id, targetId: $targetId) {
+    id
+    sku
+    quantity
+    sortOrder
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

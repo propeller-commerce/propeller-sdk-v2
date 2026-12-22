@@ -1,0 +1,5 @@
+mutation guidedSellingFlowVersionCreate($flowId: ID!, $input: GuidedSellingFlowVersionCreateInput!) {
+  guidedSellingFlowVersionCreate(flowId: $flowId, input: $input) {
+    ...GuidedSellingFlowVersionFields
+  }
+}

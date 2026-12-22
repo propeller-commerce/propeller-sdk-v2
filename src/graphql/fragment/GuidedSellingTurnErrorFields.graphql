@@ -1,0 +1,5 @@
+fragment GuidedSellingTurnErrorFields on GuidedSellingTurnError {
+  code
+  reason
+  retryable
+}

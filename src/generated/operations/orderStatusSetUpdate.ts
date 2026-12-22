@@ -18,6 +18,7 @@ export const document: string = `fragment OrderStatusSetFields on OrderStatusSet
     createdAt
     lastModifiedAt
   }
+  priority
 }
 
 mutation orderStatusSetUpdate(\$id: Int!, \$input: UpdateOrderStatusSetInput!) {

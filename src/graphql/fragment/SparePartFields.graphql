@@ -9,4 +9,5 @@ fragment SparePartFields on SparePart {
     ... on Cluster { ...ClusterGridFields }
     ... on Product { ...ProductGridFields }
   }
+  # No sortOrder: the API returns null for it although it is non-null, which drops the whole part.
 }

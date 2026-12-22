@@ -1,0 +1,4 @@
+fragment BatchMetricsEventBacklogFields on BatchMetricsEventBacklog {
+  eventType
+  pendingEvents
+}

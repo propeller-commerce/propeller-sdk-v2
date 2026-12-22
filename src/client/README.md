@@ -20,7 +20,7 @@ import { initializeClient } from './client';
 
 // Initialize with your API configuration
 initializeClient({
-  endpoint: 'https://api.propeller.com/graphql',
+  endpoint: 'https://api.helice.cloud/v2/graphql',
   apiKey: 'your-api-key',
   orderEditorApiKey: 'your-order-editor-key',
   timeout: 30000
@@ -158,7 +158,7 @@ You can use environment variables for configuration:
 import { initializeClient } from './client';
 
 initializeClient({
-  endpoint: process.env.GRAPHQL_ENDPOINT || 'https://api.propeller.com/graphql',
+  endpoint: process.env.GRAPHQL_ENDPOINT || 'https://api.helice.cloud/v2/graphql',
   apiKey: process.env.API_KEY,
   orderEditorApiKey: process.env.ORDER_EDITOR_API_KEY,
   timeout: parseInt(process.env.REQUEST_TIMEOUT || '30000')
@@ -171,7 +171,7 @@ initializeClient({
 
 ```typescript
 initializeClient({
-  endpoint: 'https://api.propeller.com/graphql',
+  endpoint: 'https://api.helice.cloud/v2/graphql',
   apiKey: 'your-api-key',
   headers: {
     'X-Custom-Header': 'value',

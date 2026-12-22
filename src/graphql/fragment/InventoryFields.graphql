@@ -10,4 +10,8 @@ fragment InventoryFields on Inventory {
   location
   nextDeliveryDate
   notes
+  allocatedQuantity
+  expectedQuantity
+  freeQuantity
+  economicQuantity
 }

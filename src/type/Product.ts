@@ -177,4 +177,6 @@ export interface Product extends IBaseProduct {
   crossUpsells: CrossupsellsResponse;
   /** Relationships that link the product to its categories, including the default-category flag. */
   categoryRelations: BaseProductCategoryRelationship[];
+  /** Hides the record from everyone until an EXCLUSIVE orderlist grants it. Distinct from hidden, which withdraws the record from everyone and cannot be granted. */
+  exclusive: YesNo;
 }

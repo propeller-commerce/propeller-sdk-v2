@@ -11,4 +11,5 @@ fragment EventToEmailConfigFields on EventToEmailConfig {
   }
   channelIds
   emailTemplateId
+  isDefault
 }

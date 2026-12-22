@@ -13,4 +13,8 @@ fragment InventoryResponseFields on InventoryResponse {
   warehouse {
     ... WarehouseFields
   }
+  allocatedQuantity
+  expectedQuantity
+  freeQuantity
+  economicQuantity
 }

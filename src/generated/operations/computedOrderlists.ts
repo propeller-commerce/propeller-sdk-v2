@@ -6,6 +6,8 @@ export const document: string = `fragment ComputedOrderlistsResponseFields on Co
   negativeOrderListsClusterIds
   positiveOrderlistsCount
   negativeOrderlistsCount
+  exclusiveGrantProductIds
+  exclusiveGrantClusterIds
 }
 
 query computedOrderlists(\$input: ComputedOrderlistsInput!) {

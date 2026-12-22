@@ -14,6 +14,9 @@ export const document: string = `fragment EventToWebHookConfigFields on EventToW
   url
   signatureSalt
   basicAuthUsername
+  isDefault
+  hasSignatureSalt
+  hasBasicAuth
 }
 
 fragment LocalizedStringFields on LocalizedString {

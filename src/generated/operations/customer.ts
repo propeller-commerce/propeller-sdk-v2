@@ -45,7 +45,6 @@ export const document: string = `fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }
@@ -454,8 +453,34 @@ fragment FavoriteListOnlyFields on FavoriteList {
   }
 }
 
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}
+
+fragment LocalizedStringFields on LocalizedString {
+  language
+  value
+}
+
 query customer(\$id: Int!, \$customerAttributesInput: AttributeResultSearchInput) {
   customer(id: \$id) {
     ...CustomerFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
 }`;

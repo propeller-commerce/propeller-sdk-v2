@@ -1,0 +1,5 @@
+query tenantTeardownStatus($workflowId: String!) {
+  tenantTeardownStatus(workflowId: $workflowId) {
+    ...TenantTeardownResultFields
+  }
+}

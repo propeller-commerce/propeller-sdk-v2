@@ -42,4 +42,6 @@ fragment OrderDataFields on Order {
     manufacturerCode
     eanCode
   }
+  actionCode
+  fulfillmentState
 }

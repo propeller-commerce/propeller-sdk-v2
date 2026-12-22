@@ -1,0 +1,4 @@
+fragment PriceLineErrorFields on PriceLineError {
+  code
+  message
+}

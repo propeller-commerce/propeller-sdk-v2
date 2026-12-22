@@ -1,5 +1,7 @@
 mutation discountUpdate($id: String!, $input: DiscountUpdateInput!) {
   discountUpdate(id: $id, input: $input) {
     ...DiscountFields
+    # Only here, not in DiscountFields: that fragment is part of the product prices shoppers see.
+    costPrice
   }
 }

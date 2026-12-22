@@ -1,0 +1,6 @@
+fragment MachineBulkUpsertResultFields on MachineBulkUpsertResult {
+  source
+  sourceId
+  id
+  action
+}

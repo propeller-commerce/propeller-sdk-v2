@@ -18,6 +18,7 @@ export const document: string = `fragment OrderStatusSetFields on OrderStatusSet
     createdAt
     lastModifiedAt
   }
+  priority
 }
 
 query orderStatusSet(\$input: OrderStatusSetSearchByInput!) {

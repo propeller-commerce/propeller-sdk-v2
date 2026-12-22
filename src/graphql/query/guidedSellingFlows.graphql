@@ -1,0 +1,5 @@
+query guidedSellingFlows($input: GuidedSellingFlowSearchInput) {
+  guidedSellingFlows(input: $input) {
+    ...GuidedSellingFlowResponseFields
+  }
+}

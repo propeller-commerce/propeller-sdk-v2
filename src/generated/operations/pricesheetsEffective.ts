@@ -106,7 +106,6 @@ fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -656,7 +655,6 @@ fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }
@@ -720,7 +718,6 @@ fragment ContactListFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId

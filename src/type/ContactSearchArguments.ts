@@ -33,4 +33,14 @@ export interface ContactSearchArguments {
   term?: string;
   /** Fields the term searches. Text fields match by case-insensitive substring; the ID field matches by exact id (numeric terms only). When omitted, contact text fields are searched. */
   termFields?: ContactTermField[];
+  /** Date range filter on the most recent login. Users who never logged in do not match */
+  lastLoginAt?: DateSearchInput;
+  /** When true, only users who never logged in; when false, only users who logged in at least once */
+  neverLoggedIn?: boolean;
+  /** Only users without a login on or after this date, including users who never logged in */
+  notLoggedInSince?: string;
+  /** Date range filter on the last activity. Users without recorded activity do not match */
+  lastActiveAt?: DateSearchInput;
+  /** Only users without activity on or after this date, including users without recorded activity */
+  notActiveSince?: string;
 }

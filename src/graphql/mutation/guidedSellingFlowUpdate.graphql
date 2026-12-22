@@ -1,0 +1,5 @@
+mutation guidedSellingFlowUpdate($id: ID!, $input: GuidedSellingFlowUpdateInput!) {
+  guidedSellingFlowUpdate(id: $id, input: $input) {
+    ...GuidedSellingFlowFields
+  }
+}

@@ -1,0 +1,12 @@
+fragment GuidedSellingSettingsFields on GuidedSellingSettings {
+  language
+  languages
+  opener {
+    ... GuidedSellingOpenerFields
+  }
+  freeText
+  maxQuestions
+  model {
+    ... GuidedSellingModelFields
+  }
+}

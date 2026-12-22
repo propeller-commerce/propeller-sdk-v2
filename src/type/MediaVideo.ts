@@ -1,3 +1,4 @@
+import { Source } from './Source';
 import { LocalizedString } from './LocalizedString';
 import { LocalizedStringArray } from './LocalizedStringArray';
 import { LocalizedVideo } from './LocalizedVideo';
@@ -31,4 +32,6 @@ export interface MediaVideo {
   priority?: number;
   /** List of video objects */
   videos?: LocalizedVideo[];
+  /** The video's keys in other systems: each a source system (name) and the video's id there, the keys the REST bulk endpoints stored included. */
+  sources: Source[];
 }

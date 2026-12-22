@@ -1,3 +1,4 @@
+import { OrderIncentiveInput } from './OrderIncentiveInput';
 import { OrderType } from '../enum/OrderType';
 import { OrderExportStatus } from '../enum/OrderExportStatus';
 import { SourceInput } from './SourceInput';
@@ -30,7 +31,10 @@ export interface OrderCreateInput {
   recipientLastName?: string;
   /** Company name of the Recipient [USED FOR ORDER SEARCH ONLY] */
   recipientCompany?: string;
-  /** ID of the Order in an external system */
+  /**
+   * ID of the Order in an external system
+   * @deprecated Use sources instead
+   */
   externalId?: string;
   /** Status of the Order */
   status: string;
@@ -74,7 +78,10 @@ export interface OrderCreateInput {
   exportStatus?: OrderExportStatus;
   /** Order export message */
   exportMessage?: string;
-  /** The ID of the shop the Order belongs to */
+  /**
+   * The ID of the shop the Order belongs to
+   * @deprecated Use channelId instead
+   */
   shopId: number;
   /** The ID of the Cart the Order belongs to */
   cartId?: string;
@@ -88,4 +95,8 @@ export interface OrderCreateInput {
   total: OrderTotalInput;
   /** Order Addresses. Expected exactly 1 invoice and 1 delivery type of address. Default empty addresses will be created if not provided */
   addresses?: OrderCreateAddressInput[];
+  /** Incentive rules that applied to the order.
+
+Replaces the stored list. Omit the field to keep the stored list; send null or an empty list to clear it. Normally written by the order calculation when a cart or tender is processed into an order. */
+  appliedIncentives?: OrderIncentiveInput[];
 }

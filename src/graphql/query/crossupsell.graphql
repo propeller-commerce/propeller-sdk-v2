@@ -1,5 +1,5 @@
-query crossupsell($id: String!, $priceCalculateProductInput: PriceCalculateProductInput, $imageSearchFilters: MediaImageProductSearchInput, $language: String, $imageVariantFilters: TransformationsInput!, $attributeResultSearchInput: AttributeResultSearchInput) {
-  crossupsell(id: $id) {
+query crossupsell($id: String!, $companyId: Int, $priceCalculateProductInput: PriceCalculateProductInput, $imageSearchFilters: MediaImageProductSearchInput, $language: String, $imageVariantFilters: TransformationsInput!, $attributeResultSearchInput: AttributeResultSearchInput) {
+  crossupsell(id: $id, companyId: $companyId) {
     ...CrossupsellFields
   }
 }

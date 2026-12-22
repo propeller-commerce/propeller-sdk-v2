@@ -10,6 +10,7 @@ export const document: string = `fragment BusinessRuleFieldDefinitionGroupFields
     }
     path
     type
+    attributeClasses
   }
 }
 
@@ -18,8 +19,11 @@ fragment LocalizedStringFields on LocalizedString {
   value
 }
 
-query businessRuleFieldDefinitions(\$name: String!) {
-  businessRuleFieldDefinitions(name: \$name) {
+query businessRuleFieldDefinitions(\$name: String!, \$includeAttributeExpressions: Boolean) {
+  businessRuleFieldDefinitions(
+    name: \$name
+    includeAttributeExpressions: \$includeAttributeExpressions
+  ) {
     ...BusinessRuleFieldDefinitionGroupFields
   }
 }`;

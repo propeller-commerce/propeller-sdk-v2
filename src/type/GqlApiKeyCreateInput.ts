@@ -11,4 +11,6 @@ export interface GqlApiKeyCreateInput {
   roles?: GqlApiKeyRoleInput[];
   /** Channel ID associated with this API key, if not provided, the default channel will be used */
   channelId?: number;
+  /** If true, the key value is returned only in this creation response and can never be retrieved again. Cannot be changed after creation. */
+  retrievableOnCreationOnly?: boolean;
 }

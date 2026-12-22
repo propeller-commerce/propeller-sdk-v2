@@ -1,0 +1,5 @@
+mutation categoryDeleteBulk($categoryIds: [Int!]!) {
+  categoryDeleteBulk(categoryIds: $categoryIds) {
+    ...CategoryBulkDeleteResponseFields
+  }
+}

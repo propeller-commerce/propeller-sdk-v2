@@ -1,0 +1,5 @@
+mutation machineAddParts($id: ID, $source: String, $sourceId: String, $input: MachineAddPartsInput!, $language: String, $sparePartsMachineProductSearchInput: SparePartsMachineProductSearchInput, $filterAvailableAttributeInput: FilterAvailableAttributeInput, $imageVariantFilters: TransformationsInput!, $priceCalculateProductInput: PriceCalculateProductInput, $imageSearchFilters: MediaImageProductSearchInput, $attributeResultSearchInput: AttributeResultSearchInput) {
+  machineAddParts(id: $id, source: $source, sourceId: $sourceId, input: $input) {
+    ...SparePartsMachineFields
+  }
+}

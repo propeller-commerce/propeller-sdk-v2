@@ -1,0 +1,7 @@
+fragment AddressBulkDeleteResponseFields on AddressBulkDeleteResponse {
+  deletedIds
+  failedIds
+  failures {
+    ... AddressDeleteFailureFields
+  }
+}

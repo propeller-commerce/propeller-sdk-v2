@@ -1,3 +1,4 @@
+import { AttributeBulkCreateType } from './AttributeBulkCreateType';
 import { PriceMode } from '../enum/PriceMode';
 import { TaxCode } from '../enum/TaxCode';
 import { CartItemSurcharge } from './CartItemSurcharge';
@@ -69,4 +70,6 @@ export interface CartBaseItem extends ICartBaseItem {
   incentive?: CartItemIncentive;
   /** product field */
   product: Product;
+  /** Custom attributes for this cart item, captured on the item and forwarded to the order item on processing. */
+  attributes?: AttributeBulkCreateType[];
 }

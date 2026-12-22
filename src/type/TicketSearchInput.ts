@@ -1,3 +1,4 @@
+import { IntSearchInput } from './IntSearchInput';
 import { TicketStatus } from '../enum/TicketStatus';
 import { DateSearchInput } from './DateSearchInput';
 import { TicketSortInput } from './TicketSortInput';
@@ -22,7 +23,10 @@ export interface TicketSearchInput {
   types?: string[];
   /** Filter by ticket statuses */
   statuses?: TicketStatus[];
-  /** Filter by assigned admin user IDs */
+  /**
+   * Filter by assigned admin user IDs
+   * @deprecated Use assignedToAdminUserId.
+   */
   assignedToAdminUserIds?: number[];
   /** Filter by contact IDs */
   contactIds?: number[];
@@ -50,4 +54,6 @@ export interface TicketSearchInput {
   lastModifiedByAdminUserIds?: number[];
   /** Filter by created by admin user IDs */
   createdByAdminUserIds?: number[];
+  /** Filter on the admin user assigned to this ticket: these users, unassigned (includeNull), or anyone except these users (exclude). */
+  assignedToAdminUserId?: IntSearchInput;
 }

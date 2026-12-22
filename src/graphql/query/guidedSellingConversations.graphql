@@ -1,0 +1,5 @@
+query guidedSellingConversations($input: GuidedSellingConversationSearchInput) {
+  guidedSellingConversations(input: $input) {
+    ...GuidedSellingConversationResponseFields
+  }
+}

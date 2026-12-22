@@ -1,0 +1,8 @@
+fragment TenderDroppedAttributeFields on TenderDroppedAttribute {
+  level
+  uuid
+  attributeDescriptionId
+  attributeDescriptionName
+  reason
+  referencedByIncentiveRule
+}

@@ -1,6 +1,8 @@
 fragment DiscountResponseFields on DiscountResponse {
   items {
     ... DiscountFields
+    # Only here, not in DiscountFields: that fragment is part of the product prices shoppers see.
+    costPrice
   }
   itemsFound
   offset

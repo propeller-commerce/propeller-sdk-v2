@@ -1,3 +1,6 @@
+import { AddressBulkDeleteResponse } from '../type/AddressBulkDeleteResponse';
+import { CompanyAddressBulkDeleteInput } from '../type/CompanyAddressBulkDeleteInput';
+import { CustomerAddressBulkDeleteInput } from '../type/CustomerAddressBulkDeleteInput';
 import { Address } from '../type/Address';
 import { CompanyAddressCreateInput } from '../type/CompanyAddressCreateInput';
 import { CompanyAddressUpdateInput } from '../type/CompanyAddressUpdateInput';
@@ -15,6 +18,8 @@ import { document as companyAddressDeleteDoc } from '../generated/operations/com
 import { document as customerAddressCreateDoc } from '../generated/operations/customerAddressCreate';
 import { document as customerAddressUpdateDoc } from '../generated/operations/customerAddressUpdate';
 import { document as customerAddressDeleteDoc } from '../generated/operations/customerAddressDelete';
+import { document as companyAddressDeleteBulkDoc } from '../generated/operations/companyAddressDeleteBulk';
+import { document as customerAddressDeleteBulkDoc } from '../generated/operations/customerAddressDeleteBulk';
 /**
  Service class for Address-related GraphQL operations
  */
@@ -94,6 +99,22 @@ export function addressService(client: GraphQLClient) {
       const result = await runOperation<{ customerAddressDelete: boolean }>(client, customerAddressDeleteDoc, 'customerAddressDelete', { input });
       return result.data.customerAddressDelete;
     },
+    /**
+     * Deletes several addresses of a company. Addresses that could not be deleted are in `failures`.
+     * @param input Company and address ids
+     */
+    async deleteCompanyAddresses(input: CompanyAddressBulkDeleteInput): Promise<AddressBulkDeleteResponse> {
+      const result = await runOperation<{ companyAddressDeleteBulk: AddressBulkDeleteResponse }>(client, companyAddressDeleteBulkDoc, 'companyAddressDeleteBulk', { input });
+      return result.data.companyAddressDeleteBulk;
+    },
+    /**
+     * Deletes several addresses of a customer. Addresses that could not be deleted are in `failures`.
+     * @param input Customer and address ids
+     */
+    async deleteCustomerAddresses(input: CustomerAddressBulkDeleteInput): Promise<AddressBulkDeleteResponse> {
+      const result = await runOperation<{ customerAddressDeleteBulk: AddressBulkDeleteResponse }>(client, customerAddressDeleteBulkDoc, 'customerAddressDeleteBulk', { input });
+      return result.data.customerAddressDeleteBulk;
+    },
   };
 }
 
@@ -143,4 +164,14 @@ export class AddressService {
    * @param input Customer address deletion input data
    */
   deleteCustomerAddress(input: CustomerAddressDeleteInput): Promise<boolean> { return this._svc.deleteCustomerAddress(input); }
+  /**
+   * Deletes several addresses of a company. Addresses that could not be deleted are in `failures`.
+   * @param input Company and address ids
+   */
+  deleteCompanyAddresses(input: CompanyAddressBulkDeleteInput): Promise<AddressBulkDeleteResponse> { return this._svc.deleteCompanyAddresses(input); }
+  /**
+   * Deletes several addresses of a customer. Addresses that could not be deleted are in `failures`.
+   * @param input Customer and address ids
+   */
+  deleteCustomerAddresses(input: CustomerAddressBulkDeleteInput): Promise<AddressBulkDeleteResponse> { return this._svc.deleteCustomerAddresses(input); }
 }

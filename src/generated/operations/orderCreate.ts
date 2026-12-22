@@ -56,10 +56,15 @@ export const document: string = `fragment OrderFields on Order {
   orderAddresses {
     ...OrderAddressFields
   }
+  actionCode
+  fulfillmentState
+  appliedIncentives {
+    ...OrderIncentiveFields
+  }
 }
 
 fragment OrderMediaFields on OrderMedia {
-  attachments {
+  attachments(input: {page: 1, offset: 100}) {
     items {
       id
       sparePartsMachineId
@@ -87,6 +92,9 @@ fragment OrderMediaFields on OrderMedia {
       orderId
       companyId
       customerId
+      sources {
+        ...SourceFields
+      }
     }
     itemsFound
     offset
@@ -95,6 +103,11 @@ fragment OrderMediaFields on OrderMedia {
     start
     end
   }
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment OrderPostageDataFields on OrderPostageData {
@@ -303,7 +316,24 @@ fragment ProductInventoryFields on ProductInventory {
     location
     nextDeliveryDate
     notes
+    allocatedQuantity
+    expectedQuantity
+    freeQuantity
+    economicQuantity
   }
+  totalAllocatedQuantity
+  localAllocatedQuantity
+  supplierAllocatedQuantity
+  totalExpectedQuantity
+  localExpectedQuantity
+  supplierExpectedQuantity
+  totalFreeQuantity
+  localFreeQuantity
+  supplierFreeQuantity
+  totalEconomicQuantity
+  localEconomicQuantity
+  supplierEconomicQuantity
+  nextExpectedDeliveryDate
 }
 
 fragment ProductMediaImagesOnlyFields on ProductMedia {
@@ -350,6 +380,9 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringArrayFields on LocalizedStringArray {
@@ -373,6 +406,9 @@ fragment ShipmentFields on Shipment {
   sources {
     ...SourceFields
   }
+  warnings {
+    ...ShipmentWarningFields
+  }
 }
 
 fragment ShipmentItemFields on ShipmentItem {
@@ -384,6 +420,16 @@ fragment ShipmentItemFields on ShipmentItem {
   quantity
   shipmentId
   orderItemId
+  warnings {
+    ...ShipmentWarningFields
+  }
+}
+
+fragment ShipmentWarningFields on ShipmentWarning {
+  code
+  orderItemId
+  orderedQuantity
+  shippedQuantity
 }
 
 fragment TrackAndTraceFields on TrackAndTrace {
@@ -404,11 +450,6 @@ fragment TrackAndTraceFields on TrackAndTrace {
   lastModifiedAt
   code
   shipmentId
-}
-
-fragment SourceFields on Source {
-  id
-  name
 }
 
 fragment AddressFields on Address {
@@ -465,6 +506,27 @@ fragment OrderAddressFields on OrderAddress {
   icp
   url
   name
+}
+
+fragment OrderIncentiveFields on OrderIncentive {
+  businessRuleId
+  name
+  action
+  affectedOrderItemUuids
+  params {
+    ...OrderIncentiveParamsFields
+  }
+}
+
+fragment OrderIncentiveParamsFields on OrderIncentiveParams {
+  quantity
+  price
+  productId
+  discount
+  discountType
+  valuePoints
+  repeat
+  actionCode
 }
 
 mutation orderCreate(\$order: OrderCreateInput!, \$imageSearchFilters: MediaImageProductSearchInput, \$language: String, \$imageVariantFilters: TransformationsInput!) {

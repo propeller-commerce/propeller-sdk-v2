@@ -1,0 +1,5 @@
+mutation businessRuleDecisionTableSave($input: BusinessRuleDecisionTableSaveInput!) {
+  businessRuleDecisionTableSave(input: $input) {
+    ...BusinessRuleDecisionTableFields
+  }
+}

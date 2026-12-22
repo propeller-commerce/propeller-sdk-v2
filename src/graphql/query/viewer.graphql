@@ -9,9 +9,39 @@ query viewer(
     __typename
     ... on Contact {
         ... ContactFields
+        lastLoginAt
+        loginCount
+        lastActiveAt
+        company {
+          defaultMarket {
+            ...MarketMinimalFields
+          }
+          markets {
+            ...MarketMinimalFields
+          }
+        }
+        companies(input: $contactCompaniesSearchInput) {
+          items {
+            defaultMarket {
+              ...MarketMinimalFields
+            }
+            markets {
+              ...MarketMinimalFields
+            }
+          }
+        }
     }
     ... on Customer {
         ... CustomerFields
+        lastLoginAt
+        loginCount
+        lastActiveAt
+        defaultMarket {
+          ...MarketMinimalFields
+        }
+        markets {
+          ...MarketMinimalFields
+        }
     }
   }
 }

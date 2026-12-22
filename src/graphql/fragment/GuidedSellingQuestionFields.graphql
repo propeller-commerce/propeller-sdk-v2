@@ -1,0 +1,10 @@
+fragment GuidedSellingQuestionFields on GuidedSellingQuestion {
+  version
+  questionId
+  question
+  acknowledgement
+  options {
+    ... GuidedSellingOptionFields
+  }
+  freeTextAllowed
+}

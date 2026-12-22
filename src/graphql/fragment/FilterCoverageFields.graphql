@@ -1,0 +1,5 @@
+fragment FilterCoverageFields on FilterCoverage {
+  limit
+  totalMatching
+  truncated
+}

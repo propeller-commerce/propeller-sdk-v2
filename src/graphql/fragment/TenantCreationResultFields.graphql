@@ -1,0 +1,5 @@
+fragment TenantCreationResultFields on TenantCreationResult {
+  workflowId
+  status
+  tenantId
+}

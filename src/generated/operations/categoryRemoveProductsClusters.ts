@@ -328,6 +328,9 @@ fragment ProductsResponseFields on ProductsResponse {
   filters(input: \$filterAvailableAttributeInput) {
     ...AttributeFilterFields
   }
+  filterCoverage {
+    ...FilterCoverageFields
+  }
 }
 
 fragment ClusterGridFields on Cluster {
@@ -376,6 +379,7 @@ fragment IBaseProductFields on IBaseProduct {
   metadataCanonicalUrls {
     ...LocalizedStringFields
   }
+  exclusive
 }
 
 fragment ProductGridFields on Product {
@@ -477,7 +481,24 @@ fragment ProductInventoryFields on ProductInventory {
     location
     nextDeliveryDate
     notes
+    allocatedQuantity
+    expectedQuantity
+    freeQuantity
+    economicQuantity
   }
+  totalAllocatedQuantity
+  localAllocatedQuantity
+  supplierAllocatedQuantity
+  totalExpectedQuantity
+  localExpectedQuantity
+  supplierExpectedQuantity
+  totalFreeQuantity
+  localFreeQuantity
+  supplierFreeQuantity
+  totalEconomicQuantity
+  localEconomicQuantity
+  supplierEconomicQuantity
+  nextExpectedDeliveryDate
 }
 
 fragment ProductMediaImagesOnlyFields on ProductMedia {
@@ -524,11 +545,19 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment ProductGridPriceFields on ProductPrice {
@@ -657,6 +686,12 @@ fragment AttributeFilterFields on AttributeFilter {
     min
     max
   }
+}
+
+fragment FilterCoverageFields on FilterCoverage {
+  limit
+  totalMatching
+  truncated
 }
 
 mutation categoryRemoveProductsClusters(\$id: Int!, \$input: CategoryRemoveProductsClustersInput!, \$categoryProductSearchInput: CategoryProductSearchInput, \$language: String, \$filterAvailableAttributeInput: FilterAvailableAttributeInput, \$priceCalculateProductInput: PriceCalculateProductInput, \$imageSearchFilters: MediaImageProductSearchInput, \$imageVariantFilters: TransformationsInput!, \$attributeResultSearchInput: AttributeResultSearchInput) {

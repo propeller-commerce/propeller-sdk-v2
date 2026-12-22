@@ -22,4 +22,7 @@ fragment MediaVideoFields on MediaVideo {
     uri
     mimeType
   }
+  sources {
+    ... SourceFields
+  }
 }

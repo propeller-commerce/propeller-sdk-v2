@@ -1,0 +1,5 @@
+query priceCalculateBulk($input: PriceCalculateBulkInput!) {
+  priceCalculateBulk(input: $input) {
+    ...PriceCalculateBulkLineFields
+  }
+}

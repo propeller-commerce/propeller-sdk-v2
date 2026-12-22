@@ -1,0 +1,10 @@
+fragment PriceCalculateBulkLineFields on PriceCalculateBulkLine {
+  productId
+  quantity
+  price {
+    ... ProductPriceFields
+  }
+  error {
+    ... PriceLineErrorFields
+  }
+}

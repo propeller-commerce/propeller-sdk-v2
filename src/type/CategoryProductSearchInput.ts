@@ -61,7 +61,10 @@ export interface CategoryProductSearchInput {
   isBundleLeader?: YesNo;
   /** Product container slug(s) */
   containerSlugs?: string[];
-  /** Product path slug(s) */
+  /**
+   * Product path slug(s)
+   * @deprecated Use containerSlugs with getDescendants: true instead
+   */
   containerPathSlugs?: string[];
   /** Browse catalog as a specific User. Permissions, orderlists, favorite will be merged  with the logged in user. */
   userId?: number;
@@ -76,11 +79,16 @@ export interface CategoryProductSearchInput {
   /** List of product SKUs */
   skus?: string[];
 
-  /** [Deprecated] Category path for hierarchical navigation. */
+  /**
+   * [Deprecated] Category path for hierarchical navigation.
+   * @deprecated No longer used.
+   */
   path?: string;
   /** Server-side stock filter. Operators are inclusive: `greaterThan: N` is
       stock >= N and `lessThan: N` is stock <= N. Never-stocked products count
       as 0. Filtering is applied upstream, so `itemsFound` / `pages` reflect
       the filtered set. */
   inventory?: ProductSearchInventoryFilterInput;
+  /** Filter by whether the product is marked exclusive. A search refinement, not a permission: exclusivity is still enforced, so a caller sees only the exclusive products granted to them. */
+  exclusive?: boolean;
 }

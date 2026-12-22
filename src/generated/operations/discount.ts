@@ -17,5 +17,6 @@ export const document: string = `fragment DiscountFields on Discount {
 query discount(\$id: String!) {
   discount(id: \$id) {
     ...DiscountFields
+    costPrice
   }
 }`;

@@ -20,4 +20,10 @@ fragment ChannelFields on Channel {
     allowQuoteInvalidation
     quoteDefaultExpiryPeriodDays
   }
+  defaultMarket {
+    ... MarketMinimalFields
+  }
+  markets {
+    ... MarketMinimalFields
+  }
 }

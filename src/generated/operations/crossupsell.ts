@@ -85,6 +85,7 @@ fragment IBaseProductFields on IBaseProduct {
   metadataCanonicalUrls {
     ...LocalizedStringFields
   }
+  exclusive
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -191,7 +192,24 @@ fragment ProductInventoryFields on ProductInventory {
     location
     nextDeliveryDate
     notes
+    allocatedQuantity
+    expectedQuantity
+    freeQuantity
+    economicQuantity
   }
+  totalAllocatedQuantity
+  localAllocatedQuantity
+  supplierAllocatedQuantity
+  totalExpectedQuantity
+  localExpectedQuantity
+  supplierExpectedQuantity
+  totalFreeQuantity
+  localFreeQuantity
+  supplierFreeQuantity
+  totalEconomicQuantity
+  localEconomicQuantity
+  supplierEconomicQuantity
+  nextExpectedDeliveryDate
 }
 
 fragment ProductMediaImagesOnlyFields on ProductMedia {
@@ -238,11 +256,19 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment ProductGridPriceFields on ProductPrice {
@@ -340,8 +366,8 @@ fragment ProductClusterOptionsFields on Product {
   orderableTo
 }
 
-query crossupsell(\$id: String!, \$priceCalculateProductInput: PriceCalculateProductInput, \$imageSearchFilters: MediaImageProductSearchInput, \$language: String, \$imageVariantFilters: TransformationsInput!, \$attributeResultSearchInput: AttributeResultSearchInput) {
-  crossupsell(id: \$id) {
+query crossupsell(\$id: String!, \$companyId: Int, \$priceCalculateProductInput: PriceCalculateProductInput, \$imageSearchFilters: MediaImageProductSearchInput, \$language: String, \$imageVariantFilters: TransformationsInput!, \$attributeResultSearchInput: AttributeResultSearchInput) {
+  crossupsell(id: \$id, companyId: \$companyId) {
     ...CrossupsellFields
   }
 }`;

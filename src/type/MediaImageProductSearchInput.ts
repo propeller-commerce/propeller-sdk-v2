@@ -14,4 +14,8 @@ export interface MediaImageProductSearchInput {
   page?: number;
   /** Pagination - offset number [default=12] */
   offset?: number;
+  /** Find records by key: the source system, given together with sourceIds. */
+  source?: string;
+  /** Ids in that source system, given together with source. A record matches when it holds any of these keys; letter case is ignored. At most 1000 ids. */
+  sourceIds?: string[];
 }

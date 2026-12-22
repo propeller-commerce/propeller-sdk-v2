@@ -22,4 +22,9 @@ fragment MediaAttachmentFields on MediaAttachment {
   orderId
   companyId
   customerId
+  companyIds
+  customerIds
+  sources {
+    ... SourceFields
+  }
 }

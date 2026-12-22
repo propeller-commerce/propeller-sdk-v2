@@ -1,12 +1,17 @@
+import { TenantCreationInput } from '../type/TenantCreationInput';
+import { TenantCreationResult } from '../type/TenantCreationResult';
+import { TenantTeardownInput } from '../type/TenantTeardownInput';
+import { TenantTeardownResult } from '../type/TenantTeardownResult';
 import { Tenant } from '../type/Tenant';
-import { TenantCreateInput } from '../type/TenantCreateInput';
 import { TenantUpdateInput } from '../type/TenantUpdateInput';
 import { GraphQLClient } from '../client/GraphQLClient';
 import { runOperation } from './runOperation';
 import { document as tenantDoc } from '../generated/operations/tenant';
-import { document as tenantCreateDoc } from '../generated/operations/tenantCreate';
 import { document as tenantUpdateDoc } from '../generated/operations/tenantUpdate';
-import { document as tenantDeleteDoc } from '../generated/operations/tenantDelete';
+import { document as tenantCreationInitiateDoc } from '../generated/operations/tenantCreationInitiate';
+import { document as tenantCreationStatusDoc } from '../generated/operations/tenantCreationStatus';
+import { document as tenantTeardownInitiateDoc } from '../generated/operations/tenantTeardownInitiate';
+import { document as tenantTeardownStatusDoc } from '../generated/operations/tenantTeardownStatus';
 /**
  Service class for Tenant-related GraphQL operations
  */
@@ -21,15 +26,6 @@ export function tenantService(client: GraphQLClient) {
       return result.data.tenant as Tenant;
     },
     /**
-       Creates a new tenant
-       * @param input Tenant creation input data
-       * @returns Promise<Tenant> The created tenant
-       */
-    async createTenant(input: TenantCreateInput): Promise<Tenant> {
-      const result = await runOperation<{ tenantCreate: Tenant }>(client, tenantCreateDoc, 'tenantCreate', { input });
-      return result.data.tenantCreate as Tenant;
-    },
-    /**
        Updates an existing tenant
        * @param id Tenant ID to update
        * @param input Tenant update input data
@@ -40,13 +36,37 @@ export function tenantService(client: GraphQLClient) {
       return result.data.tenantUpdate as Tenant;
     },
     /**
-       Deletes a tenant by ID
-       * @param id Tenant ID to delete
-       * @returns Promise<boolean> Success status
-       */
-    async deleteTenant(id: string): Promise<boolean> {
-      const result = await runOperation<{ tenantDelete: boolean }>(client, tenantDeleteDoc, 'tenantDelete', { id });
-      return result.data.tenantDelete;
+     * Starts the creation of a tenant and returns at once. Follow it with `getTenantCreationStatus`.
+     * @param input Tenant creation input data
+     */
+    async initiateTenantCreation(input: TenantCreationInput): Promise<TenantCreationResult> {
+      const result = await runOperation<{ tenantCreationInitiate: TenantCreationResult }>(client, tenantCreationInitiateDoc, 'tenantCreationInitiate', { input });
+      return result.data.tenantCreationInitiate;
+    },
+    /**
+     * Fetches the state of a tenant creation.
+     * @param workflowId Workflow id returned by `initiateTenantCreation`
+     */
+    async getTenantCreationStatus(workflowId: string): Promise<TenantCreationResult> {
+      const result = await runOperation<{ tenantCreationStatus: TenantCreationResult }>(client, tenantCreationStatusDoc, 'tenantCreationStatus', { workflowId });
+      return result.data.tenantCreationStatus;
+    },
+    /**
+     * Starts the permanent removal of a tenant with all its data and returns at once.
+     * Follow it with `getTenantTeardownStatus`.
+     * @param input Tenant teardown input data
+     */
+    async initiateTenantTeardown(input: TenantTeardownInput): Promise<TenantTeardownResult> {
+      const result = await runOperation<{ tenantTeardownInitiate: TenantTeardownResult }>(client, tenantTeardownInitiateDoc, 'tenantTeardownInitiate', { input });
+      return result.data.tenantTeardownInitiate;
+    },
+    /**
+     * Fetches the state of a tenant teardown.
+     * @param workflowId Workflow id returned by `initiateTenantTeardown`
+     */
+    async getTenantTeardownStatus(workflowId: string): Promise<TenantTeardownResult> {
+      const result = await runOperation<{ tenantTeardownStatus: TenantTeardownResult }>(client, tenantTeardownStatusDoc, 'tenantTeardownStatus', { workflowId });
+      return result.data.tenantTeardownStatus;
     },
   };
 }
@@ -62,20 +82,30 @@ export class TenantService {
    */
   getTenant(): Promise<Tenant> { return this._svc.getTenant(); }
   /**
-   * Creates a new tenant
-   * @param input Tenant creation input data
-   */
-  createTenant(input: TenantCreateInput): Promise<Tenant> { return this._svc.createTenant(input); }
-  /**
    * Updates an existing tenant
    * @param id Tenant ID to update
    * @param input Tenant update input data
    */
   updateTenant(id: string, input: TenantUpdateInput): Promise<Tenant> { return this._svc.updateTenant(id, input); }
   /**
-   * Deletes a tenant by ID
-   * @param id Tenant ID to delete
+   * Starts the creation of a tenant and returns at once. Follow it with `getTenantCreationStatus`.
+   * @param input Tenant creation input data
    */
-  deleteTenant(id: string): Promise<boolean> { return this._svc.deleteTenant(id); }
+  initiateTenantCreation(input: TenantCreationInput): Promise<TenantCreationResult> { return this._svc.initiateTenantCreation(input); }
+  /**
+   * Fetches the state of a tenant creation.
+   * @param workflowId Workflow id returned by `initiateTenantCreation`
+   */
+  getTenantCreationStatus(workflowId: string): Promise<TenantCreationResult> { return this._svc.getTenantCreationStatus(workflowId); }
+  /**
+   * Starts the permanent removal of a tenant with all its data and returns at once.
+   * Follow it with `getTenantTeardownStatus`.
+   * @param input Tenant teardown input data
+   */
+  initiateTenantTeardown(input: TenantTeardownInput): Promise<TenantTeardownResult> { return this._svc.initiateTenantTeardown(input); }
+  /**
+   * Fetches the state of a tenant teardown.
+   * @param workflowId Workflow id returned by `initiateTenantTeardown`
+   */
+  getTenantTeardownStatus(workflowId: string): Promise<TenantTeardownResult> { return this._svc.getTenantTeardownStatus(workflowId); }
 }
-

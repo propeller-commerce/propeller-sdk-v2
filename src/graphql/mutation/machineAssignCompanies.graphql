@@ -1,0 +1,10 @@
+mutation machineAssignCompanies($input: MachineCompaniesInput!) {
+  machineAssignCompanies(input: $input) {
+    id
+    rootId
+    visibility
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

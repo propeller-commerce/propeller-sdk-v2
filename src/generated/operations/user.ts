@@ -41,7 +41,6 @@ export const document: string = `fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -591,7 +590,6 @@ fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }

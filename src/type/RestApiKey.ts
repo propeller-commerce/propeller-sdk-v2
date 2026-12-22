@@ -16,4 +16,6 @@ export interface RestApiKey {
   createdAt: string;
   /** Timestamp when the API key was last modified */
   lastModifiedAt: string;
+  /** Whether the client secret is retrievable only in the creation response. When true, the client secret is returned as an empty string on subsequent reads. */
+  retrievableOnCreationOnly: boolean;
 }

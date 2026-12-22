@@ -15,6 +15,9 @@ export const document: string = `fragment ShipmentFields on Shipment {
   sources {
     ...SourceFields
   }
+  warnings {
+    ...ShipmentWarningFields
+  }
 }
 
 fragment ShipmentItemFields on ShipmentItem {
@@ -26,6 +29,16 @@ fragment ShipmentItemFields on ShipmentItem {
   quantity
   shipmentId
   orderItemId
+  warnings {
+    ...ShipmentWarningFields
+  }
+}
+
+fragment ShipmentWarningFields on ShipmentWarning {
+  code
+  orderItemId
+  orderedQuantity
+  shippedQuantity
 }
 
 fragment TrackAndTraceFields on TrackAndTrace {

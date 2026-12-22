@@ -1,0 +1,11 @@
+fragment GuidedSellingAdviceItemFields on GuidedSellingAdviceItem {
+  productId
+  reason
+  clusterId
+  options {
+    ... GuidedSellingAdviceOptionFields
+  }
+  addOns {
+    ... GuidedSellingAdviceAddOnFields
+  }
+}

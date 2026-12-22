@@ -23,4 +23,12 @@ fragment SparePartsMachineMinimalFields on SparePartsMachine {
   slug {
     ... LocalizedStringFields
   }
+  parentId
+  rootId
+  sortOrder
+  childCount
+  visibility
+  sources {
+    ... SourceFields
+  }
 }

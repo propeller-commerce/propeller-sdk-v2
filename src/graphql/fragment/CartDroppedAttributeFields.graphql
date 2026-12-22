@@ -1,0 +1,8 @@
+fragment CartDroppedAttributeFields on CartDroppedAttribute {
+  level
+  uuid
+  attributeDescriptionId
+  attributeDescriptionName
+  reason
+  referencedByIncentiveRule
+}

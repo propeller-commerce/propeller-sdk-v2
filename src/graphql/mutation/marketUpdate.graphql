@@ -1,0 +1,5 @@
+mutation marketUpdate($id: String!, $input: MarketUpdateInput!) {
+  marketUpdate(id: $id, input: $input) {
+    ...MarketFields
+  }
+}

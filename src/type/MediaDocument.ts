@@ -1,3 +1,4 @@
+import { Source } from './Source';
 import { LocalizedString } from './LocalizedString';
 import { LocalizedStringArray } from './LocalizedStringArray';
 import { LocalizedDocument } from './LocalizedDocument';
@@ -31,4 +32,6 @@ export interface MediaDocument {
   priority?: number;
   /** List of document objects */
   documents?: LocalizedDocument[];
+  /** The document's keys in other systems: each a source system (name) and the document's id there, the keys the REST bulk endpoints stored included. */
+  sources: Source[];
 }

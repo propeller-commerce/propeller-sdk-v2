@@ -88,4 +88,6 @@ export interface Cluster extends IBaseProduct {
   clusterConfig?: ClusterConfig;
   /** categoryRelations field */
   categoryRelations: BaseProductCategoryRelationship[];
+  /** Hides the record from everyone until an EXCLUSIVE orderlist grants it. Distinct from hidden, which withdraws the record from everyone and cannot be granted. */
+  exclusive: YesNo;
 }

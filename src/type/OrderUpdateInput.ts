@@ -1,3 +1,4 @@
+import { OrderIncentiveInput } from './OrderIncentiveInput';
 import { OrderType } from '../enum/OrderType';
 import { OrderExportStatus } from '../enum/OrderExportStatus';
 import { SourceInput } from './SourceInput';
@@ -29,7 +30,10 @@ export interface OrderUpdateInput {
   recipientLastName?: string;
   /** Company name of the Recipient [USED FOR ORDER SEARCH ONLY] */
   recipientCompany?: string;
-  /** ID of the Order in an external system */
+  /**
+   * ID of the Order in an external system
+   * @deprecated Use sources instead
+   */
   externalId?: string;
   /** Status of the Order */
   status?: string;
@@ -81,4 +85,8 @@ export interface OrderUpdateInput {
   postageData?: OrderPostageUpdateInput;
   /** Order's totals, tax and global discount */
   total?: OrderTotalUpdateInput;
+  /** Incentive rules that applied to the order.
+
+Replaces the stored list. Omit the field to keep the stored list; send null or an empty list to clear it. Normally written by the order calculation when a cart or tender is processed into an order. */
+  appliedIncentives?: OrderIncentiveInput[];
 }

@@ -6,6 +6,9 @@ export enum OrderSearchFields {
   ID = "ID",
   ACCOUNTING_ID = "ACCOUNTING_ID",
   DEBTOR_ID = "DEBTOR_ID",
+  /**
+   * @deprecated Use the `sources` filter instead.
+   */
   EXTERNAL_ORDER_ID = "EXTERNAL_ORDER_ID",
   EXTRA3 = "EXTRA3",
   EXTRA4 = "EXTRA4",
@@ -26,4 +29,6 @@ export enum OrderSearchFields {
   ITEM_SKU = "ITEM_SKU",
   ITEM_SUPPLIER = "ITEM_SUPPLIER",
   ITEM_SUPPLIER_CODE = "ITEM_SUPPLIER_CODE",
+  /** Company Name [From the linked company, follows renames] */
+  COMPANY_NAME = "COMPANY_NAME",
 }

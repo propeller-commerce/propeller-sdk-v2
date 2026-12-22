@@ -1,6 +1,15 @@
 fragment CustomersResponseFields on CustomersResponse {
   items {
     ... CustomerFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
   itemsFound
   offset

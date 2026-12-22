@@ -1,0 +1,4 @@
+fragment GuidedSellingModelFields on GuidedSellingModel {
+  model
+  effort
+}

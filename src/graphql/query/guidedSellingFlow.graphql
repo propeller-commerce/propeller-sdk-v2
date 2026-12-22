@@ -1,0 +1,5 @@
+query guidedSellingFlow($id: ID!) {
+  guidedSellingFlow(id: $id) {
+    ...GuidedSellingFlowFields
+  }
+}

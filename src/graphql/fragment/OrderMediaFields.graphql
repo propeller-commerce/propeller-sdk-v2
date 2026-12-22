@@ -1,5 +1,6 @@
 fragment OrderMediaFields on OrderMedia {
-  attachments {
+  # The API default is 12 a page: ask for 100, so the order page lists every attachment.
+  attachments(input: { page: 1, offset: 100 }) {
     items {
       id
       sparePartsMachineId
@@ -27,6 +28,9 @@ fragment OrderMediaFields on OrderMedia {
       orderId
       companyId
       customerId
+      sources {
+        ... SourceFields
+      }
     }
     itemsFound
     offset

@@ -1,0 +1,16 @@
+fragment GuidedSellingClusterFields on GuidedSellingCluster {
+  clusterId
+  sku
+  name
+  description
+  attributes {
+    ... GuidedSellingAttributeFields
+  }
+  variants {
+    ... GuidedSellingProductFields
+  }
+  defaultVariantId
+  options {
+    ... GuidedSellingClusterOptionFields
+  }
+}

@@ -1,0 +1,5 @@
+query market($id: String!) {
+  market(id: $id) {
+    ...MarketFields
+  }
+}

@@ -1,0 +1,20 @@
+fragment MarketFields on Market {
+  id
+  code
+  names {
+    ... LocalizedStringFields
+  }
+  descriptions {
+    ... LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+  createdAt
+  lastModifiedAt
+  channels {
+    id
+    name
+  }
+}

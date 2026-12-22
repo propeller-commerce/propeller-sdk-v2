@@ -21,4 +21,6 @@ export interface DiscountUpdateInput {
   validFrom?: string;
   /** End date of the bulk pricing offer. Must be a valid ISO 8601 date string. */
   validTo?: string;
+  /** Custom cost price; required for CUSTOM_COST_PRICE_PLUS and not allowed for any other discount type */
+  costPrice?: number;
 }

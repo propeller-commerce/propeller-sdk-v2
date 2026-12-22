@@ -1,5 +1,14 @@
 query customer($id: Int!, $customerAttributesInput: AttributeResultSearchInput) {
   customer(id: $id) {
     ...CustomerFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
 }

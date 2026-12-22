@@ -2,4 +2,6 @@ fragment BatchMetricsHourlyBucketFields on BatchMetricsHourlyBucket {
   hour
   batchCount
   totalDocuments
+  indexedDocuments
+  failedBatchCount
 }

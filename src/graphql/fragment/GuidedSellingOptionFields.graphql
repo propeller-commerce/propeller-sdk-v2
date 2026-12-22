@@ -1,0 +1,4 @@
+fragment GuidedSellingOptionFields on GuidedSellingOption {
+  optionId
+  label
+}

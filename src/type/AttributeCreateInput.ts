@@ -19,4 +19,12 @@ export interface AttributeCreateInput {
   clusterId?: number;
   /** The ID of the category the attribute belongs to */
   categoryId?: number;
+  /** Unique identifier of the order this attribute belongs to.
+
+Specify this field when creating an order-specific attribute. Must be a positive integer representing a valid order ID. Only one entity ID should be provided per attribute creation. */
+  orderId?: number;
+  /** Unique identifier of the order item this attribute belongs to.
+
+Specify this field when creating an order-item-specific attribute. Must be a positive integer representing a valid order item ID. Only one entity ID should be provided per attribute creation. */
+  orderItemId?: number;
 }

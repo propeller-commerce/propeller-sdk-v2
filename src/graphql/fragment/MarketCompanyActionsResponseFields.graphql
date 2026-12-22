@@ -1,0 +1,8 @@
+fragment MarketCompanyActionsResponseFields on MarketCompanyActionsResponse {
+  market {
+    ... MarketFields
+  }
+  actions {
+    ... MarketCompanyActionsFields
+  }
+}

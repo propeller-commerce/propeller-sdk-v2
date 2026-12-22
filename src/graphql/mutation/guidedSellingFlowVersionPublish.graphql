@@ -1,0 +1,5 @@
+mutation guidedSellingFlowVersionPublish($flowId: ID!, $version: Int!) {
+  guidedSellingFlowVersionPublish(flowId: $flowId, version: $version) {
+    ...GuidedSellingFlowVersionFields
+  }
+}

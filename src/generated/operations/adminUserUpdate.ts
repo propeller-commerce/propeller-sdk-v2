@@ -54,6 +54,7 @@ export const document: string = `fragment AdminUserFields on AdminUser {
     lastModifiedByAdminUserId
     createdByAdminUserId
   }
+  mfaRequired
 }
 
 fragment LocalizedStringFields on LocalizedString {

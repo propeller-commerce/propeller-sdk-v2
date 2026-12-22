@@ -57,12 +57,12 @@ fragment FullType on __Type {
   fields(includeDeprecated: true) {
     name
     description
-    args { ...InputValue }
+    args(includeDeprecated: true) { ...InputValue }
     type { ...TypeRef }
     isDeprecated
     deprecationReason
   }
-  inputFields { ...InputValue }
+  inputFields(includeDeprecated: true) { ...InputValue }
   interfaces { ...TypeRef }
   enumValues(includeDeprecated: true) {
     name
@@ -77,6 +77,8 @@ fragment InputValue on __InputValue {
   description
   type { ...TypeRef }
   defaultValue
+  isDeprecated
+  deprecationReason
 }
 fragment TypeRef on __Type {
   kind

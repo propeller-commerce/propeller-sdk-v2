@@ -21,11 +21,29 @@ export const document: string = `fragment ChannelFields on Channel {
     allowQuoteInvalidation
     quoteDefaultExpiryPeriodDays
   }
+  defaultMarket {
+    ...MarketMinimalFields
+  }
+  markets {
+    ...MarketMinimalFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
   language
   value
+}
+
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
 }
 
 query channel(\$channelId: Int!) {

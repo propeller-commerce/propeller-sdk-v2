@@ -1,0 +1,5 @@
+query orderPdfTemplates {
+  orderPdfTemplates {
+    ...OrderPdfTemplateOptionFields
+  }
+}

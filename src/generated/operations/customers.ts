@@ -2,6 +2,15 @@
 export const document: string = `fragment CustomersResponseFields on CustomersResponse {
   items {
     ...CustomerFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
   itemsFound
   offset
@@ -57,7 +66,6 @@ fragment CustomerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 }
@@ -464,6 +472,23 @@ fragment FavoriteListOnlyFields on FavoriteList {
       }
     }
   }
+}
+
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}
+
+fragment LocalizedStringFields on LocalizedString {
+  language
+  value
 }
 
 query customers(\$input: CustomerSearchArguments, \$customerAttributesInput: AttributeResultSearchInput) {

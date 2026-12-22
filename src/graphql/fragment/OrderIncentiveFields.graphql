@@ -1,0 +1,9 @@
+fragment OrderIncentiveFields on OrderIncentive {
+  businessRuleId
+  name
+  action
+  affectedOrderItemUuids
+  params {
+    ... OrderIncentiveParamsFields
+  }
+}

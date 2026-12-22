@@ -1,3 +1,4 @@
+import { CompanyBulkDeleteResponse } from '../type/CompanyBulkDeleteResponse';
 import { Company } from '../type/Company';
 import { CompaniesResponse } from '../type/CompaniesResponse';
 import { CreateCompanyInput } from '../type/CreateCompanyInput';
@@ -69,6 +70,7 @@ import { document as companiesDoc } from '../generated/operations/companies';
 import { document as companyCreateDoc } from '../generated/operations/companyCreate';
 import { document as companyUpdateDoc } from '../generated/operations/companyUpdate';
 import { document as companyCsvImportDoc } from '../generated/operations/companyCsvImport';
+import { document as companyDeleteBulkDoc } from '../generated/operations/companyDeleteBulk';
 export function companyService(client: GraphQLClient) {
   return {
     /**
@@ -132,6 +134,14 @@ export function companyService(client: GraphQLClient) {
       const result = await runOperation<{ companyCsvImport: CsvImportResponse }>(client, companyCsvImportDoc, 'companyCsvImport', { input });
       return result.data.companyCsvImport as CsvImportResponse;
     },
+    /**
+     * Deletes several companies. Companies that could not be deleted are in `failures`.
+     * @param ids Company ids
+     */
+    async deleteCompanies(ids: number[]): Promise<CompanyBulkDeleteResponse> {
+      const result = await runOperation<{ companyDeleteBulk: CompanyBulkDeleteResponse }>(client, companyDeleteBulkDoc, 'companyDeleteBulk', { ids });
+      return result.data.companyDeleteBulk;
+    },
   };
 }
 
@@ -166,4 +176,9 @@ export class CompanyService {
    * @param input Company CSV import input
    */
   importCompaniesCsv(input: CompanyCsvInput): Promise<CsvImportResponse> { return this._svc.importCompaniesCsv(input); }
+  /**
+   * Deletes several companies. Companies that could not be deleted are in `failures`.
+   * @param ids Company ids
+   */
+  deleteCompanies(ids: number[]): Promise<CompanyBulkDeleteResponse> { return this._svc.deleteCompanies(ids); }
 }

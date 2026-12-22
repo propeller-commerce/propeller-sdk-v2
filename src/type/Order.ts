@@ -1,3 +1,7 @@
+import { AttributeResultResponse } from './AttributeResultResponse';
+import { FulfillmentState } from '../enum/FulfillmentState';
+import { OrderIncentive } from './OrderIncentive';
+import { OrderItemResponse } from './OrderItemResponse';
 import { Company } from './Company';
 import { OrderType } from '../enum/OrderType';
 import { OrderExportStatus } from '../enum/OrderExportStatus';
@@ -66,7 +70,10 @@ export interface Order {
   paymentData: OrderPaymentData;
   /** The totals of the order */
   total: OrderTotals;
-  /** The items included in the order */
+  /**
+   * The items included in the order
+   * @deprecated Use itemsPaginated.
+   */
   items: OrderItem[];
   /** The shipments for the order */
   shipments?: Shipment[];
@@ -95,4 +102,20 @@ export interface Order {
 
   /** company field */
   company?: Company;
+  /** Lists attributes for this order based on the search input. Results are paginated with a default of 12 items per page — pass an explicit offset and check itemsFound to retrieve the full set. */
+  attributes?: AttributeResultResponse;
+  /** Active actioncode applied to the order.
+
+The promotional or discount code that was applied when the order was placed, responsible for the order-level discount in the totals. */
+  actionCode?: string;
+  /** Incentive rules that applied to the order.
+
+One entry per incentive rule whose conditions matched the last time the order was calculated with incentives applied (at checkout of a cart, or when incentives were last applied to a tender). A rule that no longer matched by then, for example because its action code was removed or a condition stopped being met, is not listed. A listed rule usually changed the order, but in edge cases it has no effect, for example when its bonus product could not be found. Empty for orders placed before applied incentives were recorded. */
+  appliedIncentives: OrderIncentive[];
+  /** Whether the order is not, partially or fully shipped. Computed on read by comparing each product line's ordered quantity with the quantity on dispatched shipments (IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, PARTIALLY_DELIVERED, FAILED_DELIVERY, EXCEPTION or no status); surcharge and incentive lines are not counted */
+  fulfillmentState: FulfillmentState;
+  /** Products and services included in the order, one page at a time.
+
+Ordered by priority (lines without a priority last), then id. `itemsFound` is the number of matching lines, so `itemsPaginated(input: { offset: 1 }) { itemsFound }` counts an order's lines while loading at most one of them. */
+  itemsPaginated?: OrderItemResponse;
 }

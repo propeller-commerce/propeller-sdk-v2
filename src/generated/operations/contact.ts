@@ -41,7 +41,6 @@ export const document: string = `fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -548,5 +547,8 @@ fragment PurchaseAuthorizationConfigFields on PurchaseAuthorizationConfig {
 query contact(\$id: Int!, \$contactAttributesInput: AttributeResultSearchInput, \$contactCompaniesSearchInput: ContactCompaniesSearchInput, \$contactPAConfigInput: ContactPurchaseAuthorizationConfigSearchInput, \$companyAttributesInput: AttributeResultSearchInput) {
   contact(id: \$id) {
     ...ContactFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
   }
 }`;

@@ -430,7 +430,6 @@ fragment ContactListFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -461,8 +460,31 @@ fragment PurchaseAuthorizationConfigFields on PurchaseAuthorizationConfig {
   }
 }
 
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}
+
+fragment LocalizedStringFields on LocalizedString {
+  language
+  value
+}
+
 query company(\$id: Int!, \$contactPAConfigInput: ContactPurchaseAuthorizationConfigSearchInput, \$companyAttributesInput: AttributeResultSearchInput, \$contactSearchArguments: ContactSearchArguments) {
   company(id: \$id) {
     ...CompanyFields
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
 }`;

@@ -23,6 +23,9 @@ export const document: string = `fragment MediaDocumentFields on MediaDocument {
     originalUrl
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -33,6 +36,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 mutation mediaDocumentUpdate(\$input: UpdateMediaDocumentInput!) {

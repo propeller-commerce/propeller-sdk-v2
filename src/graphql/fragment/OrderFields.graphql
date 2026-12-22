@@ -55,4 +55,9 @@ fragment OrderFields on Order {
   orderAddresses {
     ... OrderAddressFields
   }
+  actionCode
+  fulfillmentState
+  appliedIncentives {
+    ... OrderIncentiveFields
+  }
 }

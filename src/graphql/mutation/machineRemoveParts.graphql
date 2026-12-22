@@ -1,0 +1,5 @@
+mutation machineRemoveParts($id: ID, $source: String, $sourceId: String, $input: MachineRemovePartsInput!, $language: String, $sparePartsMachineProductSearchInput: SparePartsMachineProductSearchInput, $filterAvailableAttributeInput: FilterAvailableAttributeInput, $imageVariantFilters: TransformationsInput!, $priceCalculateProductInput: PriceCalculateProductInput, $imageSearchFilters: MediaImageProductSearchInput, $attributeResultSearchInput: AttributeResultSearchInput) {
+  machineRemoveParts(id: $id, source: $source, sourceId: $sourceId, input: $input) {
+    ...SparePartsMachineFields
+  }
+}

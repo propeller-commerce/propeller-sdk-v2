@@ -21,5 +21,5 @@ export interface ProductCategoryRelationship {
   /** The product in this relationship */
   product: Product;
   /** Primary category associated with the product. */
-  category: Category;
+  category?: Category;
 }

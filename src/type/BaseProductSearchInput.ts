@@ -68,4 +68,10 @@ export interface BaseProductSearchInput {
   userId?: number;
   /** Browse catalog as a specific Company. Permissions, orderlists, favorite will be merged with the logged in user. */
   companyId?: number;
+  /** Filter by whether the product is marked exclusive.
+
+This is a search refinement, not a permission: exclusivity is still enforced on top, so a caller
+asking for exclusive products sees only the ones granted to them, while a caller with an elevated
+product role sees all of them. Omit for no filtering. */
+  exclusive?: boolean;
 }

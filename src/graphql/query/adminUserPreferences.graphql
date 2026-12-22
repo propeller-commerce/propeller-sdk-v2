@@ -1,0 +1,5 @@
+query adminUserPreferences($input: AdminUserPreferenceSearchInput) {
+  adminUserPreferences(input: $input) {
+    ...AdminUserPreferenceResponseFields
+  }
+}

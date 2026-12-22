@@ -1,3 +1,5 @@
+import { PriceCalculateBulkInput } from '../type/PriceCalculateBulkInput';
+import { PriceCalculateBulkLine } from '../type/PriceCalculateBulkLine';
 import { Price } from '../type/Price';
 import { PriceResponse } from '../type/PriceResponse';
 import { PriceSearchInput } from '../type/PriceSearchInput';
@@ -42,6 +44,7 @@ import { document as priceExplainDoc } from '../generated/operations/priceExplai
 import { document as priceCreateDoc } from '../generated/operations/priceCreate';
 import { document as priceUpdateDoc } from '../generated/operations/priceUpdate';
 import { document as priceCsvImportDoc } from '../generated/operations/priceCsvImport';
+import { document as priceCalculateBulkDoc } from '../generated/operations/priceCalculateBulk';
 /**
  Service class for Price-related GraphQL operations
  */
@@ -124,6 +127,15 @@ export function priceService(client: GraphQLClient) {
       const result = await runOperation<{ priceCsvImport: CsvImportResponse }>(client, priceCsvImportDoc, 'priceCsvImport', { input });
       return result.data.priceCsvImport as CsvImportResponse;
     },
+    /**
+     * Calculates the prices of many products in one request. Returns one line per product and quantity;
+     * a line that could not be priced has an `error` instead of a `price`.
+     * @param input Products, quantities and customer context
+     */
+    async calculatePrices(input: PriceCalculateBulkInput): Promise<PriceCalculateBulkLine[]> {
+      const result = await runOperation<{ priceCalculateBulk: PriceCalculateBulkLine[] }>(client, priceCalculateBulkDoc, 'priceCalculateBulk', { input });
+      return result.data.priceCalculateBulk;
+    },
   };
 }
 
@@ -174,4 +186,10 @@ export class PriceService {
    * @param input CSV import input data
    */
   importPricesFromCSV(input: PriceCsvInput): Promise<CsvImportResponse> { return this._svc.importPricesFromCSV(input); }
+  /**
+   * Calculates the prices of many products in one request. Returns one line per product and quantity;
+   * a line that could not be priced has an `error` instead of a `price`.
+   * @param input Products, quantities and customer context
+   */
+  calculatePrices(input: PriceCalculateBulkInput): Promise<PriceCalculateBulkLine[]> { return this._svc.calculatePrices(input); }
 }

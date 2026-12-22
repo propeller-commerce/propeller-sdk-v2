@@ -1,3 +1,4 @@
+import { ShipmentWarning } from './ShipmentWarning';
 import { OrderItem } from './OrderItem';
 /**
  Object class for ShipmentItem
@@ -21,4 +22,8 @@ export interface ShipmentItem {
   orderItemId?: number;
   /** orderItem field */
   orderItem: OrderItem;
+  /** Warnings about this write, such as its order item being shipped beyond its ordered quantity.
+
+Filled only on the result of a create or update mutation; null when the shipment item is read. A warning never blocks the write. */
+  warnings?: ShipmentWarning[];
 }

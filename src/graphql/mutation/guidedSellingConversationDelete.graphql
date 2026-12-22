@@ -1,0 +1,3 @@
+mutation guidedSellingConversationDelete($id: ID!) {
+  guidedSellingConversationDelete(id: $id)
+}

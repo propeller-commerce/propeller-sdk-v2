@@ -5,8 +5,8 @@ export const document: string = `fragment Base64FileFields on Base64File {
   fileName
 }
 
-query orderGetPDF(\$orderId: Int!) {
-  orderGetPDF(orderId: \$orderId) {
+query orderGetPDF(\$orderId: Int!, \$templateId: String) {
+  orderGetPDF(orderId: \$orderId, templateId: \$templateId) {
     ...Base64FileFields
   }
 }`;

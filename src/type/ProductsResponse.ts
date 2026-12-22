@@ -1,3 +1,4 @@
+import { FilterCoverage } from './FilterCoverage';
 import { IBaseProduct } from './IBaseProduct';
 import { AttributeFilter } from './AttributeFilter';
 /**
@@ -24,4 +25,8 @@ export interface ProductsResponse {
   maxPrice: number;
   /** filters field */
   filters?: AttributeFilter[];
+  /** Coverage of the `filters` field.
+
+Null when filters were not requested. Otherwise reports how many attribute descriptions matched this request and whether the limit left any of them out. */
+  filterCoverage?: FilterCoverage;
 }

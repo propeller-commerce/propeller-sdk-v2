@@ -1,3 +1,4 @@
+import { AttributeResultResponse } from './AttributeResultResponse';
 import { OrderItemClass } from '../enum/OrderItemClass';
 import { TaxCode } from '../enum/TaxCode';
 import { YesNo } from '../enum/YesNo';
@@ -86,4 +87,6 @@ export interface OrderItem {
   sources?: Source[];
   /** product field */
   product?: Product;
+  /** Lists attributes for this order item based on the search input. Results are paginated with a default of 12 items per page — pass an explicit offset and check itemsFound to retrieve the full set. */
+  attributes?: AttributeResultResponse;
 }

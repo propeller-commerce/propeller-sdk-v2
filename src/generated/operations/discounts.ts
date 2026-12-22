@@ -2,6 +2,7 @@
 export const document: string = `fragment DiscountResponseFields on DiscountResponse {
   items {
     ...DiscountFields
+    costPrice
   }
   itemsFound
   offset

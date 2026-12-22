@@ -17,4 +17,5 @@ fragment OrderStatusSetFields on OrderStatusSet {
     createdAt
     lastModifiedAt
   }
+  priority
 }

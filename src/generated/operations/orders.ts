@@ -55,6 +55,8 @@ fragment OrderDataFields on Order {
     manufacturerCode
     eanCode
   }
+  actionCode
+  fulfillmentState
 }
 
 fragment OrderTotalsFields on OrderTotals {

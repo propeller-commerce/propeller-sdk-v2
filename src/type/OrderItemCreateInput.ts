@@ -54,8 +54,11 @@ export interface OrderItemCreateInput {
   discount?: number;
   /** The total tax of the OrderItem */
   tax?: number;
-  /** The tax percentage of the OrderItem */
-  taxPercentage: number;
+  /**
+   * The tax percentage of the OrderItem
+   * @deprecated Accepts whole numbers only. Use taxPercentageDecimal.
+   */
+  taxPercentage?: number;
   /** The tax code of the OrderItem */
   taxCode: TaxCode;
   /** Is the OrderItem a bonusItem? */
@@ -76,4 +79,8 @@ export interface OrderItemCreateInput {
   purchaseMinimumQuantity?: number;
   /** Requested delivery date for this orderline */
   requestDate?: string;
+  /** The tax percentage of the OrderItem, with decimals (e.g. 8.1). Takes precedence over taxPercentage. One of the two is required. */
+  taxPercentageDecimal?: number;
+  /** The sources for the order items */
+  sources?: SourceInput[];
 }

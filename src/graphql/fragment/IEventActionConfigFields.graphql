@@ -10,6 +10,7 @@ fragment IEventActionConfigFields on IEventActionConfig {
     ... LocalizedStringFields
   }
   channelIds
+  isDefault
   ... on EventToEmailConfig {
     ... EventToEmailConfigFields
   }

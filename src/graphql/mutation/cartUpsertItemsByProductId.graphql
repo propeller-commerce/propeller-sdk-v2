@@ -1,0 +1,5 @@
+mutation cartUpsertItemsByProductId($id: String!, $input: CartUpsertItemsByProductIdInput!, $language: String, $imageSearchFilters: MediaImageProductSearchInput, $imageVariantFilters: TransformationsInput!) {
+  cartUpsertItemsByProductId(id: $id, input: $input) {
+    ...CartFields
+  }
+}

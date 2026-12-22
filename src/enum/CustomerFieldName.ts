@@ -18,5 +18,10 @@ export enum CustomerFieldName {
   CUSTOMER_ID = "CUSTOMER_ID",
 SOURCE_NAME = "SOURCE_NAME",
   SOURCE_ID = "SOURCE_ID",
-LANGUAGE = "LANGUAGE"
+/**
+   * @deprecated Use `PRIMARY_LANGUAGE` instead of `LANGUAGE`. The importer ignores this column.
+   */
+  LANGUAGE = "LANGUAGE",
+  /** [Optional][String] Code of the market a new customer gets (case-sensitive, e.g. CH-CHF). Empty: the tenant's default market. Ignored for an existing customer. An unknown code fails only this row. */
+  MARKET = "MARKET",
 }

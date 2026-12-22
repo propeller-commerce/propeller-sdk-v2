@@ -20,6 +20,16 @@ fragment ShipmentItemFields on ShipmentItem {
   quantity
   shipmentId
   orderItemId
+  warnings {
+    ...ShipmentWarningFields
+  }
+}
+
+fragment ShipmentWarningFields on ShipmentWarning {
+  code
+  orderItemId
+  orderedQuantity
+  shippedQuantity
 }
 
 query shipmentItems(\$input: ShipmentItemSearchInput) {

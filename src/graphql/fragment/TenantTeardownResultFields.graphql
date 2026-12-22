@@ -1,0 +1,17 @@
+fragment TenantTeardownResultFields on TenantTeardownResult {
+  workflowId
+  status
+  tenantId
+  cleared {
+    ... TenantTeardownClearedServiceFields
+  }
+  finalizeSteps {
+    ... TenantTeardownFinalizeStepFields
+  }
+  apiKeysRevoked
+  orphanedExternals {
+    ... TenantTeardownOrphanedExternalFields
+  }
+  finalized
+  failedSteps
+}

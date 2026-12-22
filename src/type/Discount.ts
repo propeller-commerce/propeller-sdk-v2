@@ -36,4 +36,6 @@ export interface Discount {
   pricesheet?: Pricesheet;
   /** product field */
   product?: Product;
+  /** Custom cost price used by a CUSTOM_COST_PRICE_PLUS discount instead of the product cost price */
+  costPrice?: number;
 }

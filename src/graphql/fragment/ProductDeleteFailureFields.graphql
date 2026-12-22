@@ -1,0 +1,5 @@
+fragment ProductDeleteFailureFields on ProductDeleteFailure {
+  key
+  productId
+  reason
+}

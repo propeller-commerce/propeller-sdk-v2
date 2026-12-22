@@ -17,4 +17,8 @@ export interface BusinessRuleFieldDefinition {
   fields?: BusinessRuleActionField[];
   /** The potential sub-fields when the type is 'complex' */
   expressions?: BusinessRuleFieldDefinition[];
+  /** Attribute classes whose attribute descriptions this field's attributes come from, for fields of type 'attribute'.
+Use them to look up the attribute names, value types and allowed values to offer (attributeDescriptions(attributeClass: ...)).
+A user's attributes are customer or contact attributes depending on the user, so user fields list both. */
+  attributeClasses?: string[];
 }

@@ -1,0 +1,3 @@
+mutation marketDelete($id: String!) {
+  marketDelete(id: $id)
+}

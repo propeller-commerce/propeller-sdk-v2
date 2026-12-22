@@ -1,0 +1,5 @@
+fragment GuidedSellingOpenerOptionFields on GuidedSellingOpenerOption {
+  labels {
+    ... LocalizedStringFields
+  }
+}

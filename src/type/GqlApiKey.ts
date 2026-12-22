@@ -19,4 +19,6 @@ export interface GqlApiKey {
   createdAt: string;
   /** Timestamp when the API key was last modified */
   lastModifiedAt: string;
+  /** Whether the key value is retrievable only in the creation response. When true, the key is returned as an empty string on subsequent reads. */
+  retrievableOnCreationOnly: boolean;
 }

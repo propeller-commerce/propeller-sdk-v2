@@ -1,0 +1,10 @@
+mutation machineUnassignCustomers($input: MachineCustomersInput!) {
+  machineUnassignCustomers(input: $input) {
+    id
+    rootId
+    visibility
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

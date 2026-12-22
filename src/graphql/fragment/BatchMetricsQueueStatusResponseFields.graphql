@@ -11,4 +11,11 @@ fragment BatchMetricsQueueStatusResponseFields on BatchMetricsQueueStatusRespons
   categoryFanout {
     ...BatchMetricsQueueSummaryFields
   }
+  deferred {
+    ...BatchMetricsQueueSummaryFields
+  }
+  bufferedIds
+  eventBacklog {
+    ...BatchMetricsEventBacklogFields
+  }
 }

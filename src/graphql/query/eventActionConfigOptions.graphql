@@ -1,0 +1,5 @@
+query eventActionConfigOptions($input: EventActionConfigOptionSearchInput) {
+  eventActionConfigOptions(input: $input) {
+    ...EventActionConfigOptionFields
+  }
+}

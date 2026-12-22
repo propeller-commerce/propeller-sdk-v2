@@ -1,0 +1,5 @@
+mutation incentiveRuleSave($input: IncentiveRuleSaveInput!) {
+  incentiveRuleSave(input: $input) {
+    ...BusinessRuleFields
+  }
+}

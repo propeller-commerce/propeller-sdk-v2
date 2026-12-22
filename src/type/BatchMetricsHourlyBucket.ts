@@ -8,4 +8,8 @@ export interface BatchMetricsHourlyBucket {
   batchCount: number;
   /** totalDocuments field */
   totalDocuments: number;
+  /** Documents indexed by jobs that completed without failures in this hour */
+  indexedDocuments: number;
+  /** Jobs that failed or completed with failures in this hour */
+  failedBatchCount: number;
 }

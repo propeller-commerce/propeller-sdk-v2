@@ -23,6 +23,9 @@ export const document: string = `fragment MediaVideoFields on MediaVideo {
     uri
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -33,6 +36,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 mutation mediaVideoCreate(\$input: MediaVideoInput!) {

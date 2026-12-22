@@ -1,0 +1,3 @@
+mutation adminUserPreferenceDelete($id: ID!) {
+  adminUserPreferenceDelete(id: $id)
+}

@@ -1,0 +1,8 @@
+fragment GuidedSellingFlowStatsFields on GuidedSellingFlowStats {
+  flowId
+  version
+  conversations
+  adviceReached
+  converted
+  productsConverted
+}

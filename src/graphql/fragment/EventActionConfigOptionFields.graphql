@@ -1,0 +1,9 @@
+fragment EventActionConfigOptionFields on EventActionConfigOption {
+  id
+  trigger
+  action
+  names {
+    ... LocalizedStringFields
+  }
+  isDefault
+}

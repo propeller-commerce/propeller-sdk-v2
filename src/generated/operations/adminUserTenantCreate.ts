@@ -41,6 +41,11 @@ fragment TenantFields on Tenant {
   quoteDefaultExpiryPeriodDays
   defaultAppLanguage
   defaultDataLanguage
+  priceDecimals
+  forceMfa
+  passwordActionUrl
+  allowSourceEditing
+  allowSalesHubCustomers
 }
 
 mutation adminUserTenantCreate(\$input: CreateTenantDto!) {

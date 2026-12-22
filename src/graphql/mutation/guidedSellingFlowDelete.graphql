@@ -1,0 +1,3 @@
+mutation guidedSellingFlowDelete($id: ID!) {
+  guidedSellingFlowDelete(id: $id)
+}

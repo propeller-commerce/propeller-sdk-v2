@@ -1,5 +1,5 @@
-query businessRuleFieldDefinitions($name: String!) {
-  businessRuleFieldDefinitions(name: $name) {
+query businessRuleFieldDefinitions($name: String!, $includeAttributeExpressions: Boolean) {
+  businessRuleFieldDefinitions(name: $name, includeAttributeExpressions: $includeAttributeExpressions) {
     ...BusinessRuleFieldDefinitionGroupFields
   }
 }

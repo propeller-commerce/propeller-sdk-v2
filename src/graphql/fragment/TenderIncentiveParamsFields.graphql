@@ -1,0 +1,10 @@
+fragment TenderIncentiveParamsFields on TenderIncentiveParams {
+  quantity
+  price
+  productId
+  discount
+  discountType
+  valuePoints
+  repeat
+  actionCode
+}

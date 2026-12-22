@@ -1,3 +1,4 @@
+import { UserLoginsResponse } from './UserLoginsResponse';
 import { Gender } from '../enum/Gender';
 import { YesNo } from '../enum/YesNo';
 import { AttributeResultResponse } from './AttributeResultResponse';
@@ -61,7 +62,10 @@ export interface Contact {
   dateOfBirth?: string;
   /** mailingList field */
   mailingList?: YesNo;
-  /** isLoggedIn field */
+  /**
+   * isLoggedIn field
+   * @deprecated Always null: the login state of a session cannot be known. Use lastLoginAt or lastActiveAt instead
+   */
   isLoggedIn?: boolean;
   /** createdAt field */
   createdAt?: string;
@@ -79,4 +83,12 @@ export interface Contact {
   sources: Source[];
   /** All purchase authorization config entities for this contact */
   purchaseAuthorizationConfigs?: PurchaseAuthorizationConfigResponse;
+  /** Date and time of the most recent login. Null if the user never logged in */
+  lastLoginAt?: string;
+  /** Total number of logins recorded for the user */
+  loginCount?: number;
+  /** Date and time the user was last active on the platform, accurate to about an hour. Null if no activity was recorded */
+  lastActiveAt?: string;
+  /** Login history of the user, newest first */
+  logins?: UserLoginsResponse;
 }

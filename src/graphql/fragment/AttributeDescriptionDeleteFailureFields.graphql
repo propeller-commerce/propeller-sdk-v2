@@ -1,0 +1,9 @@
+fragment AttributeDescriptionDeleteFailureFields on AttributeDescriptionDeleteFailure {
+  attributeDescriptionId
+  reason
+  name
+  attributeClass
+  usage {
+    ... AttributeDescriptionUsageBreakdownFields
+  }
+}

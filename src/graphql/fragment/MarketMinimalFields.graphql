@@ -1,0 +1,11 @@
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ... LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}

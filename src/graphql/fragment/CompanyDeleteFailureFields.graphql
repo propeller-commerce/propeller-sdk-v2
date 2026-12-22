@@ -1,0 +1,5 @@
+fragment CompanyDeleteFailureFields on CompanyDeleteFailure {
+  key
+  companyId
+  reason
+}

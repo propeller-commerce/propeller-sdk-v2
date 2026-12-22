@@ -1,0 +1,7 @@
+fragment ContactBulkDeleteResponseFields on ContactBulkDeleteResponse {
+  deletedIds
+  failedIds
+  failures {
+    ... ContactDeleteFailureFields
+  }
+}

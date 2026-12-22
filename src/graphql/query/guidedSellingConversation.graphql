@@ -1,0 +1,8 @@
+query guidedSellingConversation($id: ID!, $turnsInput: GuidedSellingConversationTurnSearchInput) {
+  guidedSellingConversation(id: $id) {
+    ...GuidedSellingConversationFields
+    turns(input: $turnsInput) {
+      ...GuidedSellingConversationTurnResponseFields
+    }
+  }
+}

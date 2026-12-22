@@ -1,3 +1,4 @@
+import { ShipmentWarning } from './ShipmentWarning';
 import { Source } from './Source';
 import { ShipmentStatus } from '../enum/ShipmentStatus';
 import { ShipmentItem } from './ShipmentItem';
@@ -27,4 +28,8 @@ export interface Shipment {
 
 Identifies the origin system or channel of this shipment. Useful for matching a shipment to an external record when updating. */
   sources: Source[];
+  /** Warnings about this write, such as an order item shipped beyond its ordered quantity.
+
+Filled only on the result of a create or update mutation; null when the shipment is read. A warning never blocks the write. */
+  warnings?: ShipmentWarning[];
 }

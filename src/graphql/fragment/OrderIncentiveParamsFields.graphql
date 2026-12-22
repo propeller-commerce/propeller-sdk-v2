@@ -1,0 +1,10 @@
+fragment OrderIncentiveParamsFields on OrderIncentiveParams {
+  quantity
+  price
+  productId
+  discount
+  discountType
+  valuePoints
+  repeat
+  actionCode
+}

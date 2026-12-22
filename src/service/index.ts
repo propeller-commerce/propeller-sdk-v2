@@ -54,3 +54,5 @@ export * from './AttributeService';
 export * from './AgentService';
 export * from './ClusterOptionService';
 export * from './ApiKeyService';
+export * from './MarketService';
+export * from './GuidedSellingService';

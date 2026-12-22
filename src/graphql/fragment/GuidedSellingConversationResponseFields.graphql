@@ -1,0 +1,11 @@
+fragment GuidedSellingConversationResponseFields on GuidedSellingConversationResponse {
+  items {
+    ... GuidedSellingConversationFields
+  }
+  itemsFound
+  offset
+  page
+  pages
+  start
+  end
+}

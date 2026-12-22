@@ -1,3 +1,4 @@
+import { AttributeBulkCreateInput } from './AttributeBulkCreateInput';
 import { OrderType } from '../enum/OrderType';
 /**
  Input object for TenderStartInput
@@ -5,7 +6,10 @@ import { OrderType } from '../enum/OrderType';
 export interface TenderStartInput {
   /** The channel id for the tender created */
   channelId?: number;
-  /** The user ID for the tender created */
+  /**
+   * The user ID for the tender created
+   * @deprecated userId is deprecated, use contactId or customerId instead. If provided together with contactId or customerId, userId will be ignored.
+   */
   userId?: number;
   /** Contact unique identifier */
   contactId?: number;
@@ -23,4 +27,6 @@ export interface TenderStartInput {
   validUntil?: string;
   /** Source of the Tender */
   source?: string;
+  /** Order-level attribute values to capture for this tender. */
+  attributes?: AttributeBulkCreateInput[];
 }

@@ -1,0 +1,11 @@
+fragment GuidedSellingFlowVersionResponseFields on GuidedSellingFlowVersionResponse {
+  items {
+    ... GuidedSellingFlowVersionFields
+  }
+  itemsFound
+  offset
+  page
+  pages
+  start
+  end
+}

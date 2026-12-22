@@ -1,0 +1,5 @@
+mutation contactDeleteBulk($ids: [Int!]!) {
+  contactDeleteBulk(ids: $ids) {
+    ...ContactBulkDeleteResponseFields
+  }
+}

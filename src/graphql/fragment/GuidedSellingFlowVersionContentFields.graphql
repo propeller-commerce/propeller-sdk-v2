@@ -1,0 +1,9 @@
+fragment GuidedSellingFlowVersionContentFields on GuidedSellingFlowVersionContent {
+  instruction
+  catalogue {
+    ... GuidedSellingCatalogueFields
+  }
+  settings {
+    ... GuidedSellingSettingsFields
+  }
+}

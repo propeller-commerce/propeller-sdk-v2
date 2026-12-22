@@ -1,3 +1,5 @@
+import { EventActionConfigOption } from '../type/EventActionConfigOption';
+import { EventActionConfigOptionSearchInput } from '../type/EventActionConfigOptionSearchInput';
 import { EventActionConfigResponse } from '../type/EventActionConfigResponse';
 import { EventActionConfigSearchInput } from '../type/EventActionConfigSearchInput';
 import { IEventActionConfig } from '../type/IEventActionConfig';
@@ -21,6 +23,7 @@ import { document as eventToWebHookConfigCreateDoc } from '../generated/operatio
 import { document as eventToWebHookConfigUpdateDoc } from '../generated/operations/eventToWebHookConfigUpdate';
 import { document as publishEmailEventDoc } from '../generated/operations/publishEmailEvent';
 import { document as publishEmailSendEventDoc } from '../generated/operations/publishEmailSendEvent';
+import { document as eventActionConfigOptionsDoc } from '../generated/operations/eventActionConfigOptions';
 import type { EventToEmailConfigUpdateVariables, EventToWebHookConfigUpdateVariables } from '../generated/operationVariables';
 /**
  Service for managing event action configurations
@@ -99,6 +102,14 @@ export function eventActionConfigService(client: GraphQLClient) {
       const result = await runOperation<{ publishEmailSendEvent: PublishEmailEventResponse }>(client, publishEmailSendEventDoc, 'publishEmailSendEvent', { input });
       return result.data.publishEmailSendEvent as PublishEmailEventResponse;
     },
+    /**
+     * Lists the event action configurations to choose from.
+     * @param input Search input
+     */
+    async getEventActionConfigOptions(input?: EventActionConfigOptionSearchInput): Promise<EventActionConfigOption[]> {
+      const result = await runOperation<{ eventActionConfigOptions: EventActionConfigOption[] }>(client, eventActionConfigOptionsDoc, 'eventActionConfigOptions', { input });
+      return result.data.eventActionConfigOptions;
+    },
   };
 }
 
@@ -148,5 +159,9 @@ export class EventActionConfigService {
    * @param input Email send event input data
    */
   publishEmailSendEvent(input: EmailSendEventInput): Promise<PublishEmailEventResponse> { return this._svc.publishEmailSendEvent(input); }
+  /**
+   * Lists the event action configurations to choose from.
+   * @param input Search input
+   */
+  getEventActionConfigOptions(input?: EventActionConfigOptionSearchInput): Promise<EventActionConfigOption[]> { return this._svc.getEventActionConfigOptions(input); }
 }
-

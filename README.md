@@ -266,7 +266,7 @@ For ad-hoc queries that aren't covered by a service:
 import { GraphQLClient } from '@propeller-commerce/propeller-sdk-v2';
 
 const client = new GraphQLClient({
-  endpoint: 'https://api.propeller.com/graphql',
+  endpoint: 'https://api.helice.cloud/v2/graphql',
   securityMode: 'direct',
   apiKey: 'your-api-key',
 });

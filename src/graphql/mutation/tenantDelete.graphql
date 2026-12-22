@@ -1,3 +1,0 @@
-mutation tenantDelete($id: String) {
-  tenantDelete(id: $id)
-}

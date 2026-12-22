@@ -1,0 +1,5 @@
+query tenantCreationStatus($workflowId: String!) {
+  tenantCreationStatus(workflowId: $workflowId) {
+    ...TenantCreationResultFields
+  }
+}

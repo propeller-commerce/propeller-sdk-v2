@@ -1,3 +1,4 @@
+import { CategoryBulkDeleteResponse } from '../type/CategoryBulkDeleteResponse';
 import { Category } from '../type/Category';
 import { document as categoryBySlugDoc } from '../generated/operations/categoryBySlug';
 import { document as categoryBySourceDoc } from '../generated/operations/categoryBySource';
@@ -57,6 +58,7 @@ import { document as categoryCsvImportDoc } from '../generated/operations/catego
 import { document as categoryAddProductsClustersDoc } from '../generated/operations/categoryAddProductsClusters';
 import { document as categoryRemoveProductsClustersDoc } from '../generated/operations/categoryRemoveProductsClusters';
 import { document as attributeResultByCategoryIdDoc } from '../generated/operations/attributeResultByCategoryId';
+import { document as categoryDeleteBulkDoc } from '../generated/operations/categoryDeleteBulk';
 import type { CategoryAddProductsClustersVariables, CategoryCreateVariables, CategoryRemoveProductsClustersVariables, CategoryUpdateVariables } from '../generated/operationVariables';
 /**
  Service class for Category-related GraphQL operations
@@ -193,6 +195,14 @@ export function categoryService(client: GraphQLClient) {
       const result = await runOperation<{ categoryMoveBelow: Category[] }>(client, categoryMoveBelowDoc, 'categoryMoveBelow', { ...variables, language: variables.language ?? client.getDefaultLanguage() });
       return result.data.categoryMoveBelow as Category[];
     },
+    /**
+     * Deletes several categories. Categories that could not be deleted are in `failures`.
+     * @param categoryIds Category ids
+     */
+    async deleteCategories(categoryIds: number[]): Promise<CategoryBulkDeleteResponse> {
+      const result = await runOperation<{ categoryDeleteBulk: CategoryBulkDeleteResponse }>(client, categoryDeleteBulkDoc, 'categoryDeleteBulk', { categoryIds });
+      return result.data.categoryDeleteBulk;
+    },
   };
 }
 
@@ -250,4 +260,9 @@ export class CategoryService {
   getCategoryHierarchy(variables: CategoryHierarchyVariables): Promise<Category[]> { return this._svc.getCategoryHierarchy(variables); }
   categoryMoveAbove(variables: CategoryMoveAboveVariables): Promise<Category[]> { return this._svc.categoryMoveAbove(variables); }
   categoryMoveBelow(variables: CategoryMoveBelowVariables): Promise<Category[]> { return this._svc.categoryMoveBelow(variables); }
+  /**
+   * Deletes several categories. Categories that could not be deleted are in `failures`.
+   * @param categoryIds Category ids
+   */
+  deleteCategories(categoryIds: number[]): Promise<CategoryBulkDeleteResponse> { return this._svc.deleteCategories(categoryIds); }
 }

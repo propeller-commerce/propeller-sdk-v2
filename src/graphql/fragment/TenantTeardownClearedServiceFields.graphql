@@ -1,0 +1,6 @@
+fragment TenantTeardownClearedServiceFields on TenantTeardownClearedService {
+  service
+  mutation
+  status
+  reason
+}

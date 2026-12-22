@@ -14,4 +14,8 @@ fragment ShipmentFields on Shipment {
   sources {
     ... SourceFields
   }
+  # Filled only on the result of a create or update; null when a shipment is read.
+  warnings {
+    ... ShipmentWarningFields
+  }
 }

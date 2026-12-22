@@ -11,4 +11,8 @@ export interface OrderStatusSet {
   description?: string;
   /** The order statuses in this set */
   orderStatuses?: OrderStatus[];
+  /** Priority value for ordering status sets.
+
+    Lower numbers indicate higher priority. Used to determine the order of status sets in listings and grouped displays. */
+  priority?: number;
 }

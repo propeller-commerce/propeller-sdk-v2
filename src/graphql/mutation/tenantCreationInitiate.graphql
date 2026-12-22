@@ -1,0 +1,5 @@
+mutation tenantCreationInitiate($input: TenantCreationInput!) {
+  tenantCreationInitiate(input: $input) {
+    ...TenantCreationResultFields
+  }
+}

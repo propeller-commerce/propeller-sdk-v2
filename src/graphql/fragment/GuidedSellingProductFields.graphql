@@ -1,0 +1,9 @@
+fragment GuidedSellingProductFields on GuidedSellingProduct {
+  productId
+  sku
+  name
+  description
+  attributes {
+    ... GuidedSellingAttributeFields
+  }
+}

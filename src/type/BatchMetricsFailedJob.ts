@@ -22,8 +22,6 @@ export interface BatchMetricsFailedJob {
   id?: string;
   /** failedReason field */
   failedReason?: string;
-  /** stacktrace field */
-  stacktrace?: string[];
   /** attemptsMade field */
   attemptsMade?: number;
   /** timestamp field */
@@ -32,6 +30,4 @@ export interface BatchMetricsFailedJob {
   processedOn?: string;
   /** finishedOn field */
   finishedOn?: string;
-  /** redisKey field */
-  redisKey?: string;
 }

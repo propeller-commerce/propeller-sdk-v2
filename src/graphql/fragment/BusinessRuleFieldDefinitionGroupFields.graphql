@@ -9,5 +9,6 @@ fragment BusinessRuleFieldDefinitionGroupFields on BusinessRuleFieldDefinitionGr
     }
     path
     type
+    attributeClasses
   }
 }

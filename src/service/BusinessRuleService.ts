@@ -1,3 +1,5 @@
+import { BusinessRuleDecisionTableSaveInput } from '../type/BusinessRuleDecisionTableSaveInput';
+import { IncentiveRuleSaveInput } from '../type/IncentiveRuleSaveInput';
 import { BusinessRule } from '../type/BusinessRule';
 import { BusinessRuleFieldDefinitionGroup } from '../type/BusinessRuleFieldDefinitionGroup';
 import { BusinessRuleResponse } from '../type/BusinessRuleResponse';
@@ -28,6 +30,8 @@ import { document as businessRuleDecisionTableAddRowDoc } from '../generated/ope
 import { document as businessRuleDecisionTableDeleteRowDoc } from '../generated/operations/businessRuleDecisionTableDeleteRow';
 import { document as businessRuleDecisionTableMoveRowDoc } from '../generated/operations/businessRuleDecisionTableMoveRow';
 import { document as businessRuleDecisionTableSetCellDoc } from '../generated/operations/businessRuleDecisionTableSetCell';
+import { document as businessRuleDecisionTableSaveDoc } from '../generated/operations/businessRuleDecisionTableSave';
+import { document as incentiveRuleSaveDoc } from '../generated/operations/incentiveRuleSave';
 import type { BusinessRuleDecisionTableAddRowVariables, BusinessRuleFieldDefinitionsVariables, BusinessRuleJDMVariables, BusinessRuleUpdateVariables, BusinessRulesVariables } from '../generated/operationVariables';
 /**
  Service class for BusinessRule-related GraphQL operations
@@ -158,6 +162,22 @@ export function businessRuleService(client: GraphQLClient) {
       const result = await runOperation<{ businessRuleDecisionTableSetCell: BusinessRuleDecisionTable }>(client, businessRuleDecisionTableSetCellDoc, 'businessRuleDecisionTableSetCell', { input });
       return result.data.businessRuleDecisionTableSetCell as BusinessRuleDecisionTable;
     },
+    /**
+     * Saves a decision table of a business rule in one call.
+     * @param input Decision table input data
+     */
+    async saveBusinessRuleDecisionTable(input: BusinessRuleDecisionTableSaveInput): Promise<BusinessRuleDecisionTable> {
+      const result = await runOperation<{ businessRuleDecisionTableSave: BusinessRuleDecisionTable }>(client, businessRuleDecisionTableSaveDoc, 'businessRuleDecisionTableSave', { input });
+      return result.data.businessRuleDecisionTableSave;
+    },
+    /**
+     * Creates or updates an incentive rule in one call.
+     * @param input Incentive rule input data
+     */
+    async saveIncentiveRule(input: IncentiveRuleSaveInput): Promise<BusinessRule> {
+      const result = await runOperation<{ incentiveRuleSave: BusinessRule }>(client, incentiveRuleSaveDoc, 'incentiveRuleSave', { input });
+      return result.data.incentiveRuleSave;
+    },
   };
 }
 
@@ -235,4 +255,14 @@ export class BusinessRuleService {
    * @param input Set cell input data
    */
   setCellInDecisionTable(input: BusinessRuleDecisionTableSetCellInput): Promise<BusinessRuleDecisionTable> { return this._svc.setCellInDecisionTable(input); }
+  /**
+   * Saves a decision table of a business rule in one call.
+   * @param input Decision table input data
+   */
+  saveBusinessRuleDecisionTable(input: BusinessRuleDecisionTableSaveInput): Promise<BusinessRuleDecisionTable> { return this._svc.saveBusinessRuleDecisionTable(input); }
+  /**
+   * Creates or updates an incentive rule in one call.
+   * @param input Incentive rule input data
+   */
+  saveIncentiveRule(input: IncentiveRuleSaveInput): Promise<BusinessRule> { return this._svc.saveIncentiveRule(input); }
 }

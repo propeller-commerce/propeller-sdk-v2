@@ -1,3 +1,4 @@
+import { BusinessRuleAttributeExpressionInput } from './BusinessRuleAttributeExpressionInput';
 import { BusinessRuleComplexExpressionInput } from './BusinessRuleComplexExpressionInput';
 import { BusinessRuleStringExpressionInput } from './BusinessRuleStringExpressionInput';
 import { BusinessRuleNumberExpressionInput } from './BusinessRuleNumberExpressionInput';
@@ -17,4 +18,6 @@ export interface BusinessRuleExpressionUnionInput {
   array?: BusinessRuleArrayExpressionInput;
   /** date input field */
   date?: BusinessRuleDateExpressionInput;
+  /** Condition on an attribute by name and value, without choosing how the value is stored (text, enum, integer or decimal) */
+  attribute?: BusinessRuleAttributeExpressionInput;
 }

@@ -1,0 +1,11 @@
+fragment AdminUserPreferenceResponseFields on AdminUserPreferenceResponse {
+  items {
+    ... AdminUserPreferenceFields
+  }
+  itemsFound
+  offset
+  page
+  pages
+  start
+  end
+}

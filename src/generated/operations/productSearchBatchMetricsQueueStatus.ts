@@ -12,6 +12,13 @@ export const document: string = `fragment BatchMetricsQueueStatusResponseFields 
   categoryFanout {
     ...BatchMetricsQueueSummaryFields
   }
+  deferred {
+    ...BatchMetricsQueueSummaryFields
+  }
+  bufferedIds
+  eventBacklog {
+    ...BatchMetricsEventBacklogFields
+  }
 }
 
 fragment BatchMetricsQueueSummaryFields on BatchMetricsQueueSummary {
@@ -20,6 +27,11 @@ fragment BatchMetricsQueueSummaryFields on BatchMetricsQueueSummary {
   waiting
   delayed
   failed
+}
+
+fragment BatchMetricsEventBacklogFields on BatchMetricsEventBacklog {
+  eventType
+  pendingEvents
 }
 
 query productSearchBatchMetricsQueueStatus {

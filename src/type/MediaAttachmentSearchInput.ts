@@ -22,4 +22,8 @@ export interface MediaAttachmentSearchInput {
   companyId?: number;
   /** Unique customer identifier that the attachment relates to. [Cannot use it together with companyId] */
   customerId?: number;
+  /** Find attachments by key: the source system, given together with sourceIds. */
+  source?: string;
+  /** Ids in that source system, given together with source. A shared machine document or an order attachment matches when it holds any of these keys; letter case is ignored. At most 1000 ids. */
+  sourceIds?: string[];
 }

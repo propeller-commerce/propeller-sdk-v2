@@ -12,4 +12,8 @@ fragment BatchMetricsTenantResponseFields on BatchMetricsTenantResponse {
   categoryFanout {
     ...BatchMetricsQueueSummaryFields
   }
+  indexedDocuments
+  lastIndexedTime
+  failedBatchCount
+  pendingPriorityIds
 }

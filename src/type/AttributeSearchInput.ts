@@ -21,4 +21,12 @@ export interface AttributeSearchInput {
   page?: number;
   /** AttributeDescription fields to search attributes for */
   attributeDescription?: AttributeAttributeDescriptionSearchInput;
+  /** Order identifiers to search attributes for.
+
+Specify a list of order IDs to retrieve attributes associated with those orders. Array must contain unique values. Only one resource type can be specified per search request. */
+  orderIds?: number[];
+  /** Order item identifiers to search attributes for.
+
+Specify a list of order item IDs to retrieve attributes associated with those order items. Array must contain unique values. Only one resource type can be specified per search request. */
+  orderItemIds?: number[];
 }

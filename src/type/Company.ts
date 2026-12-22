@@ -1,3 +1,4 @@
+import { Market } from './Market';
 import { YesNo } from '../enum/YesNo';
 import { Address } from './Address';
 import { AttributeResultResponse } from './AttributeResultResponse';
@@ -54,4 +55,8 @@ export interface Company {
   sources: Source[];
   /** All purchase authorization config entities for this company */
   purchaseAuthorizationConfigs?: PurchaseAuthorizationConfigResponse;
+  /** The markets assigned to this company, in the order they were assigned. The company's contacts use these markets when they are logged in for it. */
+  markets?: Market[];
+  /** The company's default market: always one of its markets. */
+  defaultMarket?: Market;
 }

@@ -6,5 +6,11 @@ query company(
 ) {
   company(id: $id) {
     ...CompanyFields
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
 }

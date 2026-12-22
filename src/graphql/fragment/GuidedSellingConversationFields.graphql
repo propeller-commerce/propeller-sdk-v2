@@ -1,0 +1,13 @@
+fragment GuidedSellingConversationFields on GuidedSellingConversation {
+  id
+  flowId
+  version
+  language
+  createdAt
+  lastModifiedAt
+  turnCount
+  completed
+  outcomes {
+    ... GuidedSellingOutcomeFields
+  }
+}

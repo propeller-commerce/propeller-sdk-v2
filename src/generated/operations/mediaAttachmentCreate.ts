@@ -23,6 +23,11 @@ export const document: string = `fragment MediaAttachmentFields on MediaAttachme
   orderId
   companyId
   customerId
+  companyIds
+  customerIds
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -33,6 +38,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 mutation mediaAttachmentCreate(\$input: MediaAttachmentInput!) {

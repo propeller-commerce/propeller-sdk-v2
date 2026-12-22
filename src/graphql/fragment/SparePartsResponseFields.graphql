@@ -13,4 +13,7 @@ fragment SparePartsResponseFields on SparePartsResponse {
   filters (input: $filterAvailableAttributeInput) {
     ... AttributeFilterFields
   }
+  filterCoverage {
+    ... FilterCoverageFields
+  }
 }

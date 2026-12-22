@@ -1,0 +1,5 @@
+mutation machineBulkUpsert($input: MachineBulkUpsertInput!) {
+  machineBulkUpsert(input: $input) {
+    ...MachineBulkUpsertResultFields
+  }
+}

@@ -1,3 +1,4 @@
+import { AttributeBulkCreateInput } from './AttributeBulkCreateInput';
 /**
  Input object for CartItemBulkInput
  */
@@ -14,4 +15,8 @@ export interface CartItemBulkInput {
   quantity?: number;
   /** Item notes */
   notes?: string;
+  /** Custom attributes for this cart item, captured on the item and forwarded to the order item on processing.
+
+    Additive: attributes you do not mention are always kept. An entry whose description is already stored overwrites its value; a new description is appended. To remove a single attribute, send it with a null value. An omitted array changes nothing; an EMPTY array removes every attribute on this item in one call. */
+  attributes?: AttributeBulkCreateInput[];
 }

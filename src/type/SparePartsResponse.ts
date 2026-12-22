@@ -1,3 +1,4 @@
+import { FilterCoverage } from './FilterCoverage';
 import { SparePart } from './SparePart';
 import { AttributeFilter } from './AttributeFilter';
 /**
@@ -24,4 +25,8 @@ export interface SparePartsResponse {
   maxPrice: number;
   /** filters field */
   filters?: AttributeFilter[];
+  /** Coverage of the `filters` field.
+
+Null when filters were not requested. Otherwise reports how many attribute descriptions matched this request and whether the limit left any of them out. */
+  filterCoverage?: FilterCoverage;
 }

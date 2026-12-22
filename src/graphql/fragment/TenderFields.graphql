@@ -258,4 +258,8 @@ fragment TenderFields on Tender {
   company {
     ... CompanyFields
   }
+  fulfillmentState
+  appliedIncentives {
+    ... TenderIncentiveFields
+  }
 }

@@ -1,0 +1,7 @@
+fragment GuidedSellingAdviceFields on GuidedSellingAdvice {
+  version
+  headline
+  items {
+    ... GuidedSellingAdviceItemFields
+  }
+}

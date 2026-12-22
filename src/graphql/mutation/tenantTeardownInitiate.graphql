@@ -1,0 +1,5 @@
+mutation tenantTeardownInitiate($input: TenantTeardownInput!) {
+  tenantTeardownInitiate(input: $input) {
+    ...TenantTeardownResultFields
+  }
+}

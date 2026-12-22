@@ -14,4 +14,8 @@ export interface BusinessRuleSearchInput {
   createdAt?: DateSearchInput;
   /** Search by date changed */
   lastModifiedAt?: DateSearchInput;
+  /** Only return rules that apply to this channel: rules explicitly scoped to it plus rules that apply to all channels. */
+  channelId?: number;
+  /** Only return active rules (true) or only inactive rules (false). Omit to return both. This does not look at validFrom or validUntil. */
+  active?: boolean;
 }

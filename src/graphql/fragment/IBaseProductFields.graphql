@@ -29,4 +29,5 @@ fragment IBaseProductFields on IBaseProduct {
   metadataCanonicalUrls {
     ... LocalizedStringFields
   }
+  exclusive
 }

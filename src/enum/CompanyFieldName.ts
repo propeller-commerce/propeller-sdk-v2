@@ -13,5 +13,7 @@ TAX_NUMBER = "TAX_NUMBER",
   OFFICE = "OFFICE",
   NOTES = "NOTES",
   SOURCE_NAME = "SOURCE_NAME",
-  SOURCE_ID = "SOURCE_ID"
+  SOURCE_ID = "SOURCE_ID",
+  /** [Optional][String] Code of the market a new company gets (case-sensitive, e.g. CH-CHF). Empty: the tenant's default market. Ignored for an existing company. An unknown code fails only this row. */
+  MARKET = "MARKET",
 }

@@ -1,3 +1,6 @@
+import { OrderEventActionOption } from '../type/OrderEventActionOption';
+import { OrderEventActionSearchInput } from '../type/OrderEventActionSearchInput';
+import { OrderPdfTemplateOption } from '../type/OrderPdfTemplateOption';
 import { Base64File } from '../type/Base64File';
 import { Order } from '../type/Order';
 import { OrderResponse } from '../type/OrderResponse';
@@ -155,6 +158,8 @@ import { document as orderStatusSetUpdateDoc } from '../generated/operations/ord
 import { document as orderStatusSetAddOrderStatusesDoc } from '../generated/operations/orderStatusSetAddOrderStatuses';
 import { document as orderStatusSetRemoveOrderStatusesDoc } from '../generated/operations/orderStatusSetRemoveOrderStatuses';
 import { document as triggerQuoteSendRequestDoc } from '../generated/operations/triggerQuoteSendRequest';
+import { document as orderPdfTemplatesDoc } from '../generated/operations/orderPdfTemplates';
+import { document as orderEventActionsDoc } from '../generated/operations/orderEventActions';
 import type { OrderAddressVariables, OrderCreateVariables, OrderStatusSetAddOrderStatusesVariables, OrderStatusSetRemoveOrderStatusesVariables, OrderStatusSetUpdateVariables, OrderStatusSetVariables, OrderStatusUpdateVariables, OrderStatusVariables, OrderlistAddItemsVariables, OrderlistAssignCompaniesVariables, OrderlistAssignUsersVariables, OrderlistRemoveItemsVariables, OrderlistUnassignCompaniesVariables, OrderlistUnassignUsersVariables, OrderlistUpdateVariables } from '../generated/operationVariables';
 /**
  Service class for Order-related GraphQL operations
@@ -242,19 +247,21 @@ export function orderService(client: GraphQLClient) {
     /**
        Fetches order PDF
        * @param orderId Order ID
+       * @param templateId Template to use, see `getOrderPdfTemplates`; the default template when left out
        * @returns Promise<any> The PDF data
        */
-    async getOrderPDF(orderId: number): Promise<Base64File> {
-      const result = await runOperation<{ orderGetPDF: Base64File }>(client, orderGetPDFDoc, 'orderGetPDF', { orderId });
+    async getOrderPDF(orderId: number, templateId?: string): Promise<Base64File> {
+      const result = await runOperation<{ orderGetPDF: Base64File }>(client, orderGetPDFDoc, 'orderGetPDF', { orderId, templateId });
       return result.data.orderGetPDF as Base64File;
     },
     /**
        Fetches quote PDF
        * @param quoteId Quote ID
+       * @param templateId Template to use, see `getOrderPdfTemplates`; the default template when left out
        * @returns Promise<any> The PDF data
        */
-    async getQuotePDF(quoteId: number): Promise<Base64File> {
-      const result = await runOperation<{ quoteGetPDF: Base64File }>(client, quoteGetPDFDoc, 'quoteGetPDF', { quoteId });
+    async getQuotePDF(quoteId: number, templateId?: string): Promise<Base64File> {
+      const result = await runOperation<{ quoteGetPDF: Base64File }>(client, quoteGetPDFDoc, 'quoteGetPDF', { quoteId, templateId });
       return result.data.quoteGetPDF as Base64File;
     },
     /**
@@ -507,6 +514,21 @@ export function orderService(client: GraphQLClient) {
       const result = await runOperation<{ triggerQuoteSendRequest: boolean }>(client, triggerQuoteSendRequestDoc, 'triggerQuoteSendRequest', { input });
       return result.data.triggerQuoteSendRequest;
     },
+    /**
+     * Lists the templates that can be used for order and quote PDFs.
+     */
+    async getOrderPdfTemplates(): Promise<OrderPdfTemplateOption[]> {
+      const result = await runOperation<{ orderPdfTemplates: OrderPdfTemplateOption[] }>(client, orderPdfTemplatesDoc, 'orderPdfTemplates');
+      return result.data.orderPdfTemplates;
+    },
+    /**
+     * Lists the event actions available for an order email.
+     * @param input Search input
+     */
+    async getOrderEventActions(input: OrderEventActionSearchInput): Promise<OrderEventActionOption[]> {
+      const result = await runOperation<{ orderEventActions: OrderEventActionOption[] }>(client, orderEventActionsDoc, 'orderEventActions', { input });
+      return result.data.orderEventActions;
+    },
   };
 }
 
@@ -554,13 +576,15 @@ export class OrderService {
   /**
    * Fetches order PDF
    * @param orderId Order ID
+   * @param templateId Template to use, see `getOrderPdfTemplates`; the default template when left out
    */
-  getOrderPDF(orderId: number): Promise<Base64File> { return this._svc.getOrderPDF(orderId); }
+  getOrderPDF(orderId: number, templateId?: string): Promise<Base64File> { return this._svc.getOrderPDF(orderId, templateId); }
   /**
    * Fetches quote PDF
    * @param quoteId Quote ID
+   * @param templateId Template to use, see `getOrderPdfTemplates`; the default template when left out
    */
-  getQuotePDF(quoteId: number): Promise<Base64File> { return this._svc.getQuotePDF(quoteId); }
+  getQuotePDF(quoteId: number, templateId?: string): Promise<Base64File> { return this._svc.getQuotePDF(quoteId, templateId); }
   /**
    * Fetches order address
    * @param variables Order ID
@@ -691,4 +715,13 @@ export class OrderService {
    * @param input Quote send request event input data
    */
   triggerQuoteSendRequest(input: TriggerQuoteSendRequestEventInput): Promise<boolean> { return this._svc.triggerQuoteSendRequest(input); }
+  /**
+   * Lists the templates that can be used for order and quote PDFs.
+   */
+  getOrderPdfTemplates(): Promise<OrderPdfTemplateOption[]> { return this._svc.getOrderPdfTemplates(); }
+  /**
+   * Lists the event actions available for an order email.
+   * @param input Search input
+   */
+  getOrderEventActions(input: OrderEventActionSearchInput): Promise<OrderEventActionOption[]> { return this._svc.getOrderEventActions(input); }
 }

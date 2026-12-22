@@ -2,6 +2,12 @@
 export const document: string = `fragment CompaniesResponseFields on CompaniesResponse {
   items {
     ...CompanyFields
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
   itemsFound
   offset
@@ -442,7 +448,6 @@ fragment ContactListFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId
@@ -471,6 +476,23 @@ fragment PurchaseAuthorizationConfigFields on PurchaseAuthorizationConfig {
   contact {
     contactId
   }
+}
+
+fragment MarketMinimalFields on Market {
+  id
+  code
+  names {
+    ...LocalizedStringFields
+  }
+  currency
+  isDefault
+  defaultTaxZone
+  cashRounding
+}
+
+fragment LocalizedStringFields on LocalizedString {
+  language
+  value
 }
 
 query companies(\$input: CompanySearchArguments, \$contactPAConfigInput: ContactPurchaseAuthorizationConfigSearchInput, \$companyAttributesInput: AttributeResultSearchInput, \$contactSearchArguments: ContactSearchArguments) {

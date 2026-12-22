@@ -24,4 +24,16 @@ export interface BusinessRule {
   updatedAt: string;
   /** jdm field */
   jdm: any;
+  /** Channel ids this rule (including all its sub-rules) applies to. Empty or omitted means the rule applies to every channel in the tenant. */
+  channelIds?: number[];
+  /** Whether the rule is applied. An inactive rule stays stored and editable but is skipped when rules are executed.
+
+Rules created before this field existed are active. */
+  active: boolean;
+  /** Start of the period in which the rule is applied, inclusive. Null means the rule has no start. Compared with the server time in UTC when rules are executed. */
+  validFrom?: string;
+  /** End of the period in which the rule is applied, inclusive. Null means the rule has no end. Compared with the server time in UTC when rules are executed. */
+  validUntil?: string;
+  /** Human-readable description of the business rule in multiple languages. Empty when none is set. */
+  description: LocalizedString[];
 }

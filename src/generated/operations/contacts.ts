@@ -2,6 +2,9 @@
 export const document: string = `fragment ContactsResponseFields on ContactsResponse {
   items {
     ...ContactFields
+    lastLoginAt
+    loginCount
+    lastActiveAt
   }
   itemsFound
   offset
@@ -53,7 +56,6 @@ fragment ContactFields on Contact {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
   parentCompanyId

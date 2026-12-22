@@ -1,0 +1,5 @@
+query guidedSellingFlowVersions($flowId: ID!, $input: GuidedSellingFlowVersionSearchInput) {
+  guidedSellingFlowVersions(flowId: $flowId, input: $input) {
+    ...GuidedSellingFlowVersionResponseFields
+  }
+}

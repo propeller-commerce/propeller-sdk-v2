@@ -103,4 +103,6 @@ export interface CreateProductInput {
   autoGenerateSlugs?: boolean;
   /** Pairs of external system names and the identifiers each system assigned to the record. */
   sources?: SourceInput[];
+  /** Whether this is exclusive: hidden from everyone until an EXCLUSIVE orderlist grants it. Cannot be set on a product that belongs to a cluster - mark the cluster instead. */
+  exclusive?: YesNo;
 }

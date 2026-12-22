@@ -1,0 +1,5 @@
+fragment AttributeDescriptionUsageBreakdownFields on AttributeDescriptionUsageBreakdown {
+  values
+  carts
+  tenders
+}

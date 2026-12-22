@@ -1,3 +1,4 @@
+import { CartValidateAndProcessResponse } from '../type/CartValidateAndProcessResponse';
 import { BulkResponseData } from '../type/BulkResponseData';
 import { Cart } from '../type/Cart';
 import { CartResponse } from '../type/CartResponse';
@@ -192,6 +193,9 @@ import { document as cartRemoveActionCodeDoc } from '../generated/operations/car
 import { document as cartItemBulkDoc } from '../generated/operations/cartItemBulk';
 import { document as cartRequestPurchaseAuthorizationDoc } from '../generated/operations/cartRequestPurchaseAuthorization';
 import { document as cartAcceptPurchaseAuthorizationRequestDoc } from '../generated/operations/cartAcceptPurchaseAuthorizationRequest';
+import { document as cartUpsertItemsByProductIdDoc } from '../generated/operations/cartUpsertItemsByProductId';
+import { document as cartValidateAndProcessDoc } from '../generated/operations/cartValidateAndProcess';
+import type { CartUpsertItemsByProductIdVariables, CartValidateAndProcessVariables } from '../generated/operationVariables';
 import type { CartDeleteItemVariables, CartItemBulkVariables, CartRequestPurchaseAuthorizationVariables, CartSetContactVariables, CartSetCustomerVariables } from '../generated/operationVariables';
 /**
  Service class for Cart-related GraphQL operations
@@ -428,6 +432,25 @@ export function cartService(client: GraphQLClient) {
       const result = await runOperation<{ cartAcceptPurchaseAuthorizationRequest: Cart }>(client, cartAcceptPurchaseAuthorizationRequestDoc, 'cartAcceptPurchaseAuthorizationRequest', { ...variables, language });
       return result.data.cartAcceptPurchaseAuthorizationRequest as Cart;
     },
+    /**
+     * Sets the quantity of several products at once, matched by product id. The quantity replaces the one
+     * in the cart; a product not in the cart yet is added. Cluster, bundle and child lines are not matched.
+     * @param variables Variables of the `cartUpsertItemsByProductId` operation
+     */
+    async upsertCartItemsByProductId(variables: CartUpsertItemsByProductIdVariables): Promise<Cart> {
+      const result = await runOperation<{ cartUpsertItemsByProductId: Cart }>(client, cartUpsertItemsByProductIdDoc, 'cartUpsertItemsByProductId', { ...variables, language: variables.language ?? client.getDefaultLanguage() });
+      return result.data.cartUpsertItemsByProductId;
+    },
+    /**
+     * Recalculates the cart and places the order only if nothing changed for the shopper. Otherwise no order
+     * is placed: `status` says so, `changes` lists what changed and `cart` is the recalculated cart.
+     * Required for carts with `recalculationMode: CHANGED_ITEMS_ONLY`.
+     * @param variables Variables of the `cartValidateAndProcess` operation
+     */
+    async validateAndProcessCart(variables: CartValidateAndProcessVariables): Promise<CartValidateAndProcessResponse> {
+      const result = await runOperation<{ cartValidateAndProcess: CartValidateAndProcessResponse }>(client, cartValidateAndProcessDoc, 'cartValidateAndProcess', { ...variables, language: variables.language ?? client.getDefaultLanguage() });
+      return result.data.cartValidateAndProcess;
+    },
   };
 }
 
@@ -527,4 +550,17 @@ export class CartService {
    * @param variables Cart ID to accept purchase authorization for
    */
   acceptPurchaseAuthorizationRequest(variables: CartAcceptPurchaseAuthorizationVariables): Promise<Cart> { return this._svc.acceptPurchaseAuthorizationRequest(variables); }
+  /**
+   * Sets the quantity of several products at once, matched by product id. The quantity replaces the one
+   * in the cart; a product not in the cart yet is added. Cluster, bundle and child lines are not matched.
+   * @param variables Variables of the `cartUpsertItemsByProductId` operation
+   */
+  upsertCartItemsByProductId(variables: CartUpsertItemsByProductIdVariables): Promise<Cart> { return this._svc.upsertCartItemsByProductId(variables); }
+  /**
+   * Recalculates the cart and places the order only if nothing changed for the shopper. Otherwise no order
+   * is placed: `status` says so, `changes` lists what changed and `cart` is the recalculated cart.
+   * Required for carts with `recalculationMode: CHANGED_ITEMS_ONLY`.
+   * @param variables Variables of the `cartValidateAndProcess` operation
+   */
+  validateAndProcessCart(variables: CartValidateAndProcessVariables): Promise<CartValidateAndProcessResponse> { return this._svc.validateAndProcessCart(variables); }
 }

@@ -1,0 +1,5 @@
+fragment GuidedSellingAdviceAddOnFields on GuidedSellingAdviceAddOn {
+  productId
+  quantity
+  reason
+}

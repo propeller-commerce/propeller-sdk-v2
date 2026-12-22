@@ -1,0 +1,11 @@
+mutation machineMoveToTop($id: ID, $source: String, $sourceId: String) {
+  machineMoveToTop(id: $id, source: $source, sourceId: $sourceId) {
+    id
+    parentId
+    rootId
+    sortOrder
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

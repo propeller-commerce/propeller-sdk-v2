@@ -36,6 +36,9 @@ export enum ProductFieldName {
   TURNOVER_GROUP = "TURNOVER_GROUP",
   PRICE_GROUP = "PRICE_GROUP",
   TAXONOMY = "TAXONOMY",
+  /**
+   * @deprecated Use `SHORT_NAMES` instead of `SHORT_NAME`.
+   */
   SHORT_NAME = "SHORT_NAME",
   PACKAGE_DESCRIPTION = "PACKAGE_DESCRIPTION",
   NOTE = "NOTE",

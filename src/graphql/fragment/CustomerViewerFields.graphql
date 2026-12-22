@@ -19,7 +19,6 @@ fragment CustomerViewerFields on Customer {
   externalId
   dateOfBirth
   mailingList
-  isLoggedIn
   createdAt
   lastModifiedAt
 } 

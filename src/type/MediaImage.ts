@@ -1,3 +1,4 @@
+import { Source } from './Source';
 import { LocalizedString } from './LocalizedString';
 import { LocalizedStringArray } from './LocalizedStringArray';
 import { LocalizedImage } from './LocalizedImage';
@@ -34,4 +35,6 @@ export interface MediaImage {
   images?: LocalizedImage[];
   /** List of image variant objects */
   imageVariants?: ImageVariant[];
+  /** The image's keys in other systems: each a source system (name) and the image's id there, the keys the REST bulk endpoints stored included. */
+  sources: Source[];
 }

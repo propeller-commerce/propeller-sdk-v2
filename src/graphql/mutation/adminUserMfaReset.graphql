@@ -1,0 +1,3 @@
+mutation adminUserMfaReset($email: String!) {
+  adminUserMfaReset(email: $email)
+}

@@ -1,0 +1,11 @@
+mutation sparePartMoveToTop($id: ID!) {
+  sparePartMoveToTop(id: $id) {
+    id
+    sku
+    quantity
+    sortOrder
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

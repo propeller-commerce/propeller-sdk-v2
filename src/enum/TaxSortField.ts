@@ -4,6 +4,9 @@
  */
 export enum TaxSortField {
   ID = "ID",
+  /**
+   * @deprecated Shop is deprecated and will be removed in the future.
+   */
   SHOP_ID = "SHOP_ID",
   CODE = "CODE",
   ZONE = "ZONE",

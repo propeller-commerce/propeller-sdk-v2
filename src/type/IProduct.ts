@@ -20,4 +20,6 @@ export interface IProduct {
   type: ProductClass;
   /** All category IDs this base product belongs to */
   categoryIds: number[];
+  /** Hides the record from everyone until an EXCLUSIVE orderlist grants it. Distinct from hidden, which withdraws the record from everyone and cannot be granted. */
+  exclusive: YesNo;
 }

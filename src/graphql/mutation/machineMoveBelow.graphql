@@ -1,0 +1,11 @@
+mutation machineMoveBelow($id: ID, $source: String, $sourceId: String, $targetId: ID, $targetSource: String, $targetSourceId: String) {
+  machineMoveBelow(id: $id, source: $source, sourceId: $sourceId, targetId: $targetId, targetSource: $targetSource, targetSourceId: $targetSourceId) {
+    id
+    parentId
+    rootId
+    sortOrder
+    name {
+      ...LocalizedStringFields
+    }
+  }
+}

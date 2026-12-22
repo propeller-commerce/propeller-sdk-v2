@@ -3,6 +3,108 @@
 All notable changes to `@propeller-commerce/propeller-sdk-v2` are documented here.
 
 ---
+## [0.21.0] - 2026-12-22
+
+Brings the SDK in line with the current GraphQL API: 65 new operations, about 300 new
+fields on existing types, and three operations fixed or removed that the API no longer
+accepts. (PWP-1165)
+
+### Breaking
+
+- **`TenantService.createTenant` and `deleteTenant` are removed**, with the type
+  `TenantCreateInput`. The API dropped both mutations, so every call already failed. Use
+  `initiateTenantCreation` and `initiateTenantTeardown`, which start the work and return at
+  once; follow them with `getTenantCreationStatus` and `getTenantTeardownStatus`.
+- **`AttributeService.deleteAttributeDescriptionBulk` works again and returns
+  `AttributeDescriptionBulkDeleteResponse`** instead of `BulkDeleteResponse`, which is
+  removed. The new `failures` says why an item was not deleted, and `deletedIds` and
+  `failedIds` can be empty.
+- **The enum `IncentiveActions` is now `IncentiveAction`**, as in the API, and has its nine
+  values. The old one was empty.
+- **`category` is optional on `ProductCategoryRelationship` and
+  `BaseProductCategoryRelationship`**, because the API can return none.
+- Removed without a replacement: the unused type `AttributeBulkResponse`, and `redisKey` and
+  `stacktrace` on `BatchMetricsFailedJob`.
+- **Many query texts changed**, including `order`, `orders`, `orderGetPDF`, `quoteGetPDF` and
+  `contactRegister`. If your server only accepts query texts it knows, for example by hash, let
+  it accept the new ones before you upgrade. Otherwise it refuses these requests.
+- Some response types gained required members, such as `Product.exclusive` and
+  `Order.fulfillmentState`. Code that builds these objects by hand, for example in tests, has
+  to add them.
+
+### Added
+
+- **`MarketService`**: list, create, update and delete markets, and assign them to companies
+  and customers. Channels, companies, customers and the viewer return their `markets` and
+  `defaultMarket`. Markets are in beta in the API and can still change.
+- **`GuidedSellingService`**: run a guided selling conversation with `runStep` and
+  `reportOutcome`, and manage flows, versions and conversations. Also in beta in the API.
+- **`MachineService`**: `patchMachine`, `deleteMachine`, `addMachineParts`,
+  `removeMachineParts`, `moveMachine`, `bulkUpsertMachines`, methods to reorder machines and
+  parts, and methods to assign machines to companies and customers. `updateMachine` still is
+  the create-or-update call. Machines return their place in the tree (`parentId`, `rootId`,
+  `ancestors`, `childCount`), `visibility` and `sources`.
+- **`CartService.validateAndProcessCart`** places the order only if nothing changed for the
+  shopper, and otherwise returns what changed. **`upsertCartItemsByProductId`** sets the
+  quantity of several products in one request.
+- **`PriceService.calculatePrices`**: prices for many products in one request.
+- **Bulk deletes** that report each failure: `deleteProducts`, `deleteCategories`,
+  `deleteCompanies`, `deleteContacts`, `deleteCompanyAddresses` and `deleteCustomerAddresses`.
+- **Also new**: admin user preferences and `resetAdminUserMfa` on `UserService`,
+  `getOrderPdfTemplates` and `getOrderEventActions` on `OrderService`,
+  `saveBusinessRuleDecisionTable` and `saveIncentiveRule` on `BusinessRuleService`, and
+  `getEventActionConfigOptions` on `EventActionConfigService`. `getOrderPDF` and `getQuotePDF`
+  take an optional `templateId`.
+- **New fields in the standard responses**:
+  - carts: `shared` and `recalculationMode`
+  - orders: `fulfillmentState`, `appliedIncentives` and `actionCode`
+  - products and clusters: `exclusive`
+  - stock: allocated, expected, free and economic quantities, and `nextExpectedDeliveryDate`
+  - the logged-in contact or customer (`getViewer`): `lastLoginAt`, `loginCount` and `lastActiveAt`
+  - images, videos, documents and attachments: `sources`
+
+### Changed
+
+- **`isLoggedIn` is no longer requested** for contacts and customers. The API always returns
+  null for it. Use `lastLoginAt` or `lastActiveAt`.
+- `Discount.costPrice` is returned by the discount operations only, not with product prices,
+  so a shop does not send a cost price to its visitors.
+- `attributes` on carts, tenders, orders and their lines is typed but not requested, because
+  it can hold internal attributes that a shopper should not see. Request it in a query of
+  your own; on orders, filter on `isPublic` and `isHidden`.
+- `SparePart.sortOrder` is typed but not requested: the API can return null for it, and then
+  drops the part from the response. Parts still come back in that order.
+
+### Deprecated
+
+- **`Order.items`**, in favour of the paged `itemsPaginated`. It is still requested and
+  typed, so existing code keeps working.
+- Other members the API has deprecated, such as `taxPercentage` on the order item inputs
+  (use `taxPercentageDecimal`) and `externalReference` on machines (use `source` and
+  `sourceId`). They still work and are marked `@deprecated` with their replacement.
+
+## [0.20.0] - 2026-12-01
+
+### Added
+
+- **`createContactAccount` and `deleteContactAccount` on `UserService`** (PWP-1106). They
+  wrap the `contactCreateAccount` and `contactDeleteAccount` mutations, so an
+  authorization manager can give an existing contact a webshop login or take it away.
+  `createContactAccount` returns `RegisterContactResponse`, and its `session` belongs to
+  the contact: call it server-side only and never return it to a browser. The API allows
+  both mutations only under the order-editor key (the storefront key gets FORBIDDEN), and
+  neither is in the default `orderEditorMutations`. Both take the generated `ContactCreateAccountVariables` /
+  `ContactDeleteAccountVariables`, exported from the package root.
+- **`CreateAccountInput.notes`**: the live API accepts it; the type and the schema snapshot now have it.
+
+### Fixed
+
+- **`getOrder` (and the other order operations) return up to 100 attachments, not the first 12** (PWP-1101).
+  `OrderMediaFields` selected `media.attachments` without an input, so the API default page of 12 applied
+  and the order page listed only those. It now asks for `{ page: 1, offset: 100 }`, the same as the
+  storefronts' download routes, in `order`, `orderCreate`, `orderUpdate`, `orderRevision`, `orderRevisions`
+  and `orderRevisionRestore`.
+
 ## [0.19.2] - 2026-11-19
 
 ### Security

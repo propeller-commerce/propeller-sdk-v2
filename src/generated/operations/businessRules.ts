@@ -32,6 +32,13 @@ fragment BusinessRuleFields on BusinessRule {
   createdAt
   updatedAt
   jdm
+  active
+  channelIds
+  description {
+    ...LocalizedStringFields
+  }
+  validFrom
+  validUntil
 }
 
 fragment LocalizedStringFields on LocalizedString {

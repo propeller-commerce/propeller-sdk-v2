@@ -1,0 +1,8 @@
+fragment GuidedSellingOpenerFields on GuidedSellingOpener {
+  questions {
+    ... LocalizedStringFields
+  }
+  options {
+    ... GuidedSellingOpenerOptionFields
+  }
+}

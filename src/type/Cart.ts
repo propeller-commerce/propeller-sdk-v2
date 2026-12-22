@@ -1,3 +1,6 @@
+import { AttributeBulkCreateType } from './AttributeBulkCreateType';
+import { CartRecalculationMode } from '../enum/CartRecalculationMode';
+import { CartSharedAccess } from '../enum/CartSharedAccess';
 import { CartStatus } from '../enum/CartStatus';
 import { CartVoucher } from './CartVoucher';
 import { CartPaymentData } from './CartPaymentData';
@@ -91,4 +94,10 @@ export interface Cart {
   customer?: Customer;
   /** Tender Company */
   company?: Company;
+  /** Shared access level. Controls whether other contacts of the same company can access this cart, and what they may do with it. */
+  shared?: CartSharedAccess;
+  /** How this cart is recalculated when one of its items changes. Every other mutation recalculates the whole cart regardless of this setting. */
+  recalculationMode?: CartRecalculationMode;
+  /** Custom attributes for the order, captured on the cart and forwarded to the order on processing. */
+  attributes?: AttributeBulkCreateType[];
 }

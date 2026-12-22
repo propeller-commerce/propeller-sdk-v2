@@ -1,0 +1,20 @@
+mutation cartValidateAndProcess($id: String!, $input: CartProcessInput!, $language: String, $imageSearchFilters: MediaImageProductSearchInput, $imageVariantFilters: TransformationsInput!) {
+  cartValidateAndProcess(id: $id, input: $input) {
+    cartOrderId
+    status
+    cart {
+      ...CartFields
+    }
+    changes {
+      ...CartChangeFields
+    }
+    droppedAttributes {
+      ...CartDroppedAttributeFields
+    }
+    order {
+      id
+      uuid
+      status
+    }
+  }
+}

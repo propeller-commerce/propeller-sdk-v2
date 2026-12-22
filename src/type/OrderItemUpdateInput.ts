@@ -1,3 +1,4 @@
+import { SourceInput } from './SourceInput';
 import { TaxCode } from '../enum/TaxCode';
 /**
  Input object for OrderItemUpdateInput
@@ -21,8 +22,11 @@ export interface OrderItemUpdateInput {
   discount: number;
   /** The amount of tax applied to this orderitem */
   tax: number;
-  /** The tax percentage applied to this orderitem */
-  taxPercentage: number;
+  /**
+   * The tax percentage applied to this orderitem
+   * @deprecated Accepts whole numbers only. Use taxPercentageDecimal.
+   */
+  taxPercentage?: number;
   /** The original price of the OrderItem, before applying any discounts */
   originalPrice: number;
   /** The tax code of the OrderItem */
@@ -36,4 +40,10 @@ export interface OrderItemUpdateInput {
 
   /** The supplier of the product of the OrderItem */
   supplier?: string;
+  /** Display name of the item */
+  name?: string;
+  /** The tax percentage of the OrderItem, with decimals (e.g. 8.1). Takes precedence over taxPercentage. One of the two is required. */
+  taxPercentageDecimal?: number;
+  /** The sources for the order items */
+  sources?: SourceInput[];
 }

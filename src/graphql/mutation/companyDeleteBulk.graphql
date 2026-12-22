@@ -1,0 +1,5 @@
+mutation companyDeleteBulk($ids: [Int!]!) {
+  companyDeleteBulk(ids: $ids) {
+    ...CompanyBulkDeleteResponseFields
+  }
+}

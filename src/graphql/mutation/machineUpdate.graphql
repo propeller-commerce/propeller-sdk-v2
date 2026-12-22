@@ -1,0 +1,5 @@
+mutation machineUpdate($id: ID, $source: String, $sourceId: String, $input: UpdateSparePartsMachineInput!, $language: String, $sparePartsMachineProductSearchInput: SparePartsMachineProductSearchInput, $filterAvailableAttributeInput: FilterAvailableAttributeInput, $imageVariantFilters: TransformationsInput!, $priceCalculateProductInput: PriceCalculateProductInput, $imageSearchFilters: MediaImageProductSearchInput, $attributeResultSearchInput: AttributeResultSearchInput) {
+  machineUpdate(id: $id, source: $source, sourceId: $sourceId, input: $input) {
+    ...SparePartsMachineFields
+  }
+}

@@ -1,0 +1,10 @@
+fragment GuidedSellingFlowFields on GuidedSellingFlow {
+  id
+  name
+  active
+  version
+  createdAt
+  lastModifiedAt
+  createdBy
+  lastModifiedBy
+}

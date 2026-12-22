@@ -1,0 +1,5 @@
+mutation guidedSellingFlowCreate($input: GuidedSellingFlowCreateInput!) {
+  guidedSellingFlowCreate(input: $input) {
+    ...GuidedSellingFlowFields
+  }
+}

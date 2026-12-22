@@ -1,3 +1,4 @@
+import { CartSharedAccess } from '../enum/CartSharedAccess';
 import { CartStatus } from '../enum/CartStatus';
 import { DateSearchInput } from './DateSearchInput';
 import { CartSortInput } from './CartSortInput';
@@ -25,4 +26,8 @@ export interface CartSearchInput {
   lastModifiedAt?: DateSearchInput;
   /** Inputs to sort by */
   sortInputs?: CartSortInput[];
+  /** Filter by shared access level.
+
+    Returns carts matching any of the specified shared access levels. For non-elevated callers this defaults to [NO] (only your own, non-shared carts); pass e.g. [VIEWABLE] to also surface same-company carts shared at that level. */
+  shared?: CartSharedAccess[];
 }

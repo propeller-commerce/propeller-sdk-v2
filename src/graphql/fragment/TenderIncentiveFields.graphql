@@ -1,0 +1,9 @@
+fragment TenderIncentiveFields on TenderIncentive {
+  businessRuleId
+  name
+  action
+  affectedOrderItemUuids
+  params {
+    ... TenderIncentiveParamsFields
+  }
+}

@@ -13,7 +13,10 @@ export interface CreateSurchargeInput {
   type: SurchargeType;
   /** The value to be applied as surcharge (e.g., percentage or amount) */
   value: number;
-  /** Tax code */
+  /**
+   * Tax code
+   * @deprecated Use taxCodeValue instead.
+   */
   taxCode: TaxCode;
   /** Tax zone */
   taxZone: string;
@@ -23,6 +26,9 @@ export interface CreateSurchargeInput {
   validFrom?: string;
   /** The date and time the surcharge is valid to */
   validTo?: string;
-  /** Shop identifier for the surcharge to apply to... If not provided the default will be inferred from the channel */
+  /**
+   * Shop identifier for the surcharge to apply to... If not provided the default will be inferred from the channel
+   * @deprecated Shop is deprecated and will be removed in the future.
+   */
   shopId?: number;
 }

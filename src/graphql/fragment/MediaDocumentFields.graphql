@@ -22,4 +22,7 @@ fragment MediaDocumentFields on MediaDocument {
     originalUrl
     mimeType
   }
+  sources {
+    ... SourceFields
+  }
 }

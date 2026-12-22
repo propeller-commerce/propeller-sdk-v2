@@ -1,0 +1,11 @@
+fragment GuidedSellingOptionProductFields on GuidedSellingOptionProduct {
+  productId
+  sku
+  name
+  description
+  attributes {
+    ... GuidedSellingAttributeFields
+  }
+  defaultQuantity
+  maxQuantity
+}

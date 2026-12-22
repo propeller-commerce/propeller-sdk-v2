@@ -1,4 +1,4 @@
-import { IncentiveActions } from '../enum/IncentiveActions';
+import { IncentiveAction } from '../enum/IncentiveAction';
 import { IncentiveDiscountType } from '../enum/IncentiveDiscountType';
 import { YesNo } from '../enum/YesNo';
 import { LocalizedStringInput } from './LocalizedStringInput';
@@ -11,7 +11,7 @@ export interface IncentiveRuleSetActionInput {
   /** rowId input field */
   rowId: string | number;
   /** action input field */
-  action: IncentiveActions;
+  action: IncentiveAction;
   /** name input field */
   name: LocalizedStringInput[];
   /** productId input field */

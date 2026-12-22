@@ -9,9 +9,15 @@ export interface ClusterCategorySearchInput {
   name?: string;
   /** The language to use when searching categories by name or slug. When omitted the categories default language is used */
   language?: string;
-  /** Find categories by one or more slugs */
+  /**
+   * Find categories by one or more slugs
+   * @deprecated Use `slugs` instead of `slug`.
+   */
   slug?: string[];
-  /** Find categories by one or more parentCategoryIds */
+  /**
+   * Find categories by one or more parentCategoryIds
+   * @deprecated Use `parentCategoryIds` instead of `parentCategoryId`.
+   */
   parentCategoryId?: number[];
   /** Find categories by their hidden status */
   hidden?: YesNo;
@@ -40,13 +46,25 @@ export interface ClusterCategorySearchInput {
   lastModifiedAtFrom?: string;
   /** End date for modification date filtering (ISO 8601 format) */
   lastModifiedAtTo?: string;
-  /** Deprecated: use `createdAtFrom` instead. Start date for creation date filtering (ISO 8601 format) */
+  /**
+   * Deprecated: use `createdAtFrom` instead. Start date for creation date filtering (ISO 8601 format)
+   * @deprecated Use `createdAtFrom` instead of `dateCreatedFrom`.
+   */
   dateCreatedFrom?: string;
-  /** Deprecated: use `createdAtTo` instead. End date for creation date filtering (ISO 8601 format) */
+  /**
+   * Deprecated: use `createdAtTo` instead. End date for creation date filtering (ISO 8601 format)
+   * @deprecated Use `createdAtTo` instead of `dateCreatedTo`.
+   */
   dateCreatedTo?: string;
-  /** Deprecated: use `lastModifiedAtFrom` instead. Start date for modification date filtering (ISO 8601 format) */
+  /**
+   * Deprecated: use `lastModifiedAtFrom` instead. Start date for modification date filtering (ISO 8601 format)
+   * @deprecated Use `lastModifiedAtFrom` instead of `dateModifiedFrom`.
+   */
   dateModifiedFrom?: string;
-  /** Deprecated: use `lastModifiedAtTo` instead. End date for modification date filtering (ISO 8601 format) */
+  /**
+   * Deprecated: use `lastModifiedAtTo` instead. End date for modification date filtering (ISO 8601 format)
+   * @deprecated Use `lastModifiedAtTo` instead of `dateModifiedTo`.
+   */
   dateModifiedTo?: string;
   /** Source system name (must be used with sourceIds) */
   source?: string;

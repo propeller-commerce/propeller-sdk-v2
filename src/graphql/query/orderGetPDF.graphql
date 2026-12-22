@@ -1,5 +1,5 @@
-query orderGetPDF($orderId: Int!) {
-  orderGetPDF(orderId: $orderId) {
+query orderGetPDF($orderId: Int!, $templateId: String) {
+  orderGetPDF(orderId: $orderId, templateId: $templateId) {
     ...Base64FileFields
   }
 }

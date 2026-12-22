@@ -1,0 +1,7 @@
+fragment ProductBulkDeleteResponseFields on ProductBulkDeleteResponse {
+  deletedIds
+  failedIds
+  failures {
+    ... ProductDeleteFailureFields
+  }
+}

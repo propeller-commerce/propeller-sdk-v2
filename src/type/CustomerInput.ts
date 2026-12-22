@@ -24,4 +24,8 @@ export interface CustomerInput {
   mailingList?: YesNo;
   /** The primary language of the customer. */
   primaryLanguage?: string;
+  /** Ids of the markets the new customer buys in. Can't be empty or null. One market becomes its default; with more, send defaultMarketId too. Without either field: the tenant's default market. Without a token (self-registration), each market must be on the request's channel. */
+  marketIds?: string[];
+  /** Id of the new customer's default market; must be in marketIds. Sent alone, it is the customer's only market. Can't be null. */
+  defaultMarketId?: string;
 }

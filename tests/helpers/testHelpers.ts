@@ -46,7 +46,9 @@ export class TestHelpers {
       orderEditorApiKey: testConfig.ORDER_EDITOR_API_KEY,
       timeout: testConfig.TIMEOUT,
       defaultLanguage: testConfig.DEFAULT_LANGUAGE,
-      getAccessToken: () => token,
+      // 'direct' mode sends only the API key (getAccessToken is for 'proxy' mode), so
+      // without this header every request would run as a guest.
+      fetch: (url, init) => fetch(url, { ...init, headers: { ...init?.headers, Authorization: `Bearer ${token}` } }),
     });
   }
 

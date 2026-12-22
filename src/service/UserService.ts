@@ -1,3 +1,8 @@
+import { AdminUserPreference } from '../type/AdminUserPreference';
+import { AdminUserPreferenceCreateInput } from '../type/AdminUserPreferenceCreateInput';
+import { AdminUserPreferenceResponse } from '../type/AdminUserPreferenceResponse';
+import { AdminUserPreferenceSearchInput } from '../type/AdminUserPreferenceSearchInput';
+import { ContactBulkDeleteResponse } from '../type/ContactBulkDeleteResponse';
 import { GraphQLClient } from '../client/GraphQLClient';
 import { runOperation } from './runOperation';
 import { document as viewerDoc } from '../generated/operations/viewer';
@@ -5,11 +10,21 @@ import { document as loginDoc } from '../generated/operations/login';
 import { document as userDoc } from '../generated/operations/user';
 import { document as authenticationDoc } from '../generated/operations/authentication';
 import { document as contactRegisterDoc } from '../generated/operations/contactRegister';
+import { document as contactCreateAccountDoc } from '../generated/operations/contactCreateAccount';
+import { document as contactDeleteAccountDoc } from '../generated/operations/contactDeleteAccount';
 import { document as customerRegisterDoc } from '../generated/operations/customerRegister';
 import { document as triggerPasswordSendResetEmailEventDoc } from '../generated/operations/triggerPasswordSendResetEmailEvent';
 import { document as claimsResetDoc } from '../generated/operations/claimsReset';
 import { document as triggerContactSendWelcomeEmailEventDoc } from '../generated/operations/triggerContactSendWelcomeEmailEvent';
 import { document as triggerCustomerSendWelcomeEmailEventDoc } from '../generated/operations/triggerCustomerSendWelcomeEmailEvent';
+import { document as adminUserPreferenceDoc } from '../generated/operations/adminUserPreference';
+import { document as adminUserPreferencesDoc } from '../generated/operations/adminUserPreferences';
+import { document as adminUserPreferenceCreateDoc } from '../generated/operations/adminUserPreferenceCreate';
+import { document as adminUserPreferenceUpdateDoc } from '../generated/operations/adminUserPreferenceUpdate';
+import { document as adminUserPreferenceDeleteDoc } from '../generated/operations/adminUserPreferenceDelete';
+import { document as adminUserMfaResetDoc } from '../generated/operations/adminUserMfaReset';
+import { document as contactDeleteBulkDoc } from '../generated/operations/contactDeleteBulk';
+import type { AdminUserPreferenceUpdateVariables } from '../generated/operationVariables';
 
 import type { Contact } from '../type/Contact';
 import type { Customer } from '../type/Customer';
@@ -29,7 +44,7 @@ import type {
   TriggerContactSendWelcomeEmailEventInput,
   TriggerCustomerSendWelcomeEmailEventInput,
 } from '../type';
-import type { ContactRegisterVariables, CustomerRegisterVariables, UserVariables, ViewerVariables } from '../generated/operationVariables';
+import type { ContactCreateAccountVariables, ContactDeleteAccountVariables, ContactRegisterVariables, CustomerRegisterVariables, UserVariables, ViewerVariables } from '../generated/operationVariables';
 
 /**
  * Union type for `viewer` / `user` query results — schema returns either a
@@ -130,6 +145,26 @@ export function userService(client: GraphQLClient) {
       return result.data.contactRegister as RegisterContactResponse;
     },
 
+    /**
+     * Give an existing contact (one without a login) a webshop login.
+     *
+     * The response carries a session (tokens) for that contact: run this server-side
+     * only and never return the response to a browser. The API allows it only under
+     * an elevated (order-editor) key; the storefront key gets FORBIDDEN. It is not in
+     * the default `orderEditorMutations`, so use a client whose `apiKey` is that key,
+     * or list `contactCreateAccount` there yourself.
+     */
+    async createContactAccount(variables: ContactCreateAccountVariables): Promise<RegisterContactResponse> {
+      const result = await runOperation<{ contactCreateAccount: RegisterContactResponse }>(client, contactCreateAccountDoc, 'contactCreateAccount', variables);
+      return result.data.contactCreateAccount as RegisterContactResponse;
+    },
+
+    /** Remove a contact's webshop login. The contact itself is kept. Needs the order-editor key, like `createContactAccount`. */
+    async deleteContactAccount(variables: ContactDeleteAccountVariables): Promise<boolean> {
+      const result = await runOperation<{ contactDeleteAccount: boolean }>(client, contactDeleteAccountDoc, 'contactDeleteAccount', variables);
+      return result.data.contactDeleteAccount;
+    },
+
     /** Register a new customer. */
     async registerCustomer(variables: CustomerRegisterVariables): Promise<RegisterCustomerResponse> {
       const result = await runOperation<{ customerRegister: RegisterCustomerResponse }>(client, customerRegisterDoc, 'customerRegister', variables);
@@ -183,6 +218,62 @@ export function userService(client: GraphQLClient) {
       );
       return result.data.triggerCustomerSendWelcomeEmailEvent;
     },
+    /**
+     * Fetches one admin user preference.
+     * @param id Preference id
+     */
+    async getAdminUserPreference(id: string): Promise<AdminUserPreference> {
+      const result = await runOperation<{ adminUserPreference: AdminUserPreference }>(client, adminUserPreferenceDoc, 'adminUserPreference', { id });
+      return result.data.adminUserPreference;
+    },
+    /**
+     * Lists admin user preferences, a page at a time.
+     * @param input Search input
+     */
+    async getAdminUserPreferences(input?: AdminUserPreferenceSearchInput): Promise<AdminUserPreferenceResponse> {
+      const result = await runOperation<{ adminUserPreferences: AdminUserPreferenceResponse }>(client, adminUserPreferencesDoc, 'adminUserPreferences', { input });
+      return result.data.adminUserPreferences;
+    },
+    /**
+     * Creates an admin user preference.
+     * @param input Preference input data
+     */
+    async createAdminUserPreference(input: AdminUserPreferenceCreateInput): Promise<AdminUserPreference> {
+      const result = await runOperation<{ adminUserPreferenceCreate: AdminUserPreference }>(client, adminUserPreferenceCreateDoc, 'adminUserPreferenceCreate', { input });
+      return result.data.adminUserPreferenceCreate;
+    },
+    /**
+     * Updates an admin user preference.
+     * @param variables Variables of the `adminUserPreferenceUpdate` operation
+     */
+    async updateAdminUserPreference(variables: AdminUserPreferenceUpdateVariables): Promise<AdminUserPreference> {
+      const result = await runOperation<{ adminUserPreferenceUpdate: AdminUserPreference }>(client, adminUserPreferenceUpdateDoc, 'adminUserPreferenceUpdate', variables);
+      return result.data.adminUserPreferenceUpdate;
+    },
+    /**
+     * Deletes an admin user preference.
+     * @param id Preference id
+     */
+    async deleteAdminUserPreference(id: string): Promise<boolean> {
+      const result = await runOperation<{ adminUserPreferenceDelete: boolean }>(client, adminUserPreferenceDeleteDoc, 'adminUserPreferenceDelete', { id });
+      return result.data.adminUserPreferenceDelete;
+    },
+    /**
+     * Resets the multi-factor authentication of an admin user.
+     * @param email Email address of the admin user
+     */
+    async resetAdminUserMfa(email: string): Promise<boolean> {
+      const result = await runOperation<{ adminUserMfaReset: boolean }>(client, adminUserMfaResetDoc, 'adminUserMfaReset', { email });
+      return result.data.adminUserMfaReset;
+    },
+    /**
+     * Deletes several contacts. Contacts that could not be deleted are in `failures`.
+     * @param ids Contact ids
+     */
+    async deleteContacts(ids: number[]): Promise<ContactBulkDeleteResponse> {
+      const result = await runOperation<{ contactDeleteBulk: ContactBulkDeleteResponse }>(client, contactDeleteBulkDoc, 'contactDeleteBulk', { ids });
+      return result.data.contactDeleteBulk;
+    },
   };
 }
 
@@ -220,6 +311,14 @@ export class UserService {
   registerContact(variables: ContactRegisterVariables): Promise<RegisterContactResponse> {
     return this._svc.registerContact(variables);
   }
+  /** Give an existing contact a webshop login. Server-side only: the response carries the contact's session. */
+  createContactAccount(variables: ContactCreateAccountVariables): Promise<RegisterContactResponse> {
+    return this._svc.createContactAccount(variables);
+  }
+  /** Remove a contact's webshop login. The contact itself is kept. */
+  deleteContactAccount(variables: ContactDeleteAccountVariables): Promise<boolean> {
+    return this._svc.deleteContactAccount(variables);
+  }
   /** Register a new customer. */
   registerCustomer(variables: CustomerRegisterVariables): Promise<RegisterCustomerResponse> {
     return this._svc.registerCustomer(variables);
@@ -244,4 +343,39 @@ export class UserService {
   ): Promise<boolean> {
     return this._svc.triggerCustomerSendWelcomeEmailEvent(input);
   }
+  /**
+   * Fetches one admin user preference.
+   * @param id Preference id
+   */
+  getAdminUserPreference(id: string): Promise<AdminUserPreference> { return this._svc.getAdminUserPreference(id); }
+  /**
+   * Lists admin user preferences, a page at a time.
+   * @param input Search input
+   */
+  getAdminUserPreferences(input?: AdminUserPreferenceSearchInput): Promise<AdminUserPreferenceResponse> { return this._svc.getAdminUserPreferences(input); }
+  /**
+   * Creates an admin user preference.
+   * @param input Preference input data
+   */
+  createAdminUserPreference(input: AdminUserPreferenceCreateInput): Promise<AdminUserPreference> { return this._svc.createAdminUserPreference(input); }
+  /**
+   * Updates an admin user preference.
+   * @param variables Variables of the `adminUserPreferenceUpdate` operation
+   */
+  updateAdminUserPreference(variables: AdminUserPreferenceUpdateVariables): Promise<AdminUserPreference> { return this._svc.updateAdminUserPreference(variables); }
+  /**
+   * Deletes an admin user preference.
+   * @param id Preference id
+   */
+  deleteAdminUserPreference(id: string): Promise<boolean> { return this._svc.deleteAdminUserPreference(id); }
+  /**
+   * Resets the multi-factor authentication of an admin user.
+   * @param email Email address of the admin user
+   */
+  resetAdminUserMfa(email: string): Promise<boolean> { return this._svc.resetAdminUserMfa(email); }
+  /**
+   * Deletes several contacts. Contacts that could not be deleted are in `failures`.
+   * @param ids Contact ids
+   */
+  deleteContacts(ids: number[]): Promise<ContactBulkDeleteResponse> { return this._svc.deleteContacts(ids); }
 }

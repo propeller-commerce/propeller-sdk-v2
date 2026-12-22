@@ -9,4 +9,6 @@ export enum OrderSortField {
   STATUS = "STATUS",
   COMPANY = "COMPANY",
   TOTAL_GROSS = "TOTAL_GROSS",
+  /** Sort by the linked company's name alphabetically (follows renames) */
+  COMPANY_NAME = "COMPANY_NAME",
 }

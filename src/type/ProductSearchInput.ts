@@ -84,4 +84,6 @@ export interface ProductSearchInput {
       as 0. Filtering is applied upstream, so `itemsFound` / `pages` reflect
       the filtered set. */
   inventory?: ProductSearchInventoryFilterInput;
+  /** Filter by whether the product is marked exclusive. A search refinement, not a permission: exclusivity is still enforced, so a caller sees only the exclusive products granted to them. */
+  exclusive?: boolean;
 }

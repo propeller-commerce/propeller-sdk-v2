@@ -1,6 +1,12 @@
 fragment CompaniesResponseFields on CompaniesResponse {
   items {
     ... CompanyFields
+    defaultMarket {
+      ...MarketMinimalFields
+    }
+    markets {
+      ...MarketMinimalFields
+    }
   }
   itemsFound
   offset

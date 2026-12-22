@@ -1,5 +1,5 @@
 /* Auto-generated. Do not edit. */
-import type { AddOrderStatusesToOrderStatusSetInput, AddSurchargesToProductInput, AdminUsersSearchInput, AgentConversationCreateInput, AgentCreateInput, AgentMessageCreateInput, AgentSearchInput, AgentUpdateInput, AttributeCreateInput, AttributeCsvInput, AttributeDescriptionCreateInput, AttributeDescriptionCsvInput, AttributeDescriptionSearchInput, AttributeDescriptionUpdateInput, AttributeResultSearchInput, AttributeSearchInput, AttributeUpdateInput, Base64FileInput, BaseProductSearchInput, BulkCostPriceCreateInput, BulkCostPriceCsvInput, BulkCostPriceSearchInput, BulkCostPriceUpdateInput, BulkPriceCreateInput, BulkPriceCsvInput, BulkPriceSearchInput, BulkPriceUpdateInput, BundleAddItemsInput, BundleCreateInput, BundleSearchInput, BundleUpdateInput, BusinessRuleCreateInput, BusinessRuleDecisionTableAddColumnInput, BusinessRuleDecisionTableDeleteColumnInput, BusinessRuleDecisionTableDeleteRowInput, BusinessRuleDecisionTableMoveRowInput, BusinessRuleDecisionTableSearchInput, BusinessRuleDecisionTableSetCellInput, BusinessRuleDecisionTableUpdateInput, BusinessRuleSearchInput, BusinessRuleUpdateInput, CarrierCreateInput, CarrierUpdateInput, CarriersSearchInput, CartAcceptPurchaseAuthorizationRequestInput, CartActionCodeInput, CartDeleteItemInput, CartItemsBulkUpsertInput, CartSearchInput, CartSetContactInput, CartSetCustomerInput, CategoryAddProductsClustersInput, CategoryCsvInput, CategoryProductSearchInput, CategoryRemoveProductsClustersInput, CategorySearchInput, ChannelCreateInput, ChannelUpdateInput, ClusterAssignProductsInput, ClusterBulkMoveInput, ClusterConfigCreateInput, ClusterConfigSearchInput, ClusterConfigSettingCreateInput, ClusterConfigSettingInput, ClusterConfigSettingUpdateInput, ClusterConfigUpdateInput, ClusterCreateInput, ClusterCsvInput, ClusterOptionCreateInput, ClusterOptionPaginatedSearchInput, ClusterOptionUpdateInput, ClusterSearchInput, ClusterUnassignProductsInput, ClusterUpdateInput, CompanyAddressCreateInput, CompanyAddressDeleteInput, CompanyAddressUpdateInput, CompanyCsvInput, CompanySearchArguments, ComputedOrderlistsInput, ContactAddToCompaniesInput, ContactCompaniesSearchInput, ContactCsvInput, ContactPurchaseAuthorizationConfigSearchInput, ContactRemoveFromCompaniesInput, ContactSearchArguments, CostPriceCreateInput, CostPriceSearchInput, CostPriceUpdateInput, CreateAccountInput, CreateAuthenticationInput, CreateCategoryInput, CreateContactInput, CreateInventoryInput, CreateOrderStatusInput, CreateOrderStatusSetInput, CreatePaymentInput, CreateProductInput, CreateSparePartsMachineInput, CreateSurchargeInput, CreateTenantDto, CreateUserDto, CreateWarehouseAddressInput, CreateWarehouseInput, CrossupsellCreateInput, CrossupsellSearchInput, CrossupsellUpdateInput, CustomerAddressCreateInput, CustomerAddressDeleteInput, CustomerAddressUpdateInput, CustomerCsvInput, CustomerInput, CustomerSearchArguments, DeleteWarehouseAddressInput, DiscountCreateInput, DiscountCsvInput, DiscountSearchInput, DiscountUpdateInput, DocumentCsvInput, DocumentTemplateCreateInput, DocumentTemplateUpdateInput, EmailEventInput, EmailSendEventInput, EmailTemplateCreateInput, EmailTemplateUpdateInput, EventActionConfigSearchInput, EventToEmailConfigCreateInput, EventToEmailConfigUpdateInput, EventToWebHookConfigCreateInput, EventToWebHookConfigUpdateInput, ExchangeRefreshTokenInput, FavoriteListsCreateInput, FavoriteListsItemsInput, FavoriteListsSearchInput, FavoriteListsUpdateInput, FilterAvailableAttributeInput, GqlApiKeyCreateInput, GqlApiKeySearchInput, GqlApiKeyUpdateInput, ImageCsvInput, IncentiveRuleOrderItemSetCellInput, IncentiveRuleSetActionInput, IndexCategoriesInput, IndexClustersInput, IndexProductsInput, InventoryCsvInput, LoginInput, MagicTokenCreateInput, MagicTokenSearchInput, MagicTokenUpdateInput, MediaAttachmentInput, MediaDocumentInput, MediaDocumentProductSearchInput, MediaImageInput, MediaImageProductSearchInput, MediaVideoInput, MediaVideoProductSearchInput, OrderCreateInput, OrderRevisionSearchInput, OrderRevisionsInvalidateInput, OrderSearchArguments, OrderSetStatusInput, OrderStatusSearchByInput, OrderStatusSetSearchByInput, OrderStatusSetsSearchInput, OrderStatusesSearchInput, OrderlistCompaniesInput, OrderlistCreateInput, OrderlistItemsInput, OrderlistSearchInput, OrderlistUpdateInput, OrderlistUsersInput, PasswordRecoveryLinkInput, PayMethodCreateInput, PayMethodSearchInput, PayMethodUpdateInput, PaymentsSearchInput, PriceCalculateDefaultInput, PriceCalculateInput, PriceCalculateProductInput, PriceCreateInput, PriceCsvInput, PriceSearchInput, PriceUpdateInput, PricesheetAssignInput, PricesheetCreateInput, PricesheetCsvInput, PricesheetSearchInput, PricesheetUnassignInput, PricesheetUpdateInput, PricesheetsEffectiveInput, ProductBulkMoveInput, ProductCsvInput, ProductSearchByCategoryInput, ProductSearchInput, ProductSearchSearchInput, PurchaseAuthorizationConfigCreateInput, PurchaseAuthorizationConfigSearchInput, PurchaseAuthorizationConfigUpdateInput, RawProductSearchInput, RegisterContactInput, RegisterCustomerInput, RemoveOrderStatusesFromOrderStatusSetInput, RemoveSurchargesFromProductInput, RestApiKeyCreateInput, RestApiKeySearchInput, RestApiKeyUpdateInput, RoleCreateInput, RoleDefinitionCreateInput, RoleDefinitionSearchInput, RoleDefinitionUpdateInput, RoleSearchInput, RoleUpdateInput, SearchByInput, SearchSparePartsMachineInput, ShipmentCreateInput, ShipmentItemCreateInput, ShipmentItemSearchInput, ShipmentItemUpdateInput, ShipmentSearchInput, ShipmentUpdateInput, SourceInput, SparePartsMachineProductSearchInput, SurchargeSearchInput, TaxCreateInput, TaxSearchInput, TaxUpdateInput, TemplateErrorLogSearchInput, TemplateRenderInput, TemplateSearchInput, TenantCreateInput, TenantUpdateInput, TenderAddItemsInput, TenderDiscountInput, TenderPaymentInput, TenderPostageInput, TenderStartInput, TenderUpdateAddressInput, TenderUpdateInput, TenderUpdateItemInput, TicketCreateInput, TicketSearchInput, TicketUpdateInput, TrackAndTraceCreateInput, TrackAndTraceSearchInput, TrackAndTraceUpdateInput, TransformationsInput, TriggerContactSendWelcomeEmailEventInput, TriggerCustomEventInput, TriggerCustomerSendWelcomeEmailEventInput, TriggerOrderSendConfirmEventInput, TriggerQuoteSendEventInput, TriggerQuoteSendRequestEventInput, TriggerQuoteSendValidationEventInput, UpdateCategoryInput, UpdateContactInput, UpdateCustomerInput, UpdateInventoryInput, UpdateMediaAttachmentInput, UpdateMediaDocumentInput, UpdateMediaImageInput, UpdateMediaVideoInput, UpdateOrderStatusInput, UpdateOrderStatusSetInput, UpdatePaymentInput, UpdateProductInput, UpdateSurchargeInput, UpdateUserDto, UpdateWarehouseAddressInput, UpdateWarehouseInput, UpsertSparePartsMachineInput, UserBulkPriceProductInput, ValuesetCreateInput, ValuesetItemCreateInput, ValuesetItemSearchInput, ValuesetItemUpdateInput, ValuesetSearchInput, ValuesetUpdateInput, VerifyTokenInput, VideoCsvInput, WarehousesSearchInput, ZoneTaxCodeCreateInput, ZoneTaxCodeSearchInput, ZoneTaxCodeUpdateInput } from '../type';
+import type { AddOrderStatusesToOrderStatusSetInput, AddSurchargesToProductInput, AdminUserPreferenceCreateInput, AdminUserPreferenceSearchInput, AdminUserPreferenceUpdateInput, AdminUsersSearchInput, AgentConversationCreateInput, AgentCreateInput, AgentMessageCreateInput, AgentSearchInput, AgentUpdateInput, AttributeCreateInput, AttributeCsvInput, AttributeDescriptionCreateInput, AttributeDescriptionCsvInput, AttributeDescriptionSearchInput, AttributeDescriptionUpdateInput, AttributeResultSearchInput, AttributeSearchInput, AttributeUpdateInput, Base64FileInput, BaseProductSearchInput, BulkCostPriceCreateInput, BulkCostPriceCsvInput, BulkCostPriceSearchInput, BulkCostPriceUpdateInput, BulkPriceCreateInput, BulkPriceCsvInput, BulkPriceSearchInput, BulkPriceUpdateInput, BundleAddItemsInput, BundleCreateInput, BundleSearchInput, BundleUpdateInput, BusinessRuleCreateInput, BusinessRuleDecisionTableAddColumnInput, BusinessRuleDecisionTableDeleteColumnInput, BusinessRuleDecisionTableDeleteRowInput, BusinessRuleDecisionTableMoveRowInput, BusinessRuleDecisionTableSaveInput, BusinessRuleDecisionTableSearchInput, BusinessRuleDecisionTableSetCellInput, BusinessRuleDecisionTableUpdateInput, BusinessRuleSearchInput, BusinessRuleUpdateInput, CarrierCreateInput, CarrierUpdateInput, CarriersSearchInput, CartAcceptPurchaseAuthorizationRequestInput, CartActionCodeInput, CartDeleteItemInput, CartItemsBulkUpsertInput, CartProcessInput, CartSearchInput, CartSetContactInput, CartSetCustomerInput, CartUpsertItemsByProductIdInput, CategoryAddProductsClustersInput, CategoryCsvInput, CategoryProductSearchInput, CategoryRemoveProductsClustersInput, CategorySearchInput, ChannelCreateInput, ChannelUpdateInput, ClusterAssignProductsInput, ClusterBulkMoveInput, ClusterConfigCreateInput, ClusterConfigSearchInput, ClusterConfigSettingCreateInput, ClusterConfigSettingInput, ClusterConfigSettingUpdateInput, ClusterConfigUpdateInput, ClusterCreateInput, ClusterCsvInput, ClusterOptionCreateInput, ClusterOptionPaginatedSearchInput, ClusterOptionUpdateInput, ClusterSearchInput, ClusterUnassignProductsInput, ClusterUpdateInput, CompanyAddressBulkDeleteInput, CompanyAddressCreateInput, CompanyAddressDeleteInput, CompanyAddressUpdateInput, CompanyCsvInput, CompanySearchArguments, ComputedOrderlistsInput, ContactAddToCompaniesInput, ContactCompaniesSearchInput, ContactCsvInput, ContactPurchaseAuthorizationConfigSearchInput, ContactRemoveFromCompaniesInput, ContactSearchArguments, CostPriceCreateInput, CostPriceSearchInput, CostPriceUpdateInput, CreateAccountInput, CreateAuthenticationInput, CreateCategoryInput, CreateContactInput, CreateInventoryInput, CreateOrderStatusInput, CreateOrderStatusSetInput, CreatePaymentInput, CreateProductInput, CreateSparePartsMachineInput, CreateSurchargeInput, CreateTenantDto, CreateUserDto, CreateWarehouseAddressInput, CreateWarehouseInput, CrossupsellCreateInput, CrossupsellSearchInput, CrossupsellUpdateInput, CustomerAddressBulkDeleteInput, CustomerAddressCreateInput, CustomerAddressDeleteInput, CustomerAddressUpdateInput, CustomerCsvInput, CustomerInput, CustomerSearchArguments, DeleteWarehouseAddressInput, DiscountCreateInput, DiscountCsvInput, DiscountSearchInput, DiscountUpdateInput, DocumentCsvInput, DocumentTemplateCreateInput, DocumentTemplateUpdateInput, EmailEventInput, EmailSendEventInput, EmailTemplateCreateInput, EmailTemplateUpdateInput, EventActionConfigOptionSearchInput, EventActionConfigSearchInput, EventToEmailConfigCreateInput, EventToEmailConfigUpdateInput, EventToWebHookConfigCreateInput, EventToWebHookConfigUpdateInput, ExchangeRefreshTokenInput, FavoriteListsCreateInput, FavoriteListsItemsInput, FavoriteListsSearchInput, FavoriteListsUpdateInput, FilterAvailableAttributeInput, GqlApiKeyCreateInput, GqlApiKeySearchInput, GqlApiKeyUpdateInput, GuidedSellingConversationSearchInput, GuidedSellingConversationTurnSearchInput, GuidedSellingFlowCreateInput, GuidedSellingFlowSearchInput, GuidedSellingFlowStatsInput, GuidedSellingFlowUpdateInput, GuidedSellingFlowVersionCreateInput, GuidedSellingFlowVersionSearchInput, GuidedSellingOutcomeInput, GuidedSellingStepInput, ImageCsvInput, IncentiveRuleOrderItemSetCellInput, IncentiveRuleSaveInput, IncentiveRuleSetActionInput, IndexCategoriesInput, IndexClustersInput, IndexProductsInput, InventoryCsvInput, LoginInput, MachineAddPartsInput, MachineAssignmentsBulkUpdateInput, MachineBulkUpsertInput, MachineCompaniesInput, MachineCustomersInput, MachineRemovePartsInput, MagicTokenCreateInput, MagicTokenSearchInput, MagicTokenUpdateInput, MarketAssignCompaniesInput, MarketAssignCustomersInput, MarketCreateInput, MarketUnassignCompaniesInput, MarketUnassignCustomersInput, MarketUpdateInput, MediaAttachmentInput, MediaDocumentInput, MediaDocumentProductSearchInput, MediaImageInput, MediaImageProductSearchInput, MediaVideoInput, MediaVideoProductSearchInput, OrderCreateInput, OrderEventActionSearchInput, OrderRevisionSearchInput, OrderRevisionsInvalidateInput, OrderSearchArguments, OrderSetStatusInput, OrderStatusSearchByInput, OrderStatusSetSearchByInput, OrderStatusSetsSearchInput, OrderStatusesSearchInput, OrderlistCompaniesInput, OrderlistCreateInput, OrderlistItemsInput, OrderlistSearchInput, OrderlistUpdateInput, OrderlistUsersInput, PasswordRecoveryLinkInput, PayMethodCreateInput, PayMethodSearchInput, PayMethodUpdateInput, PaymentsSearchInput, PriceCalculateBulkInput, PriceCalculateDefaultInput, PriceCalculateInput, PriceCalculateProductInput, PriceCreateInput, PriceCsvInput, PriceSearchInput, PriceUpdateInput, PricesheetAssignInput, PricesheetCreateInput, PricesheetCsvInput, PricesheetSearchInput, PricesheetUnassignInput, PricesheetUpdateInput, PricesheetsEffectiveInput, ProductBulkMoveInput, ProductCsvInput, ProductSearchByCategoryInput, ProductSearchInput, ProductSearchSearchInput, PurchaseAuthorizationConfigCreateInput, PurchaseAuthorizationConfigSearchInput, PurchaseAuthorizationConfigUpdateInput, RawProductSearchInput, RegisterContactInput, RegisterCustomerInput, RemoveOrderStatusesFromOrderStatusSetInput, RemoveSurchargesFromProductInput, RestApiKeyCreateInput, RestApiKeySearchInput, RestApiKeyUpdateInput, RoleCreateInput, RoleDefinitionCreateInput, RoleDefinitionSearchInput, RoleDefinitionUpdateInput, RoleSearchInput, RoleUpdateInput, SearchByInput, SearchSparePartsMachineInput, ShipmentCreateInput, ShipmentItemCreateInput, ShipmentItemSearchInput, ShipmentItemUpdateInput, ShipmentSearchInput, ShipmentUpdateInput, SourceInput, SparePartsMachineProductSearchInput, SurchargeSearchInput, TaxCreateInput, TaxSearchInput, TaxUpdateInput, TemplateErrorLogSearchInput, TemplateRenderInput, TemplateSearchInput, TenantCreationInput, TenantTeardownInput, TenantUpdateInput, TenderAddItemsInput, TenderDiscountInput, TenderPaymentInput, TenderPostageInput, TenderStartInput, TenderUpdateAddressInput, TenderUpdateInput, TenderUpdateItemInput, TicketCreateInput, TicketSearchInput, TicketUpdateInput, TrackAndTraceCreateInput, TrackAndTraceSearchInput, TrackAndTraceUpdateInput, TransformationsInput, TriggerContactSendWelcomeEmailEventInput, TriggerCustomEventInput, TriggerCustomerSendWelcomeEmailEventInput, TriggerOrderSendConfirmEventInput, TriggerQuoteSendEventInput, TriggerQuoteSendRequestEventInput, TriggerQuoteSendValidationEventInput, UpdateCategoryInput, UpdateContactInput, UpdateCustomerInput, UpdateInventoryInput, UpdateMediaAttachmentInput, UpdateMediaDocumentInput, UpdateMediaImageInput, UpdateMediaVideoInput, UpdateOrderStatusInput, UpdateOrderStatusSetInput, UpdatePaymentInput, UpdateProductInput, UpdateSparePartsMachineInput, UpdateSurchargeInput, UpdateUserDto, UpdateWarehouseAddressInput, UpdateWarehouseInput, UpsertSparePartsMachineInput, UserBulkPriceProductInput, ValuesetCreateInput, ValuesetItemCreateInput, ValuesetItemSearchInput, ValuesetItemUpdateInput, ValuesetSearchInput, ValuesetUpdateInput, VerifyTokenInput, VideoCsvInput, WarehousesSearchInput, ZoneTaxCodeCreateInput, ZoneTaxCodeSearchInput, ZoneTaxCodeUpdateInput } from '../type';
 import type { AddressType, TaxCode, YesNo } from '../enum';
 
 /**
@@ -57,6 +57,61 @@ export interface AdminUserCreateVariables {
  */
 export interface AdminUserDeleteVariables {
   email: string;
+}
+
+/**
+ * Variables for the `adminUserMfaReset` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserMfaResetVariables {
+  email: string;
+}
+
+/**
+ * Variables for the `adminUserPreferenceCreate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserPreferenceCreateVariables {
+  input: AdminUserPreferenceCreateInput;
+}
+
+/**
+ * Variables for the `adminUserPreferenceDelete` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserPreferenceDeleteVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `adminUserPreferences` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserPreferencesVariables {
+  input?: AdminUserPreferenceSearchInput;
+}
+
+/**
+ * Variables for the `adminUserPreferenceUpdate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserPreferenceUpdateVariables {
+  id: string;
+  input: AdminUserPreferenceUpdateInput;
+}
+
+/**
+ * Variables for the `adminUserPreference` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface AdminUserPreferenceVariables {
+  id: string;
 }
 
 /**
@@ -770,6 +825,15 @@ export interface BusinessRuleDecisionTableMoveRowVariables {
 }
 
 /**
+ * Variables for the `businessRuleDecisionTableSave` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface BusinessRuleDecisionTableSaveVariables {
+  input: BusinessRuleDecisionTableSaveInput;
+}
+
+/**
  * Variables for the `businessRuleDecisionTableSetCell` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -812,6 +876,7 @@ export interface BusinessRuleDeleteVariables {
  */
 export interface BusinessRuleFieldDefinitionsVariables {
   name: string;
+  includeAttributeExpressions?: boolean;
 }
 
 /**
@@ -1051,6 +1116,38 @@ export interface CartsVariables {
 }
 
 /**
+ * Variables for the `cartUpsertItemsByProductId` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface CartUpsertItemsByProductIdVariables {
+  id: string;
+  input: CartUpsertItemsByProductIdInput;
+  language?: string;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  imageVariantFilters?: TransformationsInput;
+}
+
+/**
+ * Variables for the `cartValidateAndProcess` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface CartValidateAndProcessVariables {
+  id: string;
+  input: CartProcessInput;
+  language?: string;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  imageVariantFilters?: TransformationsInput;
+}
+
+/**
  * Variables for the `cart` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly,
@@ -1180,6 +1277,15 @@ export interface CategoryCreateVariables {
  */
 export interface CategoryCsvImportVariables {
   input: CategoryCsvInput;
+}
+
+/**
+ * Variables for the `categoryDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface CategoryDeleteBulkVariables {
+  categoryIds: number[];
 }
 
 /**
@@ -2000,6 +2106,15 @@ export interface CompanyAddressCreateVariables {
 }
 
 /**
+ * Variables for the `companyAddressDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface CompanyAddressDeleteBulkVariables {
+  input: CompanyAddressBulkDeleteInput;
+}
+
+/**
  * Variables for the `companyAddressDelete` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -2024,6 +2139,15 @@ export interface CompanyAddressUpdateVariables {
  */
 export interface CompanyCsvImportVariables {
   input: CompanyCsvInput;
+}
+
+/**
+ * Variables for the `companyDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface CompanyDeleteBulkVariables {
+  ids: number[];
 }
 
 /**
@@ -2101,6 +2225,15 @@ export interface ContactCsvImportVariables {
  */
 export interface ContactDeleteAccountVariables {
   id: number;
+}
+
+/**
+ * Variables for the `contactDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface ContactDeleteBulkVariables {
+  ids: number[];
 }
 
 /**
@@ -2305,6 +2438,7 @@ export interface CrossupsellUpdateVariables {
  */
 export interface CrossupsellVariables {
   id: string;
+  companyId?: number;
   priceCalculateProductInput?: PriceCalculateProductInput;
   imageSearchFilters?: MediaImageProductSearchInput;
   language?: string;
@@ -2319,6 +2453,15 @@ export interface CrossupsellVariables {
  */
 export interface CustomerAddressCreateVariables {
   input: CustomerAddressCreateInput;
+}
+
+/**
+ * Variables for the `customerAddressDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface CustomerAddressDeleteBulkVariables {
+  input: CustomerAddressBulkDeleteInput;
 }
 
 /**
@@ -2580,6 +2723,15 @@ export interface EventActionConfigDeleteVariables {
 }
 
 /**
+ * Variables for the `eventActionConfigOptions` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface EventActionConfigOptionsVariables {
+  input?: EventActionConfigOptionSearchInput;
+}
+
+/**
  * Variables for the `eventActionConfigs` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -2776,12 +2928,153 @@ export interface GqlApiKeyVariables {
 }
 
 /**
+ * Variables for the `guidedSellingConversationDelete` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingConversationDeleteVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `guidedSellingConversations` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingConversationsVariables {
+  input?: GuidedSellingConversationSearchInput;
+}
+
+/**
+ * Variables for the `guidedSellingConversation` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingConversationVariables {
+  id: string;
+  turnsInput?: GuidedSellingConversationTurnSearchInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlowCreate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowCreateVariables {
+  input: GuidedSellingFlowCreateInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlowDelete` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowDeleteVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `guidedSellingFlowStats` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowStatsVariables {
+  flowId: string;
+  input?: GuidedSellingFlowStatsInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlows` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowsVariables {
+  input?: GuidedSellingFlowSearchInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlowUpdate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowUpdateVariables {
+  id: string;
+  input: GuidedSellingFlowUpdateInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlow` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `guidedSellingFlowVersionCreate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowVersionCreateVariables {
+  flowId: string;
+  input: GuidedSellingFlowVersionCreateInput;
+}
+
+/**
+ * Variables for the `guidedSellingFlowVersionPublish` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowVersionPublishVariables {
+  flowId: string;
+  version: number;
+}
+
+/**
+ * Variables for the `guidedSellingFlowVersions` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingFlowVersionsVariables {
+  flowId: string;
+  input?: GuidedSellingFlowVersionSearchInput;
+}
+
+/**
+ * Variables for the `guidedSellingOutcomeReport` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingOutcomeReportVariables {
+  input: GuidedSellingOutcomeInput;
+}
+
+/**
+ * Variables for the `guidedSellingStep` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface GuidedSellingStepVariables {
+  input: GuidedSellingStepInput;
+}
+
+/**
  * Variables for the `incentiveRuleCreate` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
  */
 export interface IncentiveRuleCreateVariables {
   input: BusinessRuleCreateInput;
+}
+
+/**
+ * Variables for the `incentiveRuleSave` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface IncentiveRuleSaveVariables {
+  input: IncentiveRuleSaveInput;
 }
 
 /**
@@ -2858,6 +3151,64 @@ export interface LoginVariables {
 }
 
 /**
+ * Variables for the `machineAddParts` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface MachineAddPartsVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  input: MachineAddPartsInput;
+  language?: string;
+  sparePartsMachineProductSearchInput?: SparePartsMachineProductSearchInput;
+  filterAvailableAttributeInput?: FilterAvailableAttributeInput;
+  imageVariantFilters?: TransformationsInput;
+  priceCalculateProductInput?: PriceCalculateProductInput;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  attributeResultSearchInput?: AttributeResultSearchInput;
+}
+
+/**
+ * Variables for the `machineAssignCompanies` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineAssignCompaniesVariables {
+  input: MachineCompaniesInput;
+}
+
+/**
+ * Variables for the `machineAssignCustomers` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineAssignCustomersVariables {
+  input: MachineCustomersInput;
+}
+
+/**
+ * Variables for the `machineAssignmentsBulkUpdate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineAssignmentsBulkUpdateVariables {
+  input: MachineAssignmentsBulkUpdateInput;
+}
+
+/**
+ * Variables for the `machineBulkUpsert` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineBulkUpsertVariables {
+  input: MachineBulkUpsertInput;
+}
+
+/**
  * Variables for the `machineCreate` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly,
@@ -2882,7 +3233,105 @@ export interface MachineCreateVariables {
  * the operation's declared variables exactly.
  */
 export interface MachineDeleteVariables {
-  id: string;
+  id?: string;
+  source?: string;
+  sourceId?: string;
+}
+
+/**
+ * Variables for the `machineMoveAbove` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineMoveAboveVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  targetId?: string;
+  targetSource?: string;
+  targetSourceId?: string;
+}
+
+/**
+ * Variables for the `machineMoveBelow` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineMoveBelowVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  targetId?: string;
+  targetSource?: string;
+  targetSourceId?: string;
+}
+
+/**
+ * Variables for the `machineMoveToBottom` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineMoveToBottomVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+}
+
+/**
+ * Variables for the `machineMoveToTop` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineMoveToTopVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+}
+
+/**
+ * Variables for the `machineMove` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface MachineMoveVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  parentId?: string;
+  parentSource?: string;
+  parentSourceId?: string;
+  language?: string;
+  sparePartsMachineProductSearchInput?: SparePartsMachineProductSearchInput;
+  filterAvailableAttributeInput?: FilterAvailableAttributeInput;
+  imageVariantFilters?: TransformationsInput;
+  priceCalculateProductInput?: PriceCalculateProductInput;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  attributeResultSearchInput?: AttributeResultSearchInput;
+}
+
+/**
+ * Variables for the `machineRemoveParts` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface MachineRemovePartsVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  input: MachineRemovePartsInput;
+  language?: string;
+  sparePartsMachineProductSearchInput?: SparePartsMachineProductSearchInput;
+  filterAvailableAttributeInput?: FilterAvailableAttributeInput;
+  imageVariantFilters?: TransformationsInput;
+  priceCalculateProductInput?: PriceCalculateProductInput;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  attributeResultSearchInput?: AttributeResultSearchInput;
 }
 
 /**
@@ -2895,6 +3344,46 @@ export interface MachineDeleteVariables {
  */
 export interface MachinesVariables {
   input?: SearchSparePartsMachineInput;
+  language?: string;
+  sparePartsMachineProductSearchInput?: SparePartsMachineProductSearchInput;
+  filterAvailableAttributeInput?: FilterAvailableAttributeInput;
+  imageVariantFilters?: TransformationsInput;
+  priceCalculateProductInput?: PriceCalculateProductInput;
+  imageSearchFilters?: MediaImageProductSearchInput;
+  attributeResultSearchInput?: AttributeResultSearchInput;
+}
+
+/**
+ * Variables for the `machineUnassignCompanies` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineUnassignCompaniesVariables {
+  input: MachineCompaniesInput;
+}
+
+/**
+ * Variables for the `machineUnassignCustomers` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MachineUnassignCustomersVariables {
+  input: MachineCustomersInput;
+}
+
+/**
+ * Variables for the `machineUpdate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly,
+ * EXCEPT `imageVariantFilters`: the operation
+ * declares this non-null but the SDK supplies a default when
+ * omitted (findings #4/#8), so it is surfaced as optional here.
+ */
+export interface MachineUpdateVariables {
+  id?: string;
+  source?: string;
+  sourceId?: string;
+  input: UpdateSparePartsMachineInput;
   language?: string;
   sparePartsMachineProductSearchInput?: SparePartsMachineProductSearchInput;
   filterAvailableAttributeInput?: FilterAvailableAttributeInput;
@@ -2997,6 +3486,83 @@ export interface MagicTokenUpdateVariables {
  * the operation's declared variables exactly.
  */
 export interface MagicTokenVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `marketAssignCompanies` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketAssignCompaniesVariables {
+  id: string;
+  input: MarketAssignCompaniesInput;
+}
+
+/**
+ * Variables for the `marketAssignCustomers` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketAssignCustomersVariables {
+  id: string;
+  input: MarketAssignCustomersInput;
+}
+
+/**
+ * Variables for the `marketCreate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketCreateVariables {
+  input: MarketCreateInput;
+}
+
+/**
+ * Variables for the `marketDelete` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketDeleteVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `marketUnassignCompanies` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketUnassignCompaniesVariables {
+  id: string;
+  input: MarketUnassignCompaniesInput;
+}
+
+/**
+ * Variables for the `marketUnassignCustomers` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketUnassignCustomersVariables {
+  id: string;
+  input: MarketUnassignCustomersInput;
+}
+
+/**
+ * Variables for the `marketUpdate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketUpdateVariables {
+  id: string;
+  input: MarketUpdateInput;
+}
+
+/**
+ * Variables for the `market` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface MarketVariables {
   id: string;
 }
 
@@ -3204,12 +3770,22 @@ export interface OrderDeleteVariables {
 }
 
 /**
+ * Variables for the `orderEventActions` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface OrderEventActionsVariables {
+  input: OrderEventActionSearchInput;
+}
+
+/**
  * Variables for the `orderGetPDF` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
  */
 export interface OrderGetPDFVariables {
   orderId: number;
+  templateId?: string;
 }
 
 /**
@@ -3632,6 +4208,15 @@ export interface PayMethodVariables {
 }
 
 /**
+ * Variables for the `priceCalculateBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface PriceCalculateBulkVariables {
+  input: PriceCalculateBulkInput;
+}
+
+/**
  * Variables for the `priceCalculate` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -3978,6 +4563,15 @@ export interface ProductCsvImportVariables {
 }
 
 /**
+ * Variables for the `productDeleteBulk` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface ProductDeleteBulkVariables {
+  productIds: number[];
+}
+
+/**
  * Variables for the `productDelete` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -4284,6 +4878,7 @@ export interface PurchaseAuthorizationConfigVariables {
  */
 export interface QuoteGetPDFVariables {
   quoteId: number;
+  templateId?: string;
 }
 
 /**
@@ -4536,6 +5131,44 @@ export interface ShipmentVariables {
 }
 
 /**
+ * Variables for the `sparePartMoveAbove` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface SparePartMoveAboveVariables {
+  id: string;
+  targetId: string;
+}
+
+/**
+ * Variables for the `sparePartMoveBelow` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface SparePartMoveBelowVariables {
+  id: string;
+  targetId: string;
+}
+
+/**
+ * Variables for the `sparePartMoveToBottom` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface SparePartMoveToBottomVariables {
+  id: string;
+}
+
+/**
+ * Variables for the `sparePartMoveToTop` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface SparePartMoveToTopVariables {
+  id: string;
+}
+
+/**
  * Variables for the `surchargeCreate` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
@@ -4685,21 +5318,39 @@ export interface TemplateVariables {
 }
 
 /**
- * Variables for the `tenantCreate` GraphQL operation. Generated from the
+ * Variables for the `tenantCreationInitiate` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
  */
-export interface TenantCreateVariables {
-  input: TenantCreateInput;
+export interface TenantCreationInitiateVariables {
+  input: TenantCreationInput;
 }
 
 /**
- * Variables for the `tenantDelete` GraphQL operation. Generated from the
+ * Variables for the `tenantCreationStatus` GraphQL operation. Generated from the
  * operation signature — field names and required/optional status mirror
  * the operation's declared variables exactly.
  */
-export interface TenantDeleteVariables {
-  id?: string;
+export interface TenantCreationStatusVariables {
+  workflowId: string;
+}
+
+/**
+ * Variables for the `tenantTeardownInitiate` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface TenantTeardownInitiateVariables {
+  input: TenantTeardownInput;
+}
+
+/**
+ * Variables for the `tenantTeardownStatus` GraphQL operation. Generated from the
+ * operation signature — field names and required/optional status mirror
+ * the operation's declared variables exactly.
+ */
+export interface TenantTeardownStatusVariables {
+  workflowId: string;
 }
 
 /**

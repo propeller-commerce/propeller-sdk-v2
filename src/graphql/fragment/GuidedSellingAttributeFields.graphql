@@ -1,0 +1,4 @@
+fragment GuidedSellingAttributeFields on GuidedSellingAttribute {
+  name
+  value
+}

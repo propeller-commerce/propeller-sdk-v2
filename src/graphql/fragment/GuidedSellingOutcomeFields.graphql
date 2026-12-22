@@ -1,0 +1,6 @@
+fragment GuidedSellingOutcomeFields on GuidedSellingOutcome {
+  event
+  productId
+  quantity
+  createdAt
+}

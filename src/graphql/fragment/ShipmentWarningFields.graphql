@@ -1,0 +1,6 @@
+fragment ShipmentWarningFields on ShipmentWarning {
+  code
+  orderItemId
+  orderedQuantity
+  shippedQuantity
+}

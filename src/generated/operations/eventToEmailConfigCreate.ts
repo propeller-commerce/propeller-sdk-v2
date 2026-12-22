@@ -12,6 +12,7 @@ export const document: string = `fragment EventToEmailConfigFields on EventToEma
   }
   channelIds
   emailTemplateId
+  isDefault
 }
 
 fragment LocalizedStringFields on LocalizedString {

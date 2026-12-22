@@ -1,0 +1,7 @@
+fragment MarketCustomerActionFields on MarketCustomerAction {
+  key
+  lookupKey
+  customerId
+  success
+  message
+}

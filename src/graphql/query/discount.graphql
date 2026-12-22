@@ -1,5 +1,7 @@
 query discount($id: String!) {
   discount(id: $id) {
     ...DiscountFields
+    # Only here, not in DiscountFields: that fragment is part of the product prices shoppers see.
+    costPrice
   }
 }

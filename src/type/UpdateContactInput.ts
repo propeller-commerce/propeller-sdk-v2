@@ -26,8 +26,13 @@ export interface UpdateContactInput {
   mailingList?: YesNo;
   /** The primary language of the contact. */
   primaryLanguage?: string;
-  /** The debtor id of the contact. Deprecated in favor of company debtorId */
+  /**
+   * The debtor id of the contact. Deprecated in favor of company debtorId
+   * @deprecated Deprecated in favor of company debtorId
+   */
   debtorId?: string;
   /** The id of the company the contact should be created in. */
   parentId?: number;
+  /** Contact notes */
+  notes?: string;
 }

@@ -76,6 +76,9 @@ fragment MediaImageFields on MediaImage {
     url
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment LocalizedStringFields on LocalizedString {
@@ -86,6 +89,11 @@ fragment LocalizedStringFields on LocalizedString {
 fragment LocalizedStringArrayFields on LocalizedStringArray {
   language
   values
+}
+
+fragment SourceFields on Source {
+  id
+  name
 }
 
 fragment MediaVideoFields on MediaVideo {
@@ -111,6 +119,9 @@ fragment MediaVideoFields on MediaVideo {
     language
     uri
     mimeType
+  }
+  sources {
+    ...SourceFields
   }
 }
 
@@ -138,6 +149,9 @@ fragment MediaDocumentFields on MediaDocument {
     originalUrl
     mimeType
   }
+  sources {
+    ...SourceFields
+  }
 }
 
 fragment MediaAttachmentFields on MediaAttachment {
@@ -164,6 +178,11 @@ fragment MediaAttachmentFields on MediaAttachment {
   orderId
   companyId
   customerId
+  companyIds
+  customerIds
+  sources {
+    ...SourceFields
+  }
 }
 
 query media(\$language: String, \$imageVariantFilters: TransformationsInput!) {

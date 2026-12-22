@@ -1,0 +1,5 @@
+mutation adminUserPreferenceCreate($input: AdminUserPreferenceCreateInput!) {
+  adminUserPreferenceCreate(input: $input) {
+    ...AdminUserPreferenceFields
+  }
+}

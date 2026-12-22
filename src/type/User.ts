@@ -45,7 +45,10 @@ export interface User {
   dateOfBirth?: string;
   /** mailingList field */
   mailingList?: YesNo;
-  /** isLoggedIn field */
+  /**
+   * isLoggedIn field
+   * @deprecated Always null: the login state of a session cannot be known. Use lastLoginAt or lastActiveAt instead
+   */
   isLoggedIn?: boolean;
   /** createdAt field */
   createdAt?: string;

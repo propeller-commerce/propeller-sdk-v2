@@ -1,0 +1,5 @@
+mutation adminUserPreferenceUpdate($id: ID!, $input: AdminUserPreferenceUpdateInput!) {
+  adminUserPreferenceUpdate(id: $id, input: $input) {
+    ...AdminUserPreferenceFields
+  }
+}

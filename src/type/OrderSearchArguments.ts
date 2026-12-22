@@ -1,3 +1,4 @@
+import { FulfillmentState } from '../enum/FulfillmentState';
 import { OrderType } from '../enum/OrderType';
 import { OrderSearchFields } from '../enum/OrderSearchFields';
 import { OrderExportStatus } from '../enum/OrderExportStatus';
@@ -41,4 +42,14 @@ export interface OrderSearchArguments {
   exportStatuses?: OrderExportStatus[];
   /** Search by export date */
   exportedAt?: DateSearchInput;
+  /** Search by valid until date */
+  validUntil?: DateSearchInput;
+  /** Only return orders in any of these fulfilment states (not, partially or fully shipped). Computed from product lines and shipments that have been dispatched: IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, PARTIALLY_DELIVERED, FAILED_DELIVERY, EXCEPTION or no status */
+  fulfillmentStates?: FulfillmentState[];
+  /** Only return orders whose own `source` is one of these values (whole-value match, ignoring case), e.g. 'webshop' for orders placed through the webshop or 'api' for orders created through the API. Not to be confused with `sources`, which filters on the linked external records (such as EXACTGLOBE) instead */
+  source?: string[];
+  /** Only return orders whose payment method (`paymentData.method`) is one of these values (whole-value match, ignoring case), e.g. 'IDEAL' or 'invoice'. Orders without a payment method never match */
+  paymentMethods?: string[];
+  /** Search by order ids */
+  ids?: number[];
 }

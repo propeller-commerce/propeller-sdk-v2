@@ -1,0 +1,5 @@
+mutation machineAssignmentsBulkUpdate($input: MachineAssignmentsBulkUpdateInput!) {
+  machineAssignmentsBulkUpdate(input: $input) {
+    ...BulkResponseDataFields
+  }
+}

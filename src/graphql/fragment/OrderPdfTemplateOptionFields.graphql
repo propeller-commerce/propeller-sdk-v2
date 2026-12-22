@@ -1,0 +1,8 @@
+fragment OrderPdfTemplateOptionFields on OrderPdfTemplateOption {
+  id
+  names {
+    ... LocalizedStringFields
+  }
+  isDefaultOrderPdf
+  isDefaultQuotePdf
+}

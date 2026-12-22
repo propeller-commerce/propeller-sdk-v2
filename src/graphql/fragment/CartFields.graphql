@@ -79,4 +79,6 @@ fragment CartFields on Cart {
     email
     login
   }
+  shared
+  recalculationMode
 }
